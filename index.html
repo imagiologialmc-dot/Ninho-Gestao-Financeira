@@ -3,108 +3,298 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f766e" />
+  <meta name="theme-color" content="#78350f" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>Gestão Financeira | Kz & €</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💼</text></svg>">
+  <title>O Nosso Ninho | Gestão Financeira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐿️</text></svg>">
   <style>
     :root {
-      --bg: #f1f5f9;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
-      --kz-primary: #0f766e;
-      --kz-light: #ccfbf1;
-      --kz-dark: #115e59;
-      --eur-primary: #1d4ed8;
-      --eur-light: #dbeafe;
-      --eur-dark: #1e40af;
+      --bg: #fdf6ec;
+      --bg-pattern: #f5e8d3;
+      --surface: #fffdf9;
+      --wood-dark: #5c2d16;
+      --wood-mid: #854d27;
+      --wood-light: #e6ccb2;
+      --text: #3d1e0d;
+      --text-muted: #8c6249;
+      --border: #e6d2bc;
+
+      /* Tema Kwanzas (Floresta / Bolota) */
+      --kz-primary: #2d6a4f;
+      --kz-shadow: #1b4332;
+      --kz-soft: #d8f3dc;
+
+      /* Tema Euros (Céu / Viagens) */
+      --eur-primary: #2563eb;
+      --eur-shadow: #1e40af;
+      --eur-soft: #dbeafe;
+
+      --carlos-color: #ea580c;
+      --carlos-bg: #ffedd5;
+      --marlene-color: #c026d3;
+      --marlene-bg: #fae8ff;
+
       --danger: #dc2626;
       --warning: #d97706;
-      --success: #16a34a;
-      --radius: 14px;
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 22px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-pattern) 1.5px, transparent 1.5px);
+      background-size: 22px 22px;
       color: var(--text);
-      padding-bottom: 40px;
-      -webkit-tap-highlight-color: transparent;
+      padding-bottom: 48px;
     }
 
     body.mode-kz {
       --active-primary: var(--kz-primary);
-      --active-light: var(--kz-light);
-      --active-dark: var(--kz-dark);
+      --active-shadow: var(--kz-shadow);
+      --active-soft: var(--kz-soft);
     }
 
     body.mode-eur {
       --active-primary: var(--eur-primary);
-      --active-light: var(--eur-light);
-      --active-dark: var(--eur-dark);
+      --active-shadow: var(--eur-shadow);
+      --active-soft: var(--eur-soft);
     }
 
-    /* Header */
+    /* Ecrã / Modal de Seleção de Esquilo */
+    .user-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(61, 30, 13, 0.72);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .user-overlay.hidden {
+      display: none;
+    }
+
+    .nest-modal {
+      background: var(--surface);
+      border: 4px solid var(--wood-mid);
+      border-radius: 30px;
+      box-shadow: 0 10px 0 var(--wood-dark), 0 20px 35px rgba(0, 0, 0, 0.3);
+      max-width: 440px;
+      width: 100%;
+      padding: 26px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .nest-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #f59e0b;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .nest-modal h2 {
+      font-size: 1.55rem;
+      color: var(--wood-dark);
+      margin-bottom: 4px;
+    }
+
+    .nest-modal p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .squirrel-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .squirrel-card {
+      background: #fff;
+      border: 3px solid var(--border);
+      border-radius: 24px;
+      padding: 14px 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 5px 0 var(--border);
+    }
+
+    .squirrel-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .squirrel-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--border);
+    }
+
+    .squirrel-card.carlos:hover {
+      border-color: var(--carlos-color);
+      background: var(--carlos-bg);
+    }
+
+    .squirrel-card.marlene:hover {
+      border-color: var(--marlene-color);
+      background: var(--marlene-bg);
+    }
+
+    .squirrel-card span.name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .squirrel-card span.role {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Header Aconchegante */
     header {
-      background: var(--active-primary);
-      color: #ffffff;
-      padding: 18px 16px 22px;
-      transition: background-color 0.25s ease;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      background: linear-gradient(180deg, #78350f 0%, #5c2d16 100%);
+      color: #fffdf9;
+      padding: 16px 16px 28px;
+      border-bottom: 5px solid #3d1e0d;
+      position: relative;
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
     }
 
     .header-top {
-      max-width: 720px;
-      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .header-title h1 {
-      font-size: 1.2rem;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      background: #fef3c7;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      box-shadow: 0 3px 0 #d97706;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      line-height: 1.1;
     }
 
-    .header-title p {
-      font-size: 0.8rem;
-      opacity: 0.85;
-      margin-top: 2px;
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-top: 3px;
+      color: #fde68a;
+    }
+
+    .active-user-btn {
+      background: #fffdf9;
+      color: var(--wood-dark);
+      border: 2px solid #f59e0b;
+      border-radius: 999px;
+      padding: 4px 12px 4px 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 0 #b45309;
+    }
+
+    .active-user-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #b45309;
+    }
+
+    .mini-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fef3c7;
+    }
+
+    .header-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .subtitle-pill {
+      font-size: 0.85rem;
+      color: #fde68a;
+      font-weight: 500;
     }
 
     .month-nav {
       display: flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.16);
-      border-radius: 10px;
-      padding: 4px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 3px;
     }
 
     .month-nav button {
       background: transparent;
       border: none;
-      color: #fff;
+      color: #fef3c7;
       font-size: 1rem;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 5px 10px;
       cursor: pointer;
-      border-radius: 8px;
-    }
-
-    .month-nav button:active {
-      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
     }
 
     .month-nav input[type="month"] {
@@ -118,31 +308,32 @@
       color-scheme: dark;
     }
 
-    /* Container */
+    /* Container Principal */
     .container {
       max-width: 720px;
-      margin: -12px auto 0;
+      margin: -16px auto 0;
       padding: 0 14px;
     }
 
-    /* Currency Tabs */
+    /* Separadores Moeda Cartoon */
     .tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: 10px;
       background: var(--surface);
-      padding: 6px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      padding: 8px;
+      border-radius: 24px;
+      border: 3px solid var(--border);
+      box-shadow: 0 5px 0 var(--border);
+      margin-bottom: 16px;
     }
 
     .tab-btn {
-      border: none;
+      border: 2px solid transparent;
       background: transparent;
-      padding: 12px 10px;
-      border-radius: 10px;
-      font-size: 0.92rem;
+      padding: 11px 8px;
+      border-radius: 16px;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
@@ -150,35 +341,36 @@
       flex-direction: column;
       align-items: center;
       gap: 2px;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
     }
 
     .tab-btn span.sub {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 500;
-      opacity: 0.85;
+      opacity: 0.9;
     }
 
     .tab-btn.active {
       background: var(--active-primary);
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 4px 0 var(--active-shadow);
     }
 
-    /* Cards */
+    /* Cartões Cartoon */
     .card {
       background: var(--surface);
+      border: 3px solid var(--border);
       border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      margin-bottom: 14px;
+      padding: 18px;
+      box-shadow: 0 5px 0 var(--border);
+      margin-bottom: 16px;
     }
 
-    /* Summary Card */
     .summary-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
+      gap: 10px;
       margin-bottom: 12px;
     }
 
@@ -187,50 +379,97 @@
       color: var(--text-muted);
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
 
     .total-amount {
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--text);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--wood-dark);
       margin-top: 2px;
     }
 
-    .budget-box {
-      text-align: right;
-    }
-
     .budget-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text);
+      background: #fef3c7;
+      border: 2px solid #f59e0b;
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #92400e;
       cursor: pointer;
+      box-shadow: 0 3px 0 #d97706;
     }
 
+    .budget-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #d97706;
+    }
+
+    /* Quem gastou quanto (Carlos vs Marlene) */
+    .couple-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .split-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #fff;
+    }
+
+    .split-pill.carlos {
+      background: var(--carlos-bg);
+      border-color: #fdba74;
+    }
+
+    .split-pill.marlene {
+      background: var(--marlene-bg);
+      border-color: #f0abfc;
+    }
+
+    .split-info {
+      min-width: 0;
+    }
+
+    .split-name {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .split-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    /* Barra Progresso */
     .progress-wrap {
-      margin-top: 8px;
       margin-bottom: 14px;
     }
 
     .progress-info {
       display: flex;
       justify-content: space-between;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       margin-bottom: 5px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .progress-bar {
-      height: 8px;
-      background: var(--bg);
+      height: 12px;
+      background: #f3e8d8;
       border-radius: 999px;
       overflow: hidden;
+      border: 2px solid var(--border);
     }
 
     .progress-fill {
@@ -240,43 +479,45 @@
       transition: width 0.3s ease, background-color 0.3s ease;
     }
 
-    /* Category Breakdown */
+    /* Grelha Categorias */
     .breakdown-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
       gap: 8px;
-      border-top: 1px solid var(--border);
-      padding-top: 12px;
+      border-top: 2px dashed var(--border);
+      padding-top: 14px;
     }
 
     .cat-stat {
       background: var(--bg);
-      padding: 8px 10px;
-      border-radius: 10px;
+      border: 2px solid var(--border);
+      padding: 9px 11px;
+      border-radius: 14px;
     }
 
     .cat-stat-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      margin-bottom: 3px;
+      font-weight: 600;
+      margin-bottom: 2px;
     }
 
     .cat-stat-val {
-      font-size: 0.9rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      color: var(--text);
+      color: var(--wood-dark);
     }
 
-    /* Form */
+    /* Formulário */
     .form-title {
-      font-size: 0.95rem;
+      font-size: 1.05rem;
       font-weight: 700;
+      color: var(--wood-dark);
       margin-bottom: 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
     }
 
     .form-grid {
@@ -291,12 +532,8 @@
       gap: 4px;
     }
 
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
     label {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-muted);
     }
@@ -306,10 +543,10 @@
     input[type="date"],
     select {
       width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
+      padding: 11px 12px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.96rem;
       background: #fff;
       color: var(--text);
       outline: none;
@@ -321,24 +558,22 @@
 
     .checkbox-row {
       grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       padding-top: 4px;
     }
 
     .checkbox-label {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
+      font-weight: 500;
       color: var(--text);
       cursor: pointer;
     }
 
     .checkbox-label input {
-      width: 17px;
-      height: 17px;
+      width: 18px;
+      height: 18px;
       accent-color: var(--active-primary);
     }
 
@@ -347,34 +582,44 @@
       background: var(--active-primary);
       color: #fff;
       border: none;
-      padding: 12px;
-      border-radius: 10px;
-      font-size: 0.95rem;
+      padding: 13px;
+      border-radius: 16px;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       margin-top: 4px;
-      transition: background 0.2s ease;
+      box-shadow: 0 4px 0 var(--active-shadow);
+      transition: transform 0.1s ease;
     }
 
     .btn-primary:active {
-      background: var(--active-dark);
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--active-shadow);
     }
 
-    /* Filter & Quick Actions */
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
+    .btn-secondary {
+      background: #fff;
+      border: 2px solid var(--border);
+      color: var(--wood-dark);
+      padding: 6px 11px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--border);
     }
 
+    .btn-secondary:active {
+      transform: translateY(1px);
+    }
+
+    /* Pills Filtro */
     .pills {
       display: flex;
-      gap: 6px;
+      gap: 7px;
       overflow-x: auto;
-      padding-bottom: 4px;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
       scrollbar-width: none;
     }
 
@@ -383,12 +628,12 @@
     }
 
     .pill {
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
-      padding: 6px 12px;
+      padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
@@ -398,31 +643,22 @@
       background: var(--active-primary);
       color: #fff;
       border-color: var(--active-primary);
+      box-shadow: 0 3px 0 var(--active-shadow);
     }
 
-    .btn-secondary {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Expense List */
+    /* Lista Despesas */
     .expense-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .expense-item {
       background: var(--surface);
-      border-radius: 12px;
+      border: 3px solid var(--border);
+      border-radius: 18px;
       padding: 12px 14px;
-      box-shadow: var(--shadow);
+      box-shadow: 0 4px 0 var(--border);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -432,21 +668,21 @@
     .expense-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
       min-width: 0;
     }
 
     .cat-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--active-light);
-      color: var(--active-dark);
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--active-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.2rem;
+      font-size: 1.35rem;
       flex-shrink: 0;
+      border: 2px solid rgba(0,0,0,0.06);
     }
 
     .expense-info {
@@ -455,29 +691,50 @@
 
     .expense-desc {
       font-weight: 700;
-      font-size: 0.94rem;
+      font-size: 0.98rem;
+      color: var(--wood-dark);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .expense-meta {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
       display: flex;
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
     }
 
+    .who-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 8px 1px 3px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .who-tag.carlos {
+      background: var(--carlos-bg);
+      color: #c2410c;
+    }
+
+    .who-tag.marlene {
+      background: var(--marlene-bg);
+      color: #a21caf;
+    }
+
     .badge-fixed {
       background: #fef3c7;
       color: #92400e;
-      padding: 1px 6px;
-      border-radius: 4px;
+      padding: 1px 7px;
+      border-radius: 6px;
       font-weight: 700;
-      font-size: 0.68rem;
+      font-size: 0.7rem;
     }
 
     .expense-right {
@@ -488,18 +745,19 @@
     }
 
     .expense-val {
-      font-weight: 800;
-      font-size: 0.96rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--wood-dark);
       text-align: right;
     }
 
     .btn-del {
       background: #fee2e2;
       color: var(--danger);
-      border: none;
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
+      border: 2px solid #fecaca;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -511,12 +769,12 @@
       text-align: center;
       padding: 32px 16px;
       color: var(--text-muted);
-      font-size: 0.9rem;
+      font-size: 0.95rem;
       background: var(--surface);
+      border: 3px dashed var(--border);
       border-radius: var(--radius);
     }
 
-    /* Footer Tools */
     .footer-tools {
       display: flex;
       justify-content: center;
@@ -530,23 +788,59 @@
         grid-template-columns: 1fr;
       }
       .total-amount {
-        font-size: 1.45rem;
+        font-size: 1.5rem;
       }
     }
   </style>
 </head>
 <body class="mode-kz">
 
-  <header>
-    <div class="header-top">
-      <div class="header-title">
-        <h1>Gestão Financeira</h1>
-        <p id="header-subtitle">Casa & Dia a Dia (Kwanzas)</p>
+  <!-- Ecrã Inicial de Seleção de Esquilo -->
+  <div class="user-overlay" id="user-overlay">
+    <div class="nest-modal">
+      <div class="nest-badge">🌰 O Nosso Ninho</div>
+      <h2>Quem está no Ninho?</h2>
+      <p>Escolhe o teu esquilo para registar as despesas</p>
+      <div class="squirrel-choices">
+        <button type="button" class="squirrel-card carlos" data-select-user="carlos">
+          <div id="avatar-card-carlos"></div>
+          <span class="name">Carlos</span>
+          <span class="role">Esquilo Laranja 🌰</span>
+        </button>
+        <button type="button" class="squirrel-card marlene" data-select-user="marlene">
+          <div id="avatar-card-marlene"></div>
+          <span class="name">Marlene</span>
+          <span class="role">Esquilo do Laço 🌸</span>
+        </button>
       </div>
-      <div class="month-nav">
-        <button type="button" id="prev-month" title="Mês anterior"><</button>
-        <input type="month" id="month-picker" />
-        <button type="button" id="next-month" title="Mês seguinte">></button>
+    </div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">🪺</div>
+          <div>
+            <h1>O Nosso Ninho</h1>
+            <div class="sync-pill" id="sync-status">🟠 Modo Local</div>
+          </div>
+        </div>
+        <button type="button" class="active-user-btn" id="switch-user-btn" title="Trocar de esquilo">
+          <span class="mini-avatar" id="header-user-avatar"></span>
+          <span id="header-user-name">Carlos</span>
+          <span style="font-size:0.75rem; opacity:0.7;">▾</span>
+        </button>
+      </div>
+
+      <div class="header-bottom">
+        <div class="subtitle-pill" id="header-subtitle">Casa & Dia a Dia (Kwanzas)</div>
+        <div class="month-nav">
+          <button type="button" id="prev-month" title="Mês anterior"><</button>
+          <input type="month" id="month-picker" />
+          <button type="button" id="next-month" title="Mês seguinte">></button>
+        </div>
       </div>
     </div>
   </header>
@@ -571,8 +865,24 @@
           <div class="total-label" id="total-label">Total Gasto em Kwanzas</div>
           <div class="total-amount" id="total-amount">0 Kz</div>
         </div>
-        <div class="budget-box">
-          <button type="button" class="budget-btn" id="set-budget-btn">Definir Limite</button>
+        <button type="button" class="budget-btn" id="set-budget-btn">🎯 Limite Mensal</button>
+      </div>
+
+      <!-- Divisão Carlos vs Marlene -->
+      <div class="couple-split">
+        <div class="split-pill carlos">
+          <div class="mini-avatar" id="split-avatar-carlos"></div>
+          <div class="split-info">
+            <div class="split-name">Carlos</div>
+            <div class="split-val" id="split-val-carlos">0 Kz</div>
+          </div>
+        </div>
+        <div class="split-pill marlene">
+          <div class="mini-avatar" id="split-avatar-marlene"></div>
+          <div class="split-info">
+            <div class="split-name">Marlene</div>
+            <div class="split-val" id="split-val-marlene">0 Kz</div>
+          </div>
         </div>
       </div>
 
@@ -592,15 +902,15 @@
     <!-- Formulário Nova Despesa -->
     <section class="card">
       <div class="form-title">
-        <span>Nova Despesa</span>
-        <button type="button" class="btn-secondary" id="copy-fixed-btn" title="Copiar despesas fixas do mês anterior">
+        <span id="form-title-text">🌰 Nova Despesa</span>
+        <button type="button" class="btn-secondary" id="copy-fixed-btn">
           ↻ Repetir Fixas Mês Ant.
         </button>
       </div>
       <form id="expense-form" class="form-grid">
         <div class="form-group">
           <label for="desc">Descrição</label>
-          <input type="text" id="desc" placeholder="Ex: Supermercado, ENDE, Combustível..." required />
+          <input type="text" id="desc" placeholder="Ex: Supermercado, ENDE, Gasóleo..." required />
         </div>
         <div class="form-group">
           <label for="amount" id="amount-label">Valor (Kz)</label>
@@ -620,27 +930,120 @@
             <span>Despesa fixa / recorrente mensal</span>
           </label>
         </div>
-        <button type="submit" class="btn-primary" id="submit-btn">+ Registar Despesa</button>
+        <button type="submit" class="btn-primary" id="submit-btn">+ Guardar no Ninho</button>
       </form>
     </section>
 
     <!-- Filtros e Lista -->
-    <div class="toolbar">
-      <div class="pills" id="category-pills"></div>
-    </div>
-
+    <div class="pills" id="category-pills"></div>
     <section class="expense-list" id="expense-list"></section>
 
-    <!-- Ferramentas de Dados -->
+    <!-- Ferramentas -->
     <div class="footer-tools">
       <button type="button" class="btn-secondary" id="export-csv-btn">📊 Exportar Excel (CSV)</button>
       <button type="button" class="btn-secondary" id="export-json-btn">💾 Guardar Backup</button>
-      <button type="button" class="btn-secondary" id="import-json-btn">📂 Restaurar Backup</button>
-      <input type="file" id="import-file" accept=".json" style="display: none;" />
     </div>
   </main>
 
-  <script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, setDoc, writeBatch
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. COLA AQUI A TUA CONFIGURAÇÃO DO FIREBASE (substitui os valores abaixo)
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "COLA_AQUI_A_TUA_API_KEY",
+      authDomain: "COLA_AQUI_O_TEU_AUTH_DOMAIN",
+      projectId: "COLA_AQUI_O_TEU_PROJECT_ID",
+      storageBucket: "COLA_AQUI_O_TEU_STORAGE_BUCKET",
+      messagingSenderId: "COLA_AQUI_O_TEU_SENDER_ID",
+      appId: "COLA_AQUI_O_TEU_APP_ID"
+    };
+
+    // =========================================================================
+    // 2. UTILIZADORES NO CÓDIGO (Carlos & Marlene) E DESENHOS DOS ESQUILOS
+    // =========================================================================
+    const SQUIRREL_SVGS = {
+      carlos: (size = 86) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cauda fofa laranja -->
+          <path d="M36 96 C6 96, 2 50, 26 36 C44 26, 54 44, 42 56 C32 65, 44 76, 52 72" fill="#ea580c" stroke="#7c2d12" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M26 84 C14 78, 13 52, 27 44" fill="none" stroke="#fb923c" stroke-width="5" stroke-linecap="round"/>
+          <!-- Corpo -->
+          <ellipse cx="66" cy="86" rx="22" ry="24" fill="#f97316" stroke="#7c2d12" stroke-width="3.5"/>
+          <ellipse cx="72" cy="88" rx="13" ry="17" fill="#ffedd5"/>
+          <!-- Orelhas -->
+          <ellipse cx="52" cy="30" rx="7" ry="11" transform="rotate(-15 52 30)" fill="#f97316" stroke="#7c2d12" stroke-width="3.5"/>
+          <ellipse cx="80" cy="30" rx="7" ry="11" transform="rotate(15 80 30)" fill="#f97316" stroke="#7c2d12" stroke-width="3.5"/>
+          <!-- Cabeça -->
+          <circle cx="66" cy="52" r="26" fill="#f97316" stroke="#7c2d12" stroke-width="3.5"/>
+          <!-- Topete laranja no topo -->
+          <path d="M58 27 L64 14 L69 25 L75 16 L75 28" fill="#f97316" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Bochechas claras -->
+          <ellipse cx="68" cy="61" rx="19" ry="13" fill="#ffedd5"/>
+          <!-- Olhos grandes expressivos -->
+          <ellipse cx="58" cy="48" rx="8.5" ry="10" fill="#ffffff" stroke="#7c2d12" stroke-width="2.5"/>
+          <ellipse cx="76" cy="48" rx="8.5" ry="10" fill="#ffffff" stroke="#7c2d12" stroke-width="2.5"/>
+          <circle cx="60" cy="49" r="4.5" fill="#291509"/>
+          <circle cx="78" cy="49" r="4.5" fill="#291509"/>
+          <circle cx="61.5" cy="47" r="1.8" fill="#ffffff"/>
+          <circle cx="79.5" cy="47" r="1.8" fill="#ffffff"/>
+          <!-- Nariz e dentinhos fofos -->
+          <ellipse cx="68" cy="58" rx="4" ry="2.8" fill="#7c2d12"/>
+          <rect x="64" y="64" width="4" height="5" rx="1" fill="#ffffff" stroke="#7c2d12" stroke-width="1.5"/>
+          <rect x="68" y="64" width="4" height="5" rx="1" fill="#ffffff" stroke="#7c2d12" stroke-width="1.5"/>
+          <path d="M59 62 Q68 68 77 62" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Pata a segurar bolota -->
+          <circle cx="84" cy="84" r="7" fill="#f97316" stroke="#7c2d12" stroke-width="3"/>
+        </svg>
+      `,
+      marlene: (size = 86) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cauda fofa bege -->
+          <path d="M84 96 C114 96, 118 50, 94 36 C76 26, 66 44, 78 56 C88 65, 76 76, 68 72" fill="#b89f8d" stroke="#5c4033" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M94 84 C106 78, 107 52, 93 44" fill="none" stroke="#e6d7cb" stroke-width="5" stroke-linecap="round"/>
+          <!-- Corpo -->
+          <ellipse cx="54" cy="86" rx="21" ry="24" fill="#cbb5a3" stroke="#5c4033" stroke-width="3.5"/>
+          <ellipse cx="49" cy="88" rx="12" ry="17" fill="#f7efe8"/>
+          <!-- Orelhas -->
+          <ellipse cx="40" cy="31" rx="6.5" ry="10.5" transform="rotate(-15 40 31)" fill="#cbb5a3" stroke="#5c4033" stroke-width="3.5"/>
+          <ellipse cx="68" cy="31" rx="6.5" ry="10.5" transform="rotate(15 68 31)" fill="#cbb5a3" stroke="#5c4033" stroke-width="3.5"/>
+          <!-- Cabeça -->
+          <circle cx="54" cy="52" r="25" fill="#cbb5a3" stroke="#5c4033" stroke-width="3.5"/>
+          <!-- Lacinho rosa/lilás no topo da cabeça -->
+          <path d="M54 25 L41 17 L43 29 Z" fill="#e879f9" stroke="#701a75" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M54 25 L67 17 L65 29 Z" fill="#e879f9" stroke="#701a75" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="54" cy="24" r="4.5" fill="#d946ef" stroke="#701a75" stroke-width="2.5"/>
+          <!-- Bochechas claras -->
+          <ellipse cx="52" cy="61" rx="18" ry="12.5" fill="#f7efe8"/>
+          <ellipse cx="38" cy="58" rx="4" ry="2.5" fill="#f9a8d4" opacity="0.75"/>
+          <ellipse cx="66" cy="58" rx="4" ry="2.5" fill="#f9a8d4" opacity="0.75"/>
+          <!-- Olhos grandes com pestanas -->
+          <path d="M35 43 L31 40" stroke="#5c4033" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M69 43 L73 40" stroke="#5c4033" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="44" cy="48" rx="8" ry="9.5" fill="#ffffff" stroke="#5c4033" stroke-width="2.5"/>
+          <ellipse cx="62" cy="48" rx="8" ry="9.5" fill="#ffffff" stroke="#5c4033" stroke-width="2.5"/>
+          <circle cx="43" cy="49" r="4.3" fill="#291509"/>
+          <circle cx="61" cy="49" r="4.3" fill="#291509"/>
+          <circle cx="44.5" cy="47" r="1.7" fill="#ffffff"/>
+          <circle cx="62.5" cy="47" r="1.7" fill="#ffffff"/>
+          <!-- Nariz e sorriso -->
+          <ellipse cx="52" cy="58" rx="3.8" ry="2.6" fill="#701a75"/>
+          <path d="M44 62 Q52 68 60 62" fill="none" stroke="#5c4033" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Pata -->
+          <circle cx="37" cy="84" r="6.5" fill="#cbb5a3" stroke="#5c4033" stroke-width="3"/>
+        </svg>
+      `
+    };
+
+    const USERS = {
+      carlos: { id: 'carlos', name: 'Carlos' },
+      marlene: { id: 'marlene', name: 'Marlene' }
+    };
+
     const CATEGORIES = {
       KZ: [
         { id: 'casa', name: 'Despesas da Casa', icon: '🏠' },
@@ -660,30 +1063,104 @@
       ]
     };
 
-    const STORAGE_KEY = 'financas_kz_eur_expenses_v1';
-    const BUDGET_KEY = 'financas_kz_eur_budgets_v1';
+    const LOCAL_EXPENSES_KEY = 'ninho_expenses_local_v1';
+    const LOCAL_BUDGETS_KEY = 'ninho_budgets_local_v1';
+    const ACTIVE_USER_KEY = 'ninho_active_user_v1';
+
+    let db = null;
+    let useFirebase = false;
 
     let state = {
+      currentUser: localStorage.getItem(ACTIVE_USER_KEY) || null,
       currency: 'KZ',
       month: new Date().toISOString().slice(0, 7),
       filterCategory: 'ALL',
-      expenses: JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'),
-      budgets: JSON.parse(localStorage.getItem(BUDGET_KEY) || '{"KZ":0,"EUR":0}')
+      expenses: JSON.parse(localStorage.getItem(LOCAL_EXPENSES_KEY) || '[]'),
+      budgets: JSON.parse(localStorage.getItem(LOCAL_BUDGETS_KEY) || '{"KZ":0,"EUR":0}')
     };
 
-    // Elementos DOM
+    // Inicializar Avatares Estáticos
+    document.getElementById('avatar-card-carlos').innerHTML = SQUIRREL_SVGS.carlos(92);
+    document.getElementById('avatar-card-marlene').innerHTML = SQUIRREL_SVGS.marlene(92);
+    document.getElementById('split-avatar-carlos').innerHTML = SQUIRREL_SVGS.carlos(28);
+    document.getElementById('split-avatar-marlene').innerHTML = SQUIRREL_SVGS.marlene(28);
+
+    // Ligar ao Firebase se a configuração já estiver preenchida
+    function initFirebaseIfConfigured() {
+      const statusEl = document.getElementById('sync-status');
+      if (!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith('COLA_AQUI')) {
+        statusEl.textContent = '🟠 Modo Local (falta colar firebaseConfig)';
+        return;
+      }
+
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        useFirebase = true;
+        statusEl.textContent = '🟢 Ninho Sincronizado';
+
+        // Ouvir despesas em tempo real
+        onSnapshot(collection(db, 'ninho_expenses'), snapshot => {
+          state.expenses = snapshot.docs.map(d => ({
+            docId: d.id,
+            ...d.data()
+          }));
+          render();
+        }, err => {
+          console.error(err);
+          statusEl.textContent = '🔴 Erro nas Regras Firebase';
+        });
+
+        // Ouvir limites mensais em tempo real
+        onSnapshot(doc(db, 'ninho_config', 'budgets'), docSnap => {
+          if (docSnap.exists()) {
+            state.budgets = { KZ: 0, EUR: 0, ...docSnap.data() };
+            render();
+          }
+        });
+      } catch (e) {
+        console.error('Erro Firebase:', e);
+        statusEl.textContent = '🔴 Config Firebase Inválida';
+      }
+    }
+
+    function saveLocalFallback() {
+      localStorage.setItem(LOCAL_EXPENSES_KEY, JSON.stringify(state.expenses));
+      localStorage.setItem(LOCAL_BUDGETS_KEY, JSON.stringify(state.budgets));
+    }
+
+    // Seleção de Utilizador (Carlos / Marlene)
+    const userOverlay = document.getElementById('user-overlay');
+
+    function setCurrentUser(userId) {
+      if (!USERS[userId]) return;
+      state.currentUser = userId;
+      localStorage.setItem(ACTIVE_USER_KEY, userId);
+      document.getElementById('header-user-name').textContent = USERS[userId].name;
+      document.getElementById('header-user-avatar').innerHTML = SQUIRREL_SVGS[userId](28);
+      document.getElementById('form-title-text').textContent = `🌰 Nova Despesa (${USERS[userId].name})`;
+      userOverlay.classList.add('hidden');
+    }
+
+    if (state.currentUser && USERS[state.currentUser]) {
+      setCurrentUser(state.currentUser);
+    }
+
+    document.querySelectorAll('[data-select-user]').forEach(btn => {
+      btn.addEventListener('click', () => setCurrentUser(btn.dataset.selectUser));
+    });
+
+    document.getElementById('switch-user-btn').addEventListener('click', () => {
+      userOverlay.classList.remove('hidden');
+    });
+
+    // Elementos do Formulário e Navegação
     const monthPicker = document.getElementById('month-picker');
     const descInput = document.getElementById('desc');
     const amountInput = document.getElementById('amount');
     const categorySelect = document.getElementById('category');
     const dateInput = document.getElementById('date');
     const isFixedInput = document.getElementById('is-fixed');
-    const expenseForm = document.getElementById('expense-form');
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.expenses));
-      localStorage.setItem(BUDGET_KEY, JSON.stringify(state.budgets));
-    }
 
     function formatMoney(value, currency) {
       const num = Number(value) || 0;
@@ -701,11 +1178,7 @@
 
     function syncDefaultDateWithMonth() {
       const today = new Date().toISOString().slice(0, 10);
-      if (today.startsWith(state.month)) {
-        dateInput.value = today;
-      } else {
-        dateInput.value = `${state.month}-01`;
-      }
+      dateInput.value = today.startsWith(state.month) ? today : `${state.month}-01`;
     }
 
     function updateCurrencyUI() {
@@ -719,7 +1192,7 @@
         state.currency === 'KZ' ? 'Casa & Dia a Dia (Kwanzas)' : 'Férias & Coisas Fora de Casa (Euros)';
 
       document.getElementById('total-label').textContent =
-        state.currency === 'KZ' ? 'Total Gasto em Kwanzas' : 'Total Gasto em Euros';
+        state.currency === 'KZ' ? 'Total do Ninho em Kwanzas' : 'Total Extra-Casa em Euros';
 
       document.getElementById('amount-label').textContent =
         state.currency === 'KZ' ? 'Valor (Kz)' : 'Valor (€)';
@@ -729,7 +1202,6 @@
           ? 'Ex: Supermercado, ENDE, Gasóleo, Renda...'
           : 'Ex: Voos TAP, Hotel, Jantar Férias, Compras...';
 
-      // Popular select de categorias
       const cats = CATEGORIES[state.currency];
       categorySelect.innerHTML = cats
         .map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`)
@@ -742,21 +1214,27 @@
     function render() {
       const cats = CATEGORIES[state.currency];
       const monthExpenses = state.expenses.filter(
-        e => e.currency === state.currency && e.date.startsWith(state.month)
+        e => e.currency === state.currency && e.date && e.date.startsWith(state.month)
       );
 
-      // Total
+      // Total geral e por esquilo
       const total = monthExpenses.reduce((acc, e) => acc + Number(e.amount), 0);
-      document.getElementById('total-amount').textContent = formatMoney(total, state.currency);
+      const totalCarlos = monthExpenses
+        .filter(e => e.by === 'carlos')
+        .reduce((acc, e) => acc + Number(e.amount), 0);
+      const totalMarlene = monthExpenses
+        .filter(e => e.by === 'marlene')
+        .reduce((acc, e) => acc + Number(e.amount), 0);
 
-      // Orçamento / Limite
+      document.getElementById('total-amount').textContent = formatMoney(total, state.currency);
+      document.getElementById('split-val-carlos').textContent = formatMoney(totalCarlos, state.currency);
+      document.getElementById('split-val-marlene').textContent = formatMoney(totalMarlene, state.currency);
+
+      // Limite mensal
       const limit = Number(state.budgets[state.currency]) || 0;
       const progressWrap = document.getElementById('progress-wrap');
-      const setBudgetBtn = document.getElementById('set-budget-btn');
-
       if (limit > 0) {
         progressWrap.style.display = 'block';
-        setBudgetBtn.textContent = 'Editar Limite';
         const pct = Math.min((total / limit) * 100, 100);
         const realPct = Math.round((total / limit) * 100);
         const fill = document.getElementById('progress-fill');
@@ -764,32 +1242,28 @@
         fill.style.backgroundColor =
           realPct > 100 ? 'var(--danger)' : realPct >= 80 ? 'var(--warning)' : 'var(--active-primary)';
 
-        document.getElementById('budget-status-text').textContent = `${realPct}% utilizado`;
+        document.getElementById('budget-status-text').textContent = `${realPct}% do limite`;
         document.getElementById('budget-limit-text').textContent = `Limite: ${formatMoney(limit, state.currency)}`;
       } else {
         progressWrap.style.display = 'none';
-        setBudgetBtn.textContent = 'Definir Limite';
       }
 
-      // Breakdown por categoria
-      const breakdownGrid = document.getElementById('breakdown-grid');
-      breakdownGrid.innerHTML = cats
+      // Breakdown categorias
+      document.getElementById('breakdown-grid').innerHTML = cats
         .map(cat => {
           const sum = monthExpenses
             .filter(e => e.category === cat.id)
             .reduce((acc, e) => acc + Number(e.amount), 0);
           return `
             <div class="cat-stat">
-              <div class="cat-stat-top">
-                <span>${cat.icon} ${cat.name}</span>
-              </div>
+              <div class="cat-stat-top">${cat.icon} ${cat.name}</div>
               <div class="cat-stat-val">${formatMoney(sum, state.currency)}</div>
             </div>
           `;
         })
         .join('');
 
-      // Pills de filtro
+      // Pills filtro
       const pillsEl = document.getElementById('category-pills');
       pillsEl.innerHTML =
         `<button type="button" class="pill ${state.filterCategory === 'ALL' ? 'active' : ''}" data-cat="ALL">Todas (${monthExpenses.length})</button>` +
@@ -803,11 +1277,11 @@
       // Lista de despesas
       const filtered = monthExpenses
         .filter(e => state.filterCategory === 'ALL' || e.category === state.filterCategory)
-        .sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+        .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
 
       const listEl = document.getElementById('expense-list');
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">Sem despesas registadas neste separador para ${state.month}.</div>`;
+        listEl.innerHTML = `<div class="empty-state">🪺 Nenhuma despesa no ninho para ${state.month}.</div>`;
         return;
       }
 
@@ -815,6 +1289,10 @@
         .map(item => {
           const catObj = cats.find(c => c.id === item.category) || { icon: '🧾', name: 'Outro' };
           const formattedDate = item.date.split('-').reverse().join('/');
+          const who = item.by === 'marlene' ? 'marlene' : 'carlos';
+          const whoName = USERS[who].name;
+          const deleteKey = item.docId || item.localId;
+
           return `
             <div class="expense-item">
               <div class="expense-left">
@@ -822,6 +1300,9 @@
                 <div class="expense-info">
                   <div class="expense-desc">${escapeHtml(item.desc)}</div>
                   <div class="expense-meta">
+                    <span class="who-tag ${who}">
+                      ${SQUIRREL_SVGS[who](18)} ${whoName}
+                    </span>
                     <span>${catObj.name}</span>
                     <span>•</span>
                     <span>${formattedDate}</span>
@@ -831,7 +1312,7 @@
               </div>
               <div class="expense-right">
                 <div class="expense-val">${formatMoney(item.amount, item.currency)}</div>
-                <button type="button" class="btn-del" data-id="${item.id}" title="Eliminar">✕</button>
+                <button type="button" class="btn-del" data-del="${deleteKey}" title="Eliminar">✕</button>
               </div>
             </div>
           `;
@@ -845,7 +1326,7 @@
       return div.innerHTML;
     }
 
-    // Eventos
+    // Eventos de Navegação
     monthPicker.value = state.month;
     syncDefaultDateWithMonth();
 
@@ -883,12 +1364,11 @@
     });
 
     categorySelect.addEventListener('change', () => {
-      if (categorySelect.value === 'fixas') {
-        isFixedInput.checked = true;
-      }
+      if (categorySelect.value === 'fixas') isFixedInput.checked = true;
     });
 
-    expenseForm.addEventListener('submit', e => {
+    // Adicionar Despesa
+    document.getElementById('expense-form').addEventListener('submit', async e => {
       e.preventDefault();
       const desc = descInput.value.trim();
       const amount = parseFloat(amountInput.value);
@@ -898,27 +1378,34 @@
 
       if (!desc || isNaN(amount) || amount <= 0 || !date) return;
 
-      state.expenses.push({
-        id: Date.now(),
+      const newExpense = {
         currency: state.currency,
         desc,
         amount,
         category,
         date,
-        isFixed
-      });
+        isFixed,
+        by: state.currentUser || 'carlos',
+        createdAt: Date.now()
+      };
 
-      // Se a data inserida for de outro mês, acompanha esse mês
       state.month = date.slice(0, 7);
       monthPicker.value = state.month;
-
-      saveState();
       descInput.value = '';
       amountInput.value = '';
       isFixedInput.checked = category === 'fixas';
-      render();
+
+      if (useFirebase && db) {
+        await addDoc(collection(db, 'ninho_expenses'), newExpense);
+      } else {
+        newExpense.localId = String(Date.now());
+        state.expenses.push(newExpense);
+        saveLocalFallback();
+        render();
+      }
     });
 
+    // Filtrar por Categoria
     document.getElementById('category-pills').addEventListener('click', e => {
       const pill = e.target.closest('.pill');
       if (!pill) return;
@@ -926,36 +1413,48 @@
       render();
     });
 
-    document.getElementById('expense-list').addEventListener('click', e => {
+    // Eliminar Despesa
+    document.getElementById('expense-list').addEventListener('click', async e => {
       const delBtn = e.target.closest('.btn-del');
       if (!delBtn) return;
-      const id = Number(delBtn.dataset.id);
-      if (confirm('Eliminar este registo?')) {
-        state.expenses = state.expenses.filter(item => item.id !== id);
-        saveState();
+      const key = delBtn.dataset.del;
+      if (!confirm('Eliminar esta despesa do ninho?')) return;
+
+      if (useFirebase && db) {
+        await deleteDoc(doc(db, 'ninho_expenses', key));
+      } else {
+        state.expenses = state.expenses.filter(item => item.localId !== key);
+        saveLocalFallback();
         render();
       }
     });
 
-    document.getElementById('set-budget-btn').addEventListener('click', () => {
+    // Definir Limite Mensal
+    document.getElementById('set-budget-btn').addEventListener('click', async () => {
       const currLabel = state.currency === 'KZ' ? 'Kwanzas (Kz)' : 'Euros (€)';
       const current = state.budgets[state.currency] || '';
-      const val = prompt(`Define o limite mensal para ${currLabel} (0 para remover):`, current);
-      if (val !== null) {
-        const num = parseFloat(val.replace(',', '.'));
-        state.budgets[state.currency] = isNaN(num) || num < 0 ? 0 : num;
-        saveState();
+      const val = prompt(`Define o limite mensal do Ninho em ${currLabel} (0 para remover):`, current);
+      if (val === null) return;
+
+      const num = parseFloat(val.replace(',', '.'));
+      state.budgets[state.currency] = isNaN(num) || num < 0 ? 0 : num;
+
+      if (useFirebase && db) {
+        await setDoc(doc(db, 'ninho_config', 'budgets'), state.budgets, { merge: true });
+      } else {
+        saveLocalFallback();
         render();
       }
     });
 
-    document.getElementById('copy-fixed-btn').addEventListener('click', () => {
+    // Repetir Despesas Fixas do Mês Anterior
+    document.getElementById('copy-fixed-btn').addEventListener('click', async () => {
       const [y, m] = state.month.split('-').map(Number);
       const prevDate = new Date(y, m - 2, 1);
       const prevMonth = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
 
       const fixedFromPrev = state.expenses.filter(
-        e => e.currency === state.currency && e.date.startsWith(prevMonth) && e.isFixed
+        e => e.currency === state.currency && e.date && e.date.startsWith(prevMonth) && e.isFixed
       );
 
       if (fixedFromPrev.length === 0) {
@@ -967,28 +1466,49 @@
         return;
       }
 
-      fixedFromPrev.forEach((item, idx) => {
-        const day = item.date.slice(8, 10) || '01';
-        state.expenses.push({
-          ...item,
-          id: Date.now() + idx,
-          date: `${state.month}-${day}`
+      if (useFirebase && db) {
+        const batch = writeBatch(db);
+        fixedFromPrev.forEach((item, idx) => {
+          const day = item.date.slice(8, 10) || '01';
+          const ref = doc(collection(db, 'ninho_expenses'));
+          batch.set(ref, {
+            currency: item.currency,
+            desc: item.desc,
+            amount: item.amount,
+            category: item.category,
+            date: `${state.month}-${day}`,
+            isFixed: true,
+            by: state.currentUser || item.by || 'carlos',
+            createdAt: Date.now() + idx
+          });
         });
-      });
-
-      saveState();
-      render();
+        await batch.commit();
+      } else {
+        fixedFromPrev.forEach((item, idx) => {
+          const day = item.date.slice(8, 10) || '01';
+          state.expenses.push({
+            ...item,
+            localId: String(Date.now() + idx),
+            date: `${state.month}-${day}`,
+            by: state.currentUser || item.by || 'carlos'
+          });
+        });
+        saveLocalFallback();
+        render();
+      }
     });
 
     // Exportar CSV
     document.getElementById('export-csv-btn').addEventListener('click', () => {
-      const rows = [['Data', 'Moeda', 'Categoria', 'Descricao', 'Valor', 'Fixa']];
+      const rows = [['Data', 'Quem', 'Moeda', 'Categoria', 'Descricao', 'Valor', 'Fixa']];
       const allCats = [...CATEGORIES.KZ, ...CATEGORIES.EUR];
 
       state.expenses.forEach(e => {
         const catName = (allCats.find(c => c.id === e.category) || {}).name || e.category;
+        const whoName = (USERS[e.by] || USERS.carlos).name;
         rows.push([
           e.date,
+          whoName,
           e.currency,
           catName,
           `"${e.desc.replace(/"/g, '""')}"`,
@@ -1002,51 +1522,24 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `despesas_${state.month}.csv`;
+      a.download = `ninho_despesas_${state.month}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     });
 
-    // Exportar / Importar JSON
+    // Exportar JSON
     document.getElementById('export-json-btn').addEventListener('click', () => {
       const payload = JSON.stringify({ expenses: state.expenses, budgets: state.budgets }, null, 2);
       const blob = new Blob([payload], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `backup_financas_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `backup_ninho_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     });
 
-    document.getElementById('import-json-btn').addEventListener('click', () => {
-      document.getElementById('import-file').click();
-    });
-
-    document.getElementById('import-file').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (Array.isArray(parsed.expenses)) {
-            state.expenses = parsed.expenses;
-            if (parsed.budgets) state.budgets = parsed.budgets;
-            saveState();
-            render();
-            alert('Backup restaurado com sucesso!');
-          } else {
-            alert('Ficheiro inválido.');
-          }
-        } catch {
-          alert('Erro ao ler o ficheiro JSON.');
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
-
+    initFirebaseIfConfigured();
     updateCurrencyUI();
   </script>
 </body>
