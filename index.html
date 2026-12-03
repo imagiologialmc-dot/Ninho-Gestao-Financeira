@@ -6,11 +6,227 @@
   <meta name="theme-color" content="#7c2d12" id="meta-theme-color" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="O Nosso Ninho" />
   <title>O Nosso Ninho | Gestão Financeira</title>
+  <link rel="icon" type="image/png" id="app-favicon" />
+  <link rel="apple-touch-icon" sizes="512x512" id="apple-touch-icon" />
+  <link rel="manifest" id="app-manifest" />
+  <script>
+    (function setupAppIconAndManifest() {
+      function renderNestIcon(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const s = size / 512;
+        ctx.scale(s, s);
+
+        // Fundo quente dourado/creme (preenchimento total para ícones Android e iOS)
+        const bgGrad = ctx.createRadialGradient(256, 210, 40, 256, 256, 360);
+        bgGrad.addColorStop(0, '#fffbeb');
+        bgGrad.addColorStop(0.55, '#fde68a');
+        bgGrad.addColorStop(1, '#f59e0b');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Brilhos suaves de fundo
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.beginPath(); ctx.arc(125, 120, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(395, 105, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(415, 155, 10, 0, Math.PI * 2); ctx.fill();
+
+        // Ramo de árvore castanho por baixo do ninho
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 34;
+        ctx.beginPath();
+        ctx.moveTo(56, 372);
+        ctx.quadraticCurveTo(256, 396, 456, 354);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.moveTo(56, 372);
+        ctx.quadraticCurveTo(256, 396, 456, 354);
+        ctx.stroke();
+
+        // Pequeno galho lateral
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 20;
+        ctx.beginPath();
+        ctx.moveTo(372, 368);
+        ctx.lineTo(426, 412);
+        ctx.stroke();
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.moveTo(372, 368);
+        ctx.lineTo(426, 412);
+        ctx.stroke();
+
+        // Folhinhas verdes fofas nas pontas do ramo
+        function drawLeaf(x, y, angle, scale) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          ctx.scale(scale, scale);
+          ctx.fillStyle = '#2d6a4f';
+          ctx.strokeStyle = '#1b4332';
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(36, -34, 82, 0);
+          ctx.quadraticCurveTo(36, 34, 0, 0);
+          ctx.fill();
+          ctx.stroke();
+          ctx.strokeStyle = '#95d5b2';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(10, 0);
+          ctx.lineTo(62, 0);
+          ctx.stroke();
+          ctx.restore();
+        }
+        drawLeaf(88, 365, -2.55, 0.95);
+        drawLeaf(76, 378, 2.65, 0.8);
+        drawLeaf(432, 354, -0.55, 1.0);
+        drawLeaf(422, 408, 0.55, 0.85);
+
+        // Interior acolhedor do ninho (parte de trás)
+        ctx.fillStyle = '#92400e';
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.ellipse(256, 268, 138, 46, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Palhinha dourada fofa no interior
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.ellipse(256, 272, 122, 34, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Três ovinhos pastel fofos no ninho (Olívia, Carlinhos e Kelia)
+        function drawEgg(cx, cy, rx, ry, rot, fill, dotColor) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rot);
+          ctx.fillStyle = fill;
+          ctx.strokeStyle = '#451a03';
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(255,255,255,0.65)';
+          ctx.beginPath();
+          ctx.ellipse(-rx * 0.32, -ry * 0.28, rx * 0.22, ry * 0.32, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = dotColor;
+          ctx.beginPath(); ctx.arc(rx * 0.25, ry * 0.1, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(rx * 0.05, ry * 0.35, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        drawEgg(208, 250, 29, 38, -0.22, '#fecdd3', '#fb7185');
+        drawEgg(304, 250, 29, 38, 0.22, '#a5f3fc', '#06b6d4');
+        drawEgg(256, 240, 32, 42, 0, '#ddd6fe', '#8b5cf6');
+
+        // Taça exterior do ninho entrelaçada
+        ctx.fillStyle = '#b45309';
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(114, 266);
+        ctx.bezierCurveTo(114, 378, 398, 378, 398, 266);
+        ctx.quadraticCurveTo(256, 304, 114, 266);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Raminhos entrelaçados cartoon no ninho
+        const twigs = [
+          { x1: 112, y1: 274, cx: 256, cy: 314, x2: 400, y2: 274, c: '#d97706', w: 13 },
+          { x1: 124, y1: 298, cx: 256, cy: 338, x2: 388, y2: 296, c: '#92400e', w: 12 },
+          { x1: 142, y1: 320, cx: 256, cy: 358, x2: 370, y2: 318, c: '#f59e0b', w: 11 },
+          { x1: 168, y1: 340, cx: 256, cy: 372, x2: 344, y2: 338, c: '#78350f', w: 10 }
+        ];
+        twigs.forEach(t => {
+          ctx.strokeStyle = '#451a03';
+          ctx.lineWidth = t.w + 7;
+          ctx.beginPath();
+          ctx.moveTo(t.x1, t.y1);
+          ctx.quadraticCurveTo(t.cx, t.cy, t.x2, t.y2);
+          ctx.stroke();
+
+          ctx.strokeStyle = t.c;
+          ctx.lineWidth = t.w;
+          ctx.beginPath();
+          ctx.moveTo(t.x1, t.y1);
+          ctx.quadraticCurveTo(t.cx, t.cy, t.x2, t.y2);
+          ctx.stroke();
+        });
+
+        // Pequena bolota dourada encostada ao ninho
+        ctx.save();
+        ctx.translate(348, 336);
+        ctx.rotate(0.35);
+        ctx.fillStyle = '#fbbf24';
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.ellipse(0, 6, 20, 24, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath();
+        ctx.ellipse(0, -10, 23, 11, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        return canvas.toDataURL('image/png');
+      }
+
+      try {
+        const icon192 = renderNestIcon(192);
+        const icon512 = renderNestIcon(512);
+
+        const iconLink = document.getElementById('app-favicon');
+        if (iconLink) iconLink.href = icon192;
+
+        const appleLink = document.getElementById('apple-touch-icon');
+        if (appleLink) appleLink.href = icon512;
+
+        const manifest = {
+          name: 'O Nosso Ninho',
+          short_name: 'O Nosso Ninho',
+          description: 'Gestão Financeira do Ninho - Kwanzas, Euros e Escola',
+          start_url: window.location.origin + window.location.pathname,
+          scope: window.location.origin + window.location.pathname,
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#fdf6ec',
+          theme_color: '#7c2d12',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+        const manifestLink = document.getElementById('app-manifest');
+        if (manifestLink) manifestLink.href = manifestUrl;
+      } catch (e) {
+        console.warn('Erro ao gerar ícone do Ninho:', e);
+      }
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐿️</text></svg>">
   <style>
     :root {
       /* Tema Base (Carlos - Madeira, Âmbar & Floresta) */
