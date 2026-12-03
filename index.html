@@ -22,7 +22,7 @@
         const s = size / 512;
         ctx.scale(s, s);
 
-        // Fundo quente dourado/creme (preenchimento total para ícones Android e iOS)
+        // Fundo quente dourado/creme
         const bgGrad = ctx.createRadialGradient(256, 210, 40, 256, 256, 360);
         bgGrad.addColorStop(0, '#fffbeb');
         bgGrad.addColorStop(0.55, '#fde68a');
@@ -94,7 +94,7 @@
         drawLeaf(432, 354, -0.55, 1.0);
         drawLeaf(422, 408, 0.55, 0.85);
 
-        // Interior acolhedor do ninho (parte de trás)
+        // Interior acolhedor do ninho
         ctx.fillStyle = '#92400e';
         ctx.strokeStyle = '#451a03';
         ctx.lineWidth = 10;
@@ -109,7 +109,7 @@
         ctx.ellipse(256, 272, 122, 34, 0, 0, Math.PI * 2);
         ctx.fill();
 
-        // Três ovinhos pastel fofos no ninho (Olívia, Carlinhos e Kelia)
+        // Três ovinhos pastel fofos no ninho
         function drawEgg(cx, cy, rx, ry, rot, fill, dotColor) {
           ctx.save();
           ctx.translate(cx, cy);
@@ -193,6 +193,7 @@
       try {
         const icon192 = renderNestIcon(192);
         const icon512 = renderNestIcon(512);
+        window.NEST_ICON_DATA_URL = icon192;
 
         const iconLink = document.getElementById('app-favicon');
         if (iconLink) iconLink.href = icon192;
@@ -445,7 +446,7 @@
       background: #fff;
       border: 3px solid #e6d2bc;
       border-radius: 24px;
-      padding: 12px 10px;
+      padding: 14px 10px;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease;
       display: flex;
@@ -474,14 +475,14 @@
     }
 
     .squirrel-card span.name {
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: #4a200c;
     }
 
     .squirrel-card span.role {
-      font-size: 0.76rem;
-      color: #8c6249;
+      font-size: 1.15rem;
+      line-height: 1;
     }
 
     /* Header */
@@ -513,15 +514,17 @@
     }
 
     .brand-icon {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       background: var(--brand-box-bg);
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      overflow: hidden;
+      padding: 2px;
       box-shadow: 0 3px 0 var(--brand-box-shadow);
+      flex-shrink: 0;
     }
 
     .brand h1 {
@@ -769,12 +772,12 @@
       background: #fff;
       border: 2px solid var(--border);
       border-radius: 16px;
-      padding: 8px 6px;
+      padding: 10px 6px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
     }
 
     .kid-stat-card.olivia {
@@ -793,21 +796,15 @@
     }
 
     .kid-stat-name {
-      font-size: 0.82rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--wood-dark);
-    }
-
-    .kid-stat-age {
-      font-size: 0.68rem;
-      color: var(--text-muted);
     }
 
     .kid-stat-val {
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: var(--wood-dark);
-      margin-top: 2px;
     }
 
     .progress-wrap {
@@ -930,24 +927,19 @@
       background: #fff;
       border: 2.5px solid var(--border);
       border-radius: 16px;
-      padding: 8px 4px;
+      padding: 9px 4px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 4px;
       transition: all 0.15s ease;
     }
 
     .kid-choice-btn .k-name {
-      font-size: 0.86rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--wood-dark);
-    }
-
-    .kid-choice-btn .k-age {
-      font-size: 0.68rem;
-      color: var(--text-muted);
     }
 
     .kid-choice-btn.active.olivia {
@@ -1226,12 +1218,12 @@
         <button type="button" class="squirrel-card carlos" data-select-user="carlos">
           <div id="avatar-card-carlos"></div>
           <span class="name">Carlos</span>
-          <span class="role">Tema Madeira & Âmbar 🌰</span>
+          <span class="role">🌰</span>
         </button>
         <button type="button" class="squirrel-card marlene" data-select-user="marlene">
           <div id="avatar-card-marlene"></div>
           <span class="name">Marlene</span>
-          <span class="role">Tema Ameixa & Rosa 🌸</span>
+          <span class="role">🌸</span>
         </button>
       </div>
     </div>
@@ -1242,7 +1234,7 @@
     <div class="header-inner">
       <div class="header-top">
         <div class="brand">
-          <div class="brand-icon">🪺</div>
+          <div class="brand-icon" id="header-nest-icon"></div>
           <div>
             <h1>O Nosso Ninho</h1>
             <div class="sync-pill" id="sync-status">🟠 A aguardar código</div>
@@ -1316,19 +1308,16 @@
         <div class="kid-stat-card olivia">
           <div id="stat-avatar-olivia"></div>
           <div class="kid-stat-name">Olívia</div>
-          <div class="kid-stat-age">3 anos</div>
           <div class="kid-stat-val" id="stat-val-olivia">0 Kz</div>
         </div>
         <div class="kid-stat-card carlinhos">
           <div id="stat-avatar-carlinhos"></div>
           <div class="kid-stat-name">Carlinhos</div>
-          <div class="kid-stat-age">3 anos</div>
           <div class="kid-stat-val" id="stat-val-carlinhos">0 Kz</div>
         </div>
         <div class="kid-stat-card kelia">
           <div id="stat-avatar-kelia"></div>
           <div class="kid-stat-name">Kelia</div>
-          <div class="kid-stat-age">9 anos</div>
           <div class="kid-stat-val" id="stat-val-kelia">0 Kz</div>
         </div>
       </div>
@@ -1362,17 +1351,14 @@
             <button type="button" class="kid-choice-btn olivia active" data-kid="olivia">
               <div id="choice-avatar-olivia"></div>
               <span class="k-name">Olívia</span>
-              <span class="k-age">3 anos</span>
             </button>
             <button type="button" class="kid-choice-btn carlinhos" data-kid="carlinhos">
               <div id="choice-avatar-carlinhos"></div>
               <span class="k-name">Carlinhos</span>
-              <span class="k-age">3 anos</span>
             </button>
             <button type="button" class="kid-choice-btn kelia" data-kid="kelia">
               <div id="choice-avatar-kelia"></div>
               <span class="k-name">Kelia</span>
-              <span class="k-age">9 anos</span>
             </button>
           </div>
         </div>
@@ -1566,9 +1552,9 @@
     };
 
     const KIDS = {
-      olivia: { id: 'olivia', name: 'Olívia', age: '3 anos' },
-      carlinhos: { id: 'carlinhos', name: 'Carlinhos', age: '3 anos' },
-      kelia: { id: 'kelia', name: 'Kelia', age: '9 anos' }
+      olivia: { id: 'olivia', name: 'Olívia' },
+      carlinhos: { id: 'carlinhos', name: 'Carlinhos' },
+      kelia: { id: 'kelia', name: 'Kelia' }
     };
 
     const CATEGORIES = {
@@ -1620,13 +1606,19 @@
       budgets: JSON.parse(localStorage.getItem(LOCAL_BUDGETS_KEY) || '{"KZ":0,"EUR":0,"ESCOLA":0}')
     };
 
+    // Ícone do Ninho no cabeçalho
+    const headerNestIcon = document.getElementById('header-nest-icon');
+    if (window.NEST_ICON_DATA_URL) {
+      headerNestIcon.innerHTML = `<img src="${window.NEST_ICON_DATA_URL}" alt="O Nosso Ninho" style="width:100%;height:100%;object-fit:cover;border-radius:11px;display:block;" />`;
+    }
+
     document.getElementById('avatar-card-carlos').innerHTML = SQUIRREL_SVGS.carlos(90);
     document.getElementById('avatar-card-marlene').innerHTML = SQUIRREL_SVGS.marlene(90);
     document.getElementById('split-avatar-carlos').innerHTML = SQUIRREL_SVGS.carlos(28);
     document.getElementById('split-avatar-marlene').innerHTML = SQUIRREL_SVGS.marlene(28);
 
     Object.keys(KIDS).forEach(kidId => {
-      document.getElementById(`stat-avatar-${kidId}`).innerHTML = SQUIRREL_SVGS[kidId](42);
+      document.getElementById(`stat-avatar-${kidId}`).innerHTML = SQUIRREL_SVGS[kidId](44);
       document.getElementById(`choice-avatar-${kidId}`).innerHTML = SQUIRREL_SVGS[kidId](46);
     });
 
@@ -1909,7 +1901,7 @@
 
       const listEl = document.getElementById('expense-list');
       if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">🪺 Nenhuma despesa registada neste separador para ${state.month}.</div>`;
+        listEl.innerHTML = `<div class="empty-state">🌰 Nenhuma despesa registada neste separador para ${state.month}.</div>`;
         return;
       }
 
@@ -2165,7 +2157,7 @@
       state.expenses.forEach(e => {
         const catName = (allCats.find(c => c.id === e.category) || {}).name || e.category;
         const whoName = (USERS[e.by] || USERS.carlos).name;
-        const kidName = e.kid && KIDS[e.kid] ? `${KIDS[e.kid].name} (${KIDS[e.kid].age})` : '-';
+        const kidName = e.kid && KIDS[e.kid] ? KIDS[e.kid].name : '-';
         rows.push([
           e.date,
           e.section || e.currency || 'KZ',
