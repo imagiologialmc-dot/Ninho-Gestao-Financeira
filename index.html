@@ -997,10 +997,10 @@
     <div class="nest-modal">
       <div class="nest-badge">🔒 Ninho Protegido</div>
       <h2>Entrar no Ninho</h2>
-      <p>Insere o código secreto e escolhe o teu esquilo</p>
+      <p>Digita o código do ninho e escolhe o teu esquilo</p>
 
       <div class="secret-box">
-        <label for="secret-code-input">🔑 Código Secreto do Ninho</label>
+        <label for="secret-code-input">🔑 Código do Ninho</label>
         <input type="password" id="secret-code-input" placeholder="Digita o código..." autocomplete="off" />
       </div>
 
@@ -1071,7 +1071,7 @@
     <section class="card">
       <div class="summary-header">
         <div>
-          <div class="total-label" id="total-label">Total do Ninho em Kwanzas</div>
+          <div class="total-label" id="total-label">Total da Casa em Kwanzas</div>
           <div class="total-amount" id="total-amount">0 Kz</div>
         </div>
         <button type="button" class="budget-btn" id="set-budget-btn">🎯 Limite Mensal</button>
@@ -1205,22 +1205,24 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
-    // 1. COLA AQUI A TUA CONFIGURAÇÃO DO FIREBASE
+    // 1. CÓDIGO DO NINHO (ninho26) + CONFIGURAÇÃO DO FIREBASE
     // =========================================================================
+    const NEST_CODE = "ninho26";
+
     const firebaseConfig = {
-      apiKey: "COLA_AQUI_A_TUA_API_KEY",
-      authDomain: "COLA_AQUI_O_TEU_AUTH_DOMAIN",
-      projectId: "COLA_AQUI_O_TEU_PROJECT_ID",
-      storageBucket: "COLA_AQUI_O_TEU_STORAGE_BUCKET",
-      messagingSenderId: "COLA_AQUI_O_TEU_SENDER_ID",
-      appId: "COLA_AQUI_O_TEU_APP_ID"
+      apiKey: "AIzaSyADT_i030fyIzEt3aNPwnfGTxADOhMM_SU",
+      authDomain: "ninho-gestao-financeira.firebaseapp.com",
+      projectId: "ninho-gestao-financeira",
+      storageBucket: "ninho-gestao-financeira.firebasestorage.app",
+      messagingSenderId: "628177844892",
+      appId: "1:628177844892:web:2d85e52096cc34ca804b59",
+      measurementId: "G-NVMY2LN0V2"
     };
 
     // =========================================================================
     // 2. AVATARES CARTOON DOS 5 ESQUILOS (Carlos, Marlene, Olívia, Carlinhos, Kelia)
     // =========================================================================
     const SQUIRREL_SVGS = {
-      // Carlos (Pai - Esquilo Laranja com topete e dentinhos)
       carlos: (size = 86) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <path d="M36 96 C6 96, 2 50, 26 36 C44 26, 54 44, 42 56 C32 65, 44 76, 52 72" fill="#ea580c" stroke="#7c2d12" stroke-width="3.5" stroke-linecap="round"/>
@@ -1245,7 +1247,6 @@
           <circle cx="84" cy="84" r="7" fill="#f97316" stroke="#7c2d12" stroke-width="3"/>
         </svg>
       `,
-      // Marlene (Mãe - Esquilo Bege com lacinho rosa)
       marlene: (size = 86) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <path d="M84 96 C114 96, 118 50, 94 36 C76 26, 66 44, 78 56 C88 65, 76 76, 68 72" fill="#b89f8d" stroke="#5c4033" stroke-width="3.5" stroke-linecap="round"/>
@@ -1274,7 +1275,6 @@
           <circle cx="37" cy="84" r="6.5" fill="#cbb5a3" stroke="#5c4033" stroke-width="3"/>
         </svg>
       `,
-      // Olívia (3 anos - Pequena esquilinha bebé com florzinha coral)
       olivia: (size = 44) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <path d="M84 98 C108 98, 110 62, 90 52 C76 46, 70 60, 80 68" fill="#f4a261" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
@@ -1282,13 +1282,11 @@
           <circle cx="40" cy="38" r="9" fill="#f6bd60" stroke="#7c2d12" stroke-width="4"/>
           <circle cx="72" cy="38" r="9" fill="#f6bd60" stroke="#7c2d12" stroke-width="4"/>
           <circle cx="56" cy="58" r="27" fill="#f6bd60" stroke="#7c2d12" stroke-width="4"/>
-          <!-- Florzinha coral na orelha -->
           <circle cx="74" cy="34" r="7" fill="#fb7185" stroke="#881337" stroke-width="2.5"/>
           <circle cx="74" cy="34" r="2.5" fill="#fef08a"/>
           <ellipse cx="56" cy="67" rx="20" ry="13" fill="#fff3e0"/>
           <ellipse cx="41" cy="64" rx="4.5" ry="3" fill="#fda4af" opacity="0.85"/>
           <ellipse cx="71" cy="64" rx="4.5" ry="3" fill="#fda4af" opacity="0.85"/>
-          <!-- Olhos redondos de bebé -->
           <circle cx="46" cy="54" r="8.5" fill="#ffffff" stroke="#7c2d12" stroke-width="2.5"/>
           <circle cx="66" cy="54" r="8.5" fill="#ffffff" stroke="#7c2d12" stroke-width="2.5"/>
           <circle cx="47" cy="55" r="4.8" fill="#291509"/>
@@ -1299,7 +1297,6 @@
           <path d="M50 69 Q56 75 62 69" fill="none" stroke="#7c2d12" stroke-width="2.8" stroke-linecap="round"/>
         </svg>
       `,
-      // Carlinhos (3 anos - Pequeno esquilinho bebé com boné azul-turquesa)
       carlinhos: (size = 44) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <path d="M36 98 C12 98, 10 62, 30 52 C44 46, 50 60, 40 68" fill="#ea580c" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
@@ -1307,7 +1304,6 @@
           <circle cx="48" cy="38" r="9" fill="#fb923c" stroke="#7c2d12" stroke-width="4"/>
           <circle cx="80" cy="38" r="9" fill="#fb923c" stroke="#7c2d12" stroke-width="4"/>
           <circle cx="64" cy="58" r="27" fill="#fb923c" stroke="#7c2d12" stroke-width="4"/>
-          <!-- Pequeno boné azul bebé -->
           <path d="M47 36 Q64 21 81 36 Z" fill="#06b6d4" stroke="#164e63" stroke-width="3" stroke-linejoin="round"/>
           <path d="M64 35 L86 38" stroke="#0891b2" stroke-width="4" stroke-linecap="round"/>
           <ellipse cx="64" cy="67" rx="20" ry="13" fill="#ffedd5"/>
@@ -1322,7 +1318,6 @@
           <path d="M57 68 Q64 74 71 68" fill="none" stroke="#7c2d12" stroke-width="2.8" stroke-linecap="round"/>
         </svg>
       `,
-      // Kelia (9 anos - Esquilinha crescida com bandolete roxa e estrelinha)
       kelia: (size = 44) => `
         <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
           <path d="M84 96 C112 96, 115 54, 92 40 C75 31, 67 47, 78 58" fill="#d97706" stroke="#5c2d16" stroke-width="3.8" stroke-linecap="round"/>
@@ -1330,7 +1325,6 @@
           <ellipse cx="41" cy="32" rx="6.5" ry="10.5" transform="rotate(-15 41 32)" fill="#e09f5a" stroke="#5c2d16" stroke-width="3.5"/>
           <ellipse cx="69" cy="32" rx="6.5" ry="10.5" transform="rotate(15 69 32)" fill="#e09f5a" stroke="#5c2d16" stroke-width="3.5"/>
           <circle cx="55" cy="54" r="25.5" fill="#e09f5a" stroke="#5c2d16" stroke-width="3.8"/>
-          <!-- Bandolete lilás/roxa com estrela -->
           <path d="M32 45 Q55 24 78 45" fill="none" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round"/>
           <polygon points="73,30 75,35 80,35 76,38 77,43 73,40 69,43 70,38 66,35 71,35" fill="#fde047" stroke="#713f12" stroke-width="1.5"/>
           <ellipse cx="54" cy="63" rx="18" ry="12.5" fill="#fef3c7"/>
@@ -1401,7 +1395,7 @@
     let state = {
       currentUser: localStorage.getItem(ACTIVE_USER_KEY) || 'carlos',
       secretCode: localStorage.getItem(SECRET_CODE_KEY) || '',
-      activeTab: 'KZ', // 'KZ', 'EUR' ou 'ESCOLA'
+      activeTab: 'KZ',
       selectedKid: 'olivia',
       filterKid: 'ALL',
       filterCategory: 'ALL',
@@ -1410,7 +1404,6 @@
       budgets: JSON.parse(localStorage.getItem(LOCAL_BUDGETS_KEY) || '{"KZ":0,"EUR":0,"ESCOLA":0}')
     };
 
-    // Preencher Avatares Estáticos
     document.getElementById('avatar-card-carlos').innerHTML = SQUIRREL_SVGS.carlos(90);
     document.getElementById('avatar-card-marlene').innerHTML = SQUIRREL_SVGS.marlene(90);
     document.getElementById('split-avatar-carlos').innerHTML = SQUIRREL_SVGS.carlos(28);
@@ -1426,8 +1419,8 @@
     const authError = document.getElementById('auth-error');
     const statusEl = document.getElementById('sync-status');
 
-    if (state.secretCode) {
-      secretInput.value = state.secretCode;
+    if (state.secretCode === NEST_CODE) {
+      secretInput.value = NEST_CODE;
     }
 
     function showAuthError(msg) {
@@ -1440,18 +1433,14 @@
     }
 
     function getExpensesCollectionName() {
-      return `ninho_${state.secretCode}_expenses`;
+      return `ninho_${NEST_CODE}_expenses`;
     }
 
     function getConfigCollectionName() {
-      return `ninho_${state.secretCode}_config`;
+      return `ninho_${NEST_CODE}_config`;
     }
 
     function initFirebaseApp() {
-      if (!firebaseConfig.apiKey || firebaseConfig.apiKey.startsWith('COLA_AQUI')) {
-        statusEl.textContent = '🟠 Modo Local (falta firebaseConfig)';
-        return;
-      }
       try {
         const app = initializeApp(firebaseConfig);
         db = getFirestore(app);
@@ -1466,19 +1455,22 @@
       if (unsubExpenses) { unsubExpenses(); unsubExpenses = null; }
       if (unsubBudgets) { unsubBudgets(); unsubBudgets = null; }
 
+      localStorage.setItem(SECRET_CODE_KEY, NEST_CODE);
+      state.secretCode = NEST_CODE;
+
       if (!useFirebase || !db) {
         applyUserUI(userId);
         userOverlay.classList.add('hidden');
+        statusEl.textContent = '🟠 Modo Local';
         return;
       }
 
-      statusEl.textContent = '⏳ A verificar código...';
+      statusEl.textContent = '⏳ A ligar ao Ninho...';
 
       unsubExpenses = onSnapshot(
         collection(db, getExpensesCollectionName()),
         snapshot => {
           clearAuthError();
-          localStorage.setItem(SECRET_CODE_KEY, state.secretCode);
           applyUserUI(userId);
           userOverlay.classList.add('hidden');
           statusEl.textContent = '🟢 Ninho Protegido';
@@ -1491,14 +1483,9 @@
         },
         err => {
           console.error('Erro de acesso:', err);
-          if (unsubExpenses) { unsubExpenses(); unsubExpenses = null; }
-          if (unsubBudgets) { unsubBudgets(); unsubBudgets = null; }
-          state.expenses = [];
-          render();
-          localStorage.removeItem(SECRET_CODE_KEY);
-          statusEl.textContent = '🔒 Ninho Bloqueado';
+          statusEl.textContent = '🔴 Erro nas Regras Firebase';
           userOverlay.classList.remove('hidden');
-          showAuthError('🔒 Código Secreto incorreto! Verifica as Regras do Firebase.');
+          showAuthError('⚠️ Cria o Firestore Database e publica as regras com ninho_ninho26_expenses no Firebase.');
         }
       );
 
@@ -1514,7 +1501,6 @@
       state.currentUser = userId;
       localStorage.setItem(ACTIVE_USER_KEY, userId);
 
-      // Aplicar classes de tema de cor do Carlos ou da Marlene
       document.body.classList.remove('user-carlos', 'user-marlene');
       document.body.classList.add(`user-${userId}`);
       document.getElementById('meta-theme-color').setAttribute('content', USERS[userId].themeColor);
@@ -1527,12 +1513,11 @@
     document.querySelectorAll('[data-select-user]').forEach(btn => {
       btn.addEventListener('click', () => {
         const userId = btn.dataset.selectUser;
-        const code = secretInput.value.trim();
-        if (!code || !/^[a-zA-Z0-9_-]+$/.test(code)) {
-          showAuthError('Insere um código válido (apenas letras e números, sem espaços).');
+        const typed = secretInput.value.trim().toLowerCase();
+        if (typed !== NEST_CODE.toLowerCase()) {
+          showAuthError('🔒 Código incorreto! Escreve ninho26 para entrar.');
           return;
         }
-        state.secretCode = code;
         connectNestListeners(userId);
       });
     });
@@ -1629,7 +1614,6 @@
         e => matchesActiveTab(e) && e.date && e.date.startsWith(state.month)
       );
 
-      // Totais Gerais e por Pai/Mãe
       const total = monthExpenses.reduce((acc, e) => acc + Number(e.amount), 0);
       const totalCarlos = monthExpenses
         .filter(e => e.by === 'carlos')
@@ -1642,7 +1626,6 @@
       document.getElementById('split-val-carlos').textContent = formatMoney(totalCarlos, tabCurrency);
       document.getElementById('split-val-marlene').textContent = formatMoney(totalMarlene, tabCurrency);
 
-      // Totais por Criança se estiver no separador Escola
       if (state.activeTab === 'ESCOLA') {
         Object.keys(KIDS).forEach(kidId => {
           const kidSum = monthExpenses
@@ -1651,7 +1634,6 @@
           document.getElementById(`stat-val-${kidId}`).textContent = formatMoney(kidSum, 'KZ');
         });
 
-        // Pills filtro por criança
         const kidPillsEl = document.getElementById('kid-filter-pills');
         kidPillsEl.innerHTML =
           `<button type="button" class="pill ${state.filterKid === 'ALL' ? 'active' : ''}" data-kid-filter="ALL">🐿️ Todas as Crianças (${monthExpenses.length})</button>` +
@@ -1663,7 +1645,6 @@
             .join('');
       }
 
-      // Limite Mensal
       const limit = Number(state.budgets[state.activeTab]) || 0;
       const progressWrap = document.getElementById('progress-wrap');
       if (limit > 0) {
@@ -1681,7 +1662,6 @@
         progressWrap.style.display = 'none';
       }
 
-      // Breakdown categorias
       document.getElementById('breakdown-grid').innerHTML = cats
         .map(cat => {
           const sum = monthExpenses
@@ -1696,7 +1676,6 @@
         })
         .join('');
 
-      // Pills filtro categorias
       const pillsEl = document.getElementById('category-pills');
       pillsEl.innerHTML =
         `<button type="button" class="pill ${state.filterCategory === 'ALL' ? 'active' : ''}" data-cat="ALL">Todas (${monthExpenses.length})</button>` +
@@ -1707,7 +1686,6 @@
           })
           .join('');
 
-      // Lista de despesas filtrada
       const filtered = monthExpenses
         .filter(e => state.filterCategory === 'ALL' || e.category === state.filterCategory)
         .filter(e => state.activeTab !== 'ESCOLA' || state.filterKid === 'ALL' || e.kid === state.filterKid)
@@ -1772,7 +1750,6 @@
       return div.innerHTML;
     }
 
-    // Navegação Mês
     monthPicker.value = state.month;
     syncDefaultDateWithMonth();
 
@@ -1802,7 +1779,6 @@
       render();
     });
 
-    // Alternar Separadores (Kz, €, Escola)
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.activeTab = btn.dataset.tab;
@@ -1810,7 +1786,6 @@
       });
     });
 
-    // Escolher Criança no Formulário
     document.querySelectorAll('.kid-choice-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.selectedKid = btn.dataset.kid;
@@ -1825,7 +1800,6 @@
       }
     });
 
-    // Submeter Nova Despesa
     document.getElementById('expense-form').addEventListener('submit', async e => {
       e.preventDefault();
       const desc = descInput.value.trim();
@@ -1858,7 +1832,7 @@
       amountInput.value = '';
       isFixedInput.checked = category === 'fixas' || category === 'propina';
 
-      if (useFirebase && db && state.secretCode) {
+      if (useFirebase && db) {
         await addDoc(collection(db, getExpensesCollectionName()), newExpense);
       } else {
         newExpense.localId = String(Date.now());
@@ -1868,7 +1842,6 @@
       }
     });
 
-    // Filtros
     document.getElementById('kid-filter-pills').addEventListener('click', e => {
       const pill = e.target.closest('[data-kid-filter]');
       if (!pill) return;
@@ -1883,14 +1856,13 @@
       render();
     });
 
-    // Eliminar
     document.getElementById('expense-list').addEventListener('click', async e => {
       const delBtn = e.target.closest('.btn-del');
       if (!delBtn) return;
       const key = delBtn.dataset.del;
       if (!confirm('Eliminar esta despesa do ninho?')) return;
 
-      if (useFirebase && db && state.secretCode) {
+      if (useFirebase && db) {
         await deleteDoc(doc(db, getExpensesCollectionName(), key));
       } else {
         state.expenses = state.expenses.filter(item => item.localId !== key);
@@ -1899,7 +1871,6 @@
       }
     });
 
-    // Limite Mensal
     document.getElementById('set-budget-btn').addEventListener('click', async () => {
       const currLabel = getTabCurrency(state.activeTab) === 'KZ' ? 'Kwanzas (Kz)' : 'Euros (€)';
       const current = state.budgets[state.activeTab] || '';
@@ -1909,7 +1880,7 @@
       const num = parseFloat(val.replace(',', '.'));
       state.budgets[state.activeTab] = isNaN(num) || num < 0 ? 0 : num;
 
-      if (useFirebase && db && state.secretCode) {
+      if (useFirebase && db) {
         await setDoc(doc(db, getConfigCollectionName(), 'budgets'), state.budgets, { merge: true });
       } else {
         saveLocalFallback();
@@ -1917,7 +1888,6 @@
       }
     });
 
-    // Repetir Despesas Fixas do Mês Anterior
     document.getElementById('copy-fixed-btn').addEventListener('click', async () => {
       const [y, m] = state.month.split('-').map(Number);
       const prevDate = new Date(y, m - 2, 1);
@@ -1936,7 +1906,7 @@
         return;
       }
 
-      if (useFirebase && db && state.secretCode) {
+      if (useFirebase && db) {
         const batch = writeBatch(db);
         fixedFromPrev.forEach((item, idx) => {
           const day = item.date.slice(8, 10) || '01';
@@ -1972,7 +1942,6 @@
       }
     });
 
-    // Exportar CSV
     document.getElementById('export-csv-btn').addEventListener('click', () => {
       const rows = [['Data', 'Separador', 'Crianca', 'Quem', 'Moeda', 'Categoria', 'Descricao', 'Valor', 'Fixa']];
       const allCats = [...CATEGORIES.KZ, ...CATEGORIES.EUR, ...CATEGORIES.ESCOLA];
@@ -2004,7 +1973,6 @@
       URL.revokeObjectURL(url);
     });
 
-    // Exportar JSON
     document.getElementById('export-json-btn').addEventListener('click', () => {
       const payload = JSON.stringify({ expenses: state.expenses, budgets: state.budgets }, null, 2);
       const blob = new Blob([payload], { type: 'application/json' });
@@ -2020,7 +1988,7 @@
     initFirebaseApp();
     updateTabUI();
 
-    if (state.secretCode && state.currentUser && USERS[state.currentUser]) {
+    if (state.secretCode === NEST_CODE && state.currentUser && USERS[state.currentUser]) {
       connectNestListeners(state.currentUser);
     }
   </script>
