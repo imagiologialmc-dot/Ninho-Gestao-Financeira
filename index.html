@@ -204,7 +204,7 @@
         const manifest = {
           name: 'O Nosso Ninho',
           short_name: 'O Nosso Ninho',
-          description: 'Gestão Financeira do Ninho - Kwanzas, Euros e Escola',
+          description: 'Gestão Financeira e Lista de Compras do Ninho',
           start_url: window.location.origin + window.location.pathname,
           scope: window.location.origin + window.location.pathname,
           display: 'standalone',
@@ -261,6 +261,10 @@
       --esc-primary: #d97706;
       --esc-shadow: #92400e;
       --esc-soft: #fef3c7;
+
+      --comp-primary: #059669;
+      --comp-shadow: #064e3b;
+      --comp-soft: #d1fae5;
 
       /* Badges dos membros */
       --carlos-color: #ea580c;
@@ -319,7 +323,7 @@
       background-image: radial-gradient(var(--bg-pattern) 1.6px, transparent 1.6px);
       background-size: 22px 22px;
       color: var(--text);
-      padding-bottom: 48px;
+      padding-bottom: 84px;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -341,6 +345,12 @@
       --active-soft: var(--esc-soft);
     }
 
+    body.mode-compras {
+      --active-primary: var(--comp-primary);
+      --active-shadow: var(--comp-shadow);
+      --active-soft: var(--comp-soft);
+    }
+
     /* Ecrã de Acesso / Cadeado do Ninho */
     .user-overlay {
       position: fixed;
@@ -352,6 +362,7 @@
       align-items: center;
       justify-content: center;
       padding: 18px;
+      overflow-y: auto;
     }
 
     .user-overlay.hidden {
@@ -365,7 +376,7 @@
       box-shadow: 0 10px 0 #4a200c, 0 20px 35px rgba(0, 0, 0, 0.35);
       max-width: 440px;
       width: 100%;
-      padding: 24px 20px;
+      padding: 22px 20px;
       text-align: center;
     }
 
@@ -389,22 +400,114 @@
 
     .nest-modal p {
       color: #8c6249;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin-bottom: 14px;
+    }
+
+    /* Cartão de Acesso Direto à Lista de Compras (Sem Código) */
+    .public-cart-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 3px solid #10b981;
+      border-radius: 22px;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 5px 0 #059669;
+      transition: transform 0.15s ease;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .public-cart-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .public-cart-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #059669;
+    }
+
+    .public-cart-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .public-cart-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: #059669;
+      color: #fff;
+      font-size: 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 #064e3b;
+    }
+
+    .public-cart-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #064e3b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .open-pill {
+      font-size: 0.68rem;
+      background: #a7f3d0;
+      color: #065f46;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .public-cart-sub {
+      font-size: 0.8rem;
+      color: #047857;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .divider-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #8c6249;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .divider-label::before,
+    .divider-label::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: #e6d2bc;
     }
 
     .secret-box {
       background: #fff8eb;
       border: 2px dashed #f59e0b;
       border-radius: 18px;
-      padding: 12px;
-      margin-bottom: 16px;
+      padding: 11px;
+      margin-bottom: 14px;
       text-align: left;
     }
 
     .secret-box label {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: #92400e;
       margin-bottom: 5px;
@@ -412,7 +515,7 @@
 
     .secret-box input {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 2px solid #fbbf24;
       border-radius: 12px;
       font-size: 1rem;
@@ -446,13 +549,13 @@
       background: #fff;
       border: 3px solid #e6d2bc;
       border-radius: 24px;
-      padding: 14px 10px;
+      padding: 12px 10px;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       box-shadow: 0 5px 0 #e6d2bc;
     }
 
@@ -475,13 +578,13 @@
     }
 
     .squirrel-card span.name {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 700;
       color: #4a200c;
     }
 
     .squirrel-card span.role {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       line-height: 1;
     }
 
@@ -629,11 +732,11 @@
       padding: 0 14px;
     }
 
-    /* 3 Separadores Principais (Kz, €, Escola) */
+    /* 4 Separadores Principais (Kz, €, Escola, Compras) */
     .tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       background: var(--surface);
       padding: 7px;
       border-radius: 24px;
@@ -645,9 +748,9 @@
     .tab-btn {
       border: 2px solid transparent;
       background: transparent;
-      padding: 10px 4px;
+      padding: 9px 3px;
       border-radius: 16px;
-      font-size: 0.88rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text-muted);
       cursor: pointer;
@@ -660,7 +763,7 @@
     }
 
     .tab-btn span.sub {
-      font-size: 0.68rem;
+      font-size: 0.64rem;
       font-weight: 500;
       opacity: 0.9;
     }
@@ -1181,6 +1284,322 @@
       margin-top: 20px;
     }
 
+    /* =========================================================================
+       ESTILOS DA SECÇÃO DE COMPRAS (MESMA ESTÉTICA CARTOON DO NINHO)
+       ========================================================================= */
+    .shop-subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 20px;
+      border: 3px solid var(--border);
+      box-shadow: 0 4px 0 var(--border);
+      margin-bottom: 14px;
+    }
+
+    .shop-subtab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 6px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .shop-subtab-btn.active {
+      background: var(--comp-primary);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--comp-shadow);
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 2px;
+    }
+
+    .qty-stepper button {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: #fff;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--wood-dark);
+      cursor: pointer;
+    }
+
+    .qty-stepper input {
+      width: 48px;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-weight: 700;
+      padding: 2px;
+    }
+
+    .shop-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 4px 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .shop-count-badge {
+      background: var(--comp-soft);
+      color: var(--comp-shadow);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+    }
+
+    .shop-count-badge.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .shop-item {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 13px;
+      box-shadow: 0 4px 0 var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      transition: all 0.15s ease;
+    }
+
+    .shop-item.clickable {
+      cursor: pointer;
+    }
+
+    .shop-item.pending-card {
+      background: #fffbeb;
+      border-color: #fbbf24;
+      box-shadow: 0 4px 0 #d97706;
+    }
+
+    .shop-item.in-cart {
+      background: #ecfdf5;
+      border-color: #34d399;
+      box-shadow: 0 4px 0 #059669;
+    }
+
+    .shop-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      border: 2.5px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .shop-item.pending-card .shop-check {
+      border-color: #f59e0b;
+    }
+
+    .shop-item.in-cart .shop-check {
+      background: #059669;
+      border-color: #059669;
+    }
+
+    .shop-item.in-cart .shop-item-name {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .badge-pending {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .mini-qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      color: var(--wood-dark);
+      cursor: pointer;
+    }
+
+    .mini-qty-text {
+      min-width: 48px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 9px;
+    }
+
+    .catalog-tile {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 10px;
+      box-shadow: 0 4px 0 var(--border);
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .catalog-tile:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--border);
+    }
+
+    .catalog-tile.in-list {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+
+    .catalog-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #059669;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Barra Fixa Inferior de Validação */
+    .validate-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 4px solid var(--border);
+      padding: 12px 16px;
+      z-index: 50;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .validate-bar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-validate {
+      background: #059669;
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #064e3b;
+      white-space: nowrap;
+    }
+
+    .btn-validate:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #064e3b;
+    }
+
+    /* Modais Auxiliares (Validar Compras & Quantidade Catálogo) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 18, 12, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 4px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 8px 0 var(--wood-dark);
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .summary-box {
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+
+    .summary-box.bought {
+      background: #ecfdf5;
+      border: 2px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .summary-box.pending {
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .summary-box ul {
+      margin-top: 6px;
+      padding-left: 16px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
     @media (max-width: 480px) {
       .form-grid {
         grid-template-columns: 1fr;
@@ -1189,11 +1608,11 @@
         font-size: 1.5rem;
       }
       .tab-btn {
-        font-size: 0.8rem;
-        padding: 9px 2px;
+        font-size: 0.74rem;
+        padding: 8px 2px;
       }
       .tab-btn span.sub {
-        font-size: 0.62rem;
+        font-size: 0.58rem;
       }
     }
   </style>
@@ -1203,9 +1622,26 @@
   <!-- Ecrã de Acesso / Cadeado do Ninho -->
   <div class="user-overlay" id="user-overlay">
     <div class="nest-modal">
-      <div class="nest-badge">🔒 Ninho Protegido</div>
-      <h2>Entrar no Ninho</h2>
-      <p>Digita o código do ninho e escolhe o teu esquilo</p>
+      <div class="nest-badge">🪺 O Nosso Ninho</div>
+      <h2>Bem-vindo ao Ninho</h2>
+      <p>Acede à lista de compras ou entra com o código da família</p>
+
+      <!-- Acesso Direto Sem Código: Lista de Compras -->
+      <button type="button" class="public-cart-btn" id="enter-shopping-guest-btn">
+        <div class="public-cart-left">
+          <div class="public-cart-icon">🛒</div>
+          <div>
+            <div class="public-cart-title">
+              <span>Lista de Compras</span>
+              <span class="open-pill">Sem código</span>
+            </div>
+            <div class="public-cart-sub">Adicionar produtos e quantidades</div>
+          </div>
+        </div>
+        <span style="font-weight:700;color:#059669;font-size:1.1rem;">→</span>
+      </button>
+
+      <div class="divider-label">Acesso Família</div>
 
       <div class="secret-box">
         <label for="secret-code-input">🔑 Código do Ninho</label>
@@ -1237,10 +1673,10 @@
           <div class="brand-icon" id="header-nest-icon"></div>
           <div>
             <h1>O Nosso Ninho</h1>
-            <div class="sync-pill" id="sync-status">🟠 A aguardar código</div>
+            <div class="sync-pill" id="sync-status">🟠 A aguardar acesso</div>
           </div>
         </div>
-        <button type="button" class="active-user-btn" id="switch-user-btn" title="Trocar de esquilo ou bloquear">
+        <button type="button" class="active-user-btn" id="switch-user-btn" title="Trocar de perfil ou bloquear">
           <span class="mini-avatar" id="header-user-avatar"></span>
           <span id="header-user-name">Carlos</span>
           <span style="font-size:0.78rem;">🔒</span>
@@ -1249,7 +1685,7 @@
 
       <div class="header-bottom">
         <div class="subtitle-pill" id="header-subtitle">Casa & Dia a Dia (Kwanzas)</div>
-        <div class="month-nav">
+        <div class="month-nav" id="month-nav-box">
           <button type="button" id="prev-month" title="Mês anterior"><</button>
           <input type="month" id="month-picker" />
           <button type="button" id="next-month" title="Mês seguinte">></button>
@@ -1259,8 +1695,8 @@
   </header>
 
   <main class="container">
-    <!-- 3 Separadores: Kwanzas, Euros e Escola -->
-    <div class="tabs">
+    <!-- 4 Separadores: Kwanzas, Euros, Escola e Compras (apenas Família) -->
+    <div class="tabs" id="main-tabs-bar">
       <button type="button" class="tab-btn active" data-tab="KZ">
         <span>🇦🇴 Kwanzas</span>
         <span class="sub">Casa, Luz, Carros</span>
@@ -1273,137 +1709,333 @@
         <span>🎒 Escola</span>
         <span class="sub">Olívia, Carlinhos, Kelia</span>
       </button>
+      <button type="button" class="tab-btn" data-tab="COMPRAS">
+        <span>🛒 Compras</span>
+        <span class="sub" id="tab-compras-sub">Lista & Pendentes</span>
+      </button>
     </div>
 
-    <!-- Resumo Mensal -->
-    <section class="card">
-      <div class="summary-header">
-        <div>
-          <div class="total-label" id="total-label">Total da Casa em Kwanzas</div>
-          <div class="total-amount" id="total-amount">0 Kz</div>
-        </div>
-        <button type="button" class="budget-btn" id="set-budget-btn">🎯 Limite Mensal</button>
-      </div>
-
-      <!-- Divisão Carlos vs Marlene -->
-      <div class="couple-split">
-        <div class="split-pill carlos">
-          <div class="mini-avatar" id="split-avatar-carlos"></div>
+    <!-- ===================================================================
+         VISTA FINANCEIRA (KZ, EUR, ESCOLA) — MANTIDA 100% IGUAL À ORIGINAL
+         =================================================================== -->
+    <div id="finance-views">
+      <!-- Resumo Mensal -->
+      <section class="card">
+        <div class="summary-header">
           <div>
-            <div class="split-name">Carlos</div>
-            <div class="split-val" id="split-val-carlos">0 Kz</div>
+            <div class="total-label" id="total-label">Total da Casa em Kwanzas</div>
+            <div class="total-amount" id="total-amount">0 Kz</div>
+          </div>
+          <button type="button" class="budget-btn" id="set-budget-btn">🎯 Limite Mensal</button>
+        </div>
+
+        <!-- Divisão Carlos vs Marlene -->
+        <div class="couple-split">
+          <div class="split-pill carlos">
+            <div class="mini-avatar" id="split-avatar-carlos"></div>
+            <div>
+              <div class="split-name">Carlos</div>
+              <div class="split-val" id="split-val-carlos">0 Kz</div>
+            </div>
+          </div>
+          <div class="split-pill marlene">
+            <div class="mini-avatar" id="split-avatar-marlene"></div>
+            <div>
+              <div class="split-name">Marlene</div>
+              <div class="split-val" id="split-val-marlene">0 Kz</div>
+            </div>
           </div>
         </div>
-        <div class="split-pill marlene">
-          <div class="mini-avatar" id="split-avatar-marlene"></div>
-          <div>
-            <div class="split-name">Marlene</div>
-            <div class="split-val" id="split-val-marlene">0 Kz</div>
+
+        <!-- Resumo por Criança (visível apenas no separador Escola) -->
+        <div class="kids-summary-grid" id="kids-summary-grid" style="display: none;">
+          <div class="kid-stat-card olivia">
+            <div id="stat-avatar-olivia"></div>
+            <div class="kid-stat-name">Olívia</div>
+            <div class="kid-stat-val" id="stat-val-olivia">0 Kz</div>
+          </div>
+          <div class="kid-stat-card carlinhos">
+            <div id="stat-avatar-carlinhos"></div>
+            <div class="kid-stat-name">Carlinhos</div>
+            <div class="kid-stat-val" id="stat-val-carlinhos">0 Kz</div>
+          </div>
+          <div class="kid-stat-card kelia">
+            <div id="stat-avatar-kelia"></div>
+            <div class="kid-stat-name">Kelia</div>
+            <div class="kid-stat-val" id="stat-val-kelia">0 Kz</div>
           </div>
         </div>
+
+        <div class="progress-wrap" id="progress-wrap" style="display: none;">
+          <div class="progress-info">
+            <span id="budget-status-text">0% do limite</span>
+            <span id="budget-limit-text">Limite: 0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="breakdown-grid" id="breakdown-grid"></div>
+      </section>
+
+      <!-- Formulário Nova Despesa -->
+      <section class="card">
+        <div class="form-title">
+          <span id="form-title-text">🌰 Nova Despesa</span>
+          <button type="button" class="btn-secondary" id="copy-fixed-btn">
+            ↻ Repetir Fixas Mês Ant.
+          </button>
+        </div>
+        <form id="expense-form" class="form-grid">
+          <!-- Seletor das 3 Crianças (visível apenas no separador Escola) -->
+          <div class="form-group full" id="kid-selector-group" style="display: none;">
+            <label>Escolhe a Criança</label>
+            <div class="kid-selector-grid">
+              <button type="button" class="kid-choice-btn olivia active" data-kid="olivia">
+                <div id="choice-avatar-olivia"></div>
+                <span class="k-name">Olívia</span>
+              </button>
+              <button type="button" class="kid-choice-btn carlinhos" data-kid="carlinhos">
+                <div id="choice-avatar-carlinhos"></div>
+                <span class="k-name">Carlinhos</span>
+              </button>
+              <button type="button" class="kid-choice-btn kelia" data-kid="kelia">
+                <div id="choice-avatar-kelia"></div>
+                <span class="k-name">Kelia</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="desc">Descrição</label>
+            <input type="text" id="desc" placeholder="Ex: Supermercado, ENDE, Gasóleo..." required />
+          </div>
+          <div class="form-group">
+            <label for="amount" id="amount-label">Valor (Kz)</label>
+            <input type="number" id="amount" step="0.01" min="0.01" placeholder="0,00" required />
+          </div>
+          <div class="form-group">
+            <label for="category">Categoria</label>
+            <select id="category" required></select>
+          </div>
+          <div class="form-group">
+            <label for="date">Data</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="is-fixed" />
+              <span>Despesa fixa / recorrente mensal</span>
+            </label>
+          </div>
+          <button type="submit" class="btn-primary" id="submit-btn">+ Guardar no Ninho</button>
+        </form>
+      </section>
+
+      <!-- Filtros (Crianças + Categorias) e Lista -->
+      <div class="pills" id="kid-filter-pills" style="display: none;"></div>
+      <div class="pills" id="category-pills"></div>
+      <section class="expense-list" id="expense-list"></section>
+
+      <div class="footer-tools">
+        <button type="button" class="btn-secondary" id="export-csv-btn">📊 Exportar Excel (CSV)</button>
+        <button type="button" class="btn-secondary" id="export-json-btn">💾 Guardar Backup</button>
       </div>
+    </div>
 
-      <!-- Resumo por Criança (visível apenas no separador Escola) -->
-      <div class="kids-summary-grid" id="kids-summary-grid" style="display: none;">
-        <div class="kid-stat-card olivia">
-          <div id="stat-avatar-olivia"></div>
-          <div class="kid-stat-name">Olívia</div>
-          <div class="kid-stat-val" id="stat-val-olivia">0 Kz</div>
-        </div>
-        <div class="kid-stat-card carlinhos">
-          <div id="stat-avatar-carlinhos"></div>
-          <div class="kid-stat-name">Carlinhos</div>
-          <div class="kid-stat-val" id="stat-val-carlinhos">0 Kz</div>
-        </div>
-        <div class="kid-stat-card kelia">
-          <div id="stat-avatar-kelia"></div>
-          <div class="kid-stat-name">Kelia</div>
-          <div class="kid-stat-val" id="stat-val-kelia">0 Kz</div>
-        </div>
-      </div>
-
-      <div class="progress-wrap" id="progress-wrap" style="display: none;">
-        <div class="progress-info">
-          <span id="budget-status-text">0% do limite</span>
-          <span id="budget-limit-text">Limite: 0</span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
-        </div>
-      </div>
-
-      <div class="breakdown-grid" id="breakdown-grid"></div>
-    </section>
-
-    <!-- Formulário Nova Despesa -->
-    <section class="card">
-      <div class="form-title">
-        <span id="form-title-text">🌰 Nova Despesa</span>
-        <button type="button" class="btn-secondary" id="copy-fixed-btn">
-          ↻ Repetir Fixas Mês Ant.
+    <!-- ===================================================================
+         VISTA DE COMPRAS (LISTA ATIVA, PENDENTES, CATÁLOGO & VALIDAÇÃO)
+         =================================================================== -->
+    <div id="shopping-views" style="display: none;">
+      <!-- Sub-separadores Compras -->
+      <div class="shop-subtabs">
+        <button type="button" class="shop-subtab-btn active" data-shop-sub="lista">
+          🛒 Lista (<span id="shop-open-count">0</span>)
+        </button>
+        <button type="button" class="shop-subtab-btn" data-shop-sub="catalogo">
+          ➕ Catálogo
+        </button>
+        <button type="button" class="shop-subtab-btn" data-shop-sub="historico">
+          📜 Comprados
         </button>
       </div>
-      <form id="expense-form" class="form-grid">
-        <!-- Seletor das 3 Crianças (visível apenas no separador Escola) -->
-        <div class="form-group full" id="kid-selector-group" style="display: none;">
-          <label>Escolhe a Criança</label>
-          <div class="kid-selector-grid">
-            <button type="button" class="kid-choice-btn olivia active" data-kid="olivia">
-              <div id="choice-avatar-olivia"></div>
-              <span class="k-name">Olívia</span>
-            </button>
-            <button type="button" class="kid-choice-btn carlinhos" data-kid="carlinhos">
-              <div id="choice-avatar-carlinhos"></div>
-              <span class="k-name">Carlinhos</span>
-            </button>
-            <button type="button" class="kid-choice-btn kelia" data-kid="kelia">
-              <div id="choice-avatar-kelia"></div>
-              <span class="k-name">Kelia</span>
-            </button>
+
+      <!-- SUB-VISTA 1: LISTA ATIVA & PENDENTES -->
+      <div id="shop-subview-lista">
+        <section class="card" style="padding: 14px;">
+          <form id="shop-quick-form" class="form-grid">
+            <div class="form-group">
+              <label for="shop-item-name">Produto a comprar</label>
+              <input type="text" id="shop-item-name" placeholder="Ex: Leite, Batatas, Detergente..." required />
+            </div>
+            <div class="form-group">
+              <label for="shop-item-cat">Secção</label>
+              <select id="shop-item-cat">
+                <option value="horticolas">🥬 Hortícolas & Fruta</option>
+                <option value="talho">🥩 Talho & Peixe</option>
+                <option value="laticinios">🥛 Laticínios & Pão</option>
+                <option value="mercearia" selected>🍚 Mercearia</option>
+                <option value="limpeza">🧴 Limpeza & Casa</option>
+                <option value="higiene">🧼 Higiene & Crianças</option>
+                <option value="outros">📦 Outros</option>
+              </select>
+            </div>
+            <div class="form-group full" style="flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+              <div class="qty-stepper">
+                <button type="button" id="shop-qty-minus">−</button>
+                <input type="number" id="shop-item-qty" step="0.5" min="0.5" value="1" />
+                <button type="button" id="shop-qty-plus">+</button>
+              </div>
+              <select id="shop-item-unit" style="width: auto; min-width: 85px;">
+                <option value="un">un</option>
+                <option value="kg">kg</option>
+                <option value="g">g</option>
+                <option value="L">L</option>
+                <option value="emb">emb</option>
+                <option value="cx">cx</option>
+                <option value="molho">molho</option>
+              </select>
+              <button type="submit" class="btn-primary" style="margin-top: 0; flex: 1; min-width: 130px; padding: 11px;">
+                + Adicionar
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Secção Itens Pendentes -->
+        <div id="shop-pending-block" style="display: none;">
+          <div class="shop-section-header">
+            <span>⏳ Pendentes da Compra Anterior</span>
+            <span class="shop-count-badge pending" id="shop-pending-count">0</span>
           </div>
+          <div id="shop-pending-list"></div>
         </div>
 
-        <div class="form-group">
-          <label for="desc">Descrição</label>
-          <input type="text" id="desc" placeholder="Ex: Supermercado, ENDE, Gasóleo..." required />
+        <!-- Secção Itens Novos por Comprar -->
+        <div id="shop-active-block" style="display: none;">
+          <div class="shop-section-header">
+            <span>🛒 Por Comprar</span>
+            <span class="shop-count-badge" id="shop-active-count">0</span>
+          </div>
+          <div id="shop-active-list"></div>
         </div>
-        <div class="form-group">
-          <label for="amount" id="amount-label">Valor (Kz)</label>
-          <input type="number" id="amount" step="0.01" min="0.01" placeholder="0,00" required />
-        </div>
-        <div class="form-group">
-          <label for="category">Categoria</label>
-          <select id="category" required></select>
-        </div>
-        <div class="form-group">
-          <label for="date">Data</label>
-          <input type="date" id="date" required />
-        </div>
-        <div class="checkbox-row">
-          <label class="checkbox-label">
-            <input type="checkbox" id="is-fixed" />
-            <span>Despesa fixa / recorrente mensal</span>
-          </label>
-        </div>
-        <button type="submit" class="btn-primary" id="submit-btn">+ Guardar no Ninho</button>
-      </form>
-    </section>
 
-    <!-- Filtros (Crianças + Categorias) e Lista -->
-    <div class="pills" id="kid-filter-pills" style="display: none;"></div>
-    <div class="pills" id="category-pills"></div>
-    <section class="expense-list" id="expense-list"></section>
+        <!-- Secção No Carrinho (Apenas Carlos & Marlene) -->
+        <div id="shop-cart-block" style="display: none;">
+          <div class="shop-section-header">
+            <span>✅ Selecionados no Carrinho</span>
+            <span class="shop-count-badge" id="shop-cart-count">0</span>
+          </div>
+          <div id="shop-cart-list"></div>
+        </div>
 
-    <div class="footer-tools">
-      <button type="button" class="btn-secondary" id="export-csv-btn">📊 Exportar Excel (CSV)</button>
-      <button type="button" class="btn-secondary" id="export-json-btn">💾 Guardar Backup</button>
+        <!-- Estado Vazio -->
+        <div class="empty-state" id="shop-empty-state">
+          🛒 A lista de compras está vazia! Adiciona produtos acima ou escolhe no <strong>Catálogo</strong>.
+        </div>
+      </div>
+
+      <!-- SUB-VISTA 2: CATÁLOGO RÁPIDO POR CATEGORIAS -->
+      <div id="shop-subview-catalogo" style="display: none;">
+        <section class="card" style="padding: 14px;">
+          <input type="text" id="shop-catalog-search" placeholder="🔍 Procurar produto (ex: frango, arroz, lixívia...)" />
+        </section>
+        <div class="pills" id="shop-catalog-pills"></div>
+        <div class="catalog-grid" id="shop-catalog-grid"></div>
+      </div>
+
+      <!-- SUB-VISTA 3: HISTÓRICO DE COMPRADOS -->
+      <div id="shop-subview-historico" style="display: none;">
+        <div id="shop-history-list"></div>
+      </div>
     </div>
   </main>
+
+  <!-- Barra Inferior Fixa para Validar Compras (Carlos & Marlene) -->
+  <div class="validate-bottom-bar" id="validate-bottom-bar" style="display: none;">
+    <div class="validate-bar-inner">
+      <div>
+        <div style="font-weight: 700; font-size: 0.92rem; color: var(--wood-dark);" id="validate-bar-title">0 no carrinho</div>
+        <div style="font-size: 0.76rem; color: #b45309; font-weight: 600;" id="validate-bar-sub">Os restantes ficam pendentes</div>
+      </div>
+      <button type="button" class="btn-validate" id="open-validate-modal-btn">✅ Validar Compras</button>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmar Validação das Compras -->
+  <div class="modal-backdrop hidden" id="validate-modal">
+    <div class="modal-box">
+      <h3 style="font-size: 1.25rem; color: var(--wood-dark); margin-bottom: 4px;">Confirmar Compras</h3>
+      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
+        Verifica o que foi comprado e o que fica pendente para a próxima ida às compras:
+      </p>
+
+      <div class="summary-box bought">
+        <strong>✅ Vão ser marcados como COMPRADOS (<span id="val-bought-count">0</span>):</strong>
+        <ul id="val-bought-list"></ul>
+      </div>
+
+      <div class="summary-box pending">
+        <strong>⏳ Vão ficar PENDENTES (<span id="val-pending-count">0</span>):</strong>
+        <ul id="val-pending-list"></ul>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 14px;">
+        <label for="val-expense-kz">🧾 Registar total gasto em Kwanzas (Alimentação)? (Opcional)</label>
+        <input type="number" id="val-expense-kz" step="0.01" min="0" placeholder="Ex: 45000 (vazio para não lançar)" />
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button type="button" class="btn-secondary" id="close-validate-modal-btn" style="padding: 11px;">Cancelar</button>
+        <button type="button" class="btn-primary" id="confirm-validate-btn" style="margin-top: 0; padding: 11px; background: #059669; box-shadow: 0 4px 0 #064e3b;">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Escolher Quantidade no Catálogo -->
+  <div class="modal-backdrop hidden" id="catalog-qty-modal">
+    <div class="modal-box" style="text-align: center;">
+      <div id="cat-modal-emoji" style="font-size: 2.6rem; margin-bottom: 4px;">🥕</div>
+      <h3 id="cat-modal-name" style="font-size: 1.2rem; color: var(--wood-dark); margin-bottom: 12px;">Cenoura</h3>
+
+      <div style="display: flex; justify-content: center; margin-bottom: 12px;">
+        <div class="qty-stepper">
+          <button type="button" id="cat-modal-minus">−</button>
+          <input type="number" id="cat-modal-qty" step="0.5" min="0.5" value="1" />
+          <button type="button" id="cat-modal-plus">+</button>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 10px;">
+        <select id="cat-modal-unit" style="text-align: center;">
+          <option value="un">Unidades (un)</option>
+          <option value="kg">Quilos (kg)</option>
+          <option value="g">Gramas (g)</option>
+          <option value="L">Litros (L)</option>
+          <option value="emb">Embalagens (emb)</option>
+          <option value="cx">Caixas (cx)</option>
+          <option value="molho">Molhos (molho)</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 14px;">
+        <input type="text" id="cat-modal-note" placeholder="Nota opcional (ex: marca, maduras...)" />
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button type="button" class="btn-secondary" id="cat-modal-cancel" style="padding: 10px;">Cancelar</button>
+        <button type="button" class="btn-primary" id="cat-modal-confirm" style="margin-top: 0; padding: 10px;">Adicionar</button>
+      </div>
+    </div>
+  </div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
-      getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, setDoc, writeBatch
+      getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, setDoc, updateDoc, writeBatch
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
@@ -1584,8 +2216,67 @@
       ]
     };
 
+    // Catálogo de Compras por Secção
+    const SHOP_CATEGORIES = {
+      horticolas: { label: 'Hortícolas & Fruta', icon: '🥬' },
+      talho:      { label: 'Talho & Peixe', icon: '🥩' },
+      laticinios: { label: 'Laticínios & Pão', icon: '🥛' },
+      mercearia:  { label: 'Mercearia', icon: '🍚' },
+      limpeza:    { label: 'Limpeza & Casa', icon: '🧴' },
+      higiene:    { label: 'Higiene & Crianças', icon: '🧼' },
+      outros:     { label: 'Outros', icon: '📦' }
+    };
+
+    const CATALOG_ITEMS = [
+      { name: 'Batata', icon: '🥔', cat: 'horticolas', unit: 'kg' },
+      { name: 'Cebola', icon: '🧅', cat: 'horticolas', unit: 'kg' },
+      { name: 'Alho', icon: '🧄', cat: 'horticolas', unit: 'un' },
+      { name: 'Tomate', icon: '🍅', cat: 'horticolas', unit: 'kg' },
+      { name: 'Cenoura', icon: '🥕', cat: 'horticolas', unit: 'kg' },
+      { name: 'Alface', icon: '🥬', cat: 'horticolas', unit: 'un' },
+      { name: 'Banana', icon: '🍌', cat: 'horticolas', unit: 'kg' },
+      { name: 'Maçã', icon: '🍎', cat: 'horticolas', unit: 'kg' },
+      { name: 'Laranja', icon: '🍊', cat: 'horticolas', unit: 'kg' },
+      { name: 'Limão', icon: '🍋', cat: 'horticolas', unit: 'un' },
+      { name: 'Abacate', icon: '🥑', cat: 'horticolas', unit: 'un' },
+      { name: 'Peito de Frango', icon: '🍗', cat: 'talho', unit: 'kg' },
+      { name: 'Carne Picada', icon: '🥩', cat: 'talho', unit: 'kg' },
+      { name: 'Bifes de Vaca', icon: '🥩', cat: 'talho', unit: 'kg' },
+      { name: 'Pescada', icon: '🐟', cat: 'talho', unit: 'kg' },
+      { name: 'Ovos', icon: '🥚', cat: 'talho', unit: 'cx' },
+      { name: 'Claras de Ovo', icon: '🥚', cat: 'talho', unit: 'un' },
+      { name: 'Leite', icon: '🥛', cat: 'laticinios', unit: 'L' },
+      { name: 'Iogurte Natural', icon: '🥣', cat: 'laticinios', unit: 'emb' },
+      { name: 'Queijo Fatiado', icon: '🧀', cat: 'laticinios', unit: 'emb' },
+      { name: 'Manteiga', icon: '🧈', cat: 'laticinios', unit: 'un' },
+      { name: 'Pão de Forma', icon: '🍞', cat: 'laticinios', unit: 'un' },
+      { name: 'Aveia', icon: '🌾', cat: 'laticinios', unit: 'emb' },
+      { name: 'Arroz', icon: '🍚', cat: 'mercearia', unit: 'kg' },
+      { name: 'Massa', icon: '🍝', cat: 'mercearia', unit: 'emb' },
+      { name: 'Feijão', icon: '🫘', cat: 'mercearia', unit: 'kg' },
+      { name: 'Azeite', icon: '🫒', cat: 'mercearia', unit: 'L' },
+      { name: 'Óleo Alimentar', icon: '🌻', cat: 'mercearia', unit: 'L' },
+      { name: 'Açúcar', icon: '🧂', cat: 'mercearia', unit: 'kg' },
+      { name: 'Sal', icon: '🧂', cat: 'mercearia', unit: 'kg' },
+      { name: 'Cápsulas Delta Q', icon: '☕', cat: 'mercearia', unit: 'cx' },
+      { name: 'Água Engarrafada', icon: '💧', cat: 'mercearia', unit: 'emb' },
+      { name: 'Detergente Loiça', icon: '🫧', cat: 'limpeza', unit: 'un' },
+      { name: 'Detergente Roupa', icon: '🧺', cat: 'limpeza', unit: 'un' },
+      { name: 'Amaciador Roupa', icon: '🌸', cat: 'limpeza', unit: 'un' },
+      { name: 'Lixívia', icon: '🧴', cat: 'limpeza', unit: 'L' },
+      { name: 'Papel Higiénico', icon: '🧻', cat: 'limpeza', unit: 'emb' },
+      { name: 'Rolos de Cozinha', icon: '🧻', cat: 'limpeza', unit: 'emb' },
+      { name: 'Sacos do Lixo', icon: '🗑️', cat: 'limpeza', unit: 'emb' },
+      { name: 'Esponjas Loiça', icon: '🧽', cat: 'limpeza', unit: 'emb' },
+      { name: 'Gel de Banho', icon: '🚿', cat: 'higiene', unit: 'un' },
+      { name: 'Champô', icon: '🧴', cat: 'higiene', unit: 'un' },
+      { name: 'Pasta de Dentes', icon: '🪥', cat: 'higiene', unit: 'un' },
+      { name: 'Toalhitas', icon: '🧻', cat: 'higiene', unit: 'emb' }
+    ];
+
     const LOCAL_EXPENSES_KEY = 'ninho_expenses_local_v1';
     const LOCAL_BUDGETS_KEY = 'ninho_budgets_local_v1';
+    const LOCAL_SHOPPING_KEY = 'ninho_shopping_local_v1';
     const ACTIVE_USER_KEY = 'ninho_active_user_v1';
     const SECRET_CODE_KEY = 'ninho_secret_code_v1';
 
@@ -1593,17 +2284,23 @@
     let useFirebase = false;
     let unsubExpenses = null;
     let unsubBudgets = null;
+    let unsubShopping = null;
 
     let state = {
       currentUser: localStorage.getItem(ACTIVE_USER_KEY) || 'carlos',
+      isShoppingGuest: localStorage.getItem(ACTIVE_USER_KEY) === 'shopping_guest',
       secretCode: localStorage.getItem(SECRET_CODE_KEY) || '',
       activeTab: 'KZ',
+      shopSubTab: 'lista',
+      shopCatalogCat: 'ALL',
+      selectedCatalogItem: null,
       selectedKid: 'olivia',
       filterKid: 'ALL',
       filterCategory: 'ALL',
       month: new Date().toISOString().slice(0, 7),
       expenses: JSON.parse(localStorage.getItem(LOCAL_EXPENSES_KEY) || '[]'),
-      budgets: JSON.parse(localStorage.getItem(LOCAL_BUDGETS_KEY) || '{"KZ":0,"EUR":0,"ESCOLA":0}')
+      budgets: JSON.parse(localStorage.getItem(LOCAL_BUDGETS_KEY) || '{"KZ":0,"EUR":0,"ESCOLA":0}'),
+      shopping: JSON.parse(localStorage.getItem(LOCAL_SHOPPING_KEY) || '[]')
     };
 
     // Ícone do Ninho no cabeçalho
@@ -1612,8 +2309,8 @@
       headerNestIcon.innerHTML = `<img src="${window.NEST_ICON_DATA_URL}" alt="O Nosso Ninho" style="width:100%;height:100%;object-fit:cover;border-radius:11px;display:block;" />`;
     }
 
-    document.getElementById('avatar-card-carlos').innerHTML = SQUIRREL_SVGS.carlos(90);
-    document.getElementById('avatar-card-marlene').innerHTML = SQUIRREL_SVGS.marlene(90);
+    document.getElementById('avatar-card-carlos').innerHTML = SQUIRREL_SVGS.carlos(84);
+    document.getElementById('avatar-card-marlene').innerHTML = SQUIRREL_SVGS.marlene(84);
     document.getElementById('split-avatar-carlos').innerHTML = SQUIRREL_SVGS.carlos(28);
     document.getElementById('split-avatar-marlene').innerHTML = SQUIRREL_SVGS.marlene(28);
 
@@ -1648,6 +2345,10 @@
       return `ninho_${NEST_CODE}_config`;
     }
 
+    function getShoppingCollectionName() {
+      return `ninho_${NEST_CODE}_shopping`;
+    }
+
     function initFirebaseApp() {
       try {
         const app = initializeApp(firebaseConfig);
@@ -1659,10 +2360,50 @@
       }
     }
 
-    function connectNestListeners(userId) {
+    function stopAllListeners() {
       if (unsubExpenses) { unsubExpenses(); unsubExpenses = null; }
       if (unsubBudgets) { unsubBudgets(); unsubBudgets = null; }
+      if (unsubShopping) { unsubShopping(); unsubShopping = null; }
+    }
 
+    // Entrada aberta sem código: apenas Lista de Compras
+    function connectPublicShoppingMode() {
+      stopAllListeners();
+      state.isShoppingGuest = true;
+      state.currentUser = 'shopping_guest';
+      localStorage.setItem(ACTIVE_USER_KEY, 'shopping_guest');
+
+      applyPublicShoppingUI();
+      userOverlay.classList.add('hidden');
+
+      if (!useFirebase || !db) {
+        statusEl.textContent = '🟠 Lista Local';
+        renderShopping();
+        return;
+      }
+
+      statusEl.textContent = '⏳ A sincronizar lista...';
+      unsubShopping = onSnapshot(
+        collection(db, getShoppingCollectionName()),
+        snapshot => {
+          statusEl.textContent = '🟢 Lista Sincronizada';
+          state.shopping = snapshot.docs.map(d => ({
+            docId: d.id,
+            ...d.data()
+          }));
+          renderShopping();
+        },
+        err => {
+          console.error('Erro ao ler compras:', err);
+          statusEl.textContent = '🔴 Erro nas Regras Firebase';
+        }
+      );
+    }
+
+    // Entrada Família (Carlos ou Marlene com ninho26): Todas as 4 abas
+    function connectNestListeners(userId) {
+      stopAllListeners();
+      state.isShoppingGuest = false;
       localStorage.setItem(SECRET_CODE_KEY, NEST_CODE);
       state.secretCode = NEST_CODE;
 
@@ -1693,7 +2434,7 @@
           console.error('Erro de acesso:', err);
           statusEl.textContent = '🔴 Erro nas Regras Firebase';
           userOverlay.classList.remove('hidden');
-          showAuthError('⚠️ Cria o Firestore Database e publica as regras com ninho_ninho26_expenses no Firebase.');
+          showAuthError('⚠️ Verifica as regras do Firestore para ninho_ninho26_expenses.');
         }
       );
 
@@ -1703,10 +2444,43 @@
           render();
         }
       });
+
+      unsubShopping = onSnapshot(
+        collection(db, getShoppingCollectionName()),
+        snapshot => {
+          state.shopping = snapshot.docs.map(d => ({
+            docId: d.id,
+            ...d.data()
+          }));
+          renderShopping();
+        },
+        err => console.error('Erro compras:', err)
+      );
+    }
+
+    function applyPublicShoppingUI() {
+      document.body.classList.remove('user-marlene', 'mode-kz', 'mode-eur', 'mode-escola');
+      document.body.classList.add('user-carlos', 'mode-compras');
+      document.getElementById('meta-theme-color').setAttribute('content', '#059669');
+
+      document.getElementById('header-user-name').textContent = 'Lista de Compras';
+      document.getElementById('header-user-avatar').innerHTML = `<span style="font-size:1rem;">🛒</span>`;
+      document.getElementById('header-subtitle').textContent = 'Lista de Compras da Casa';
+
+      // Ocultar controlos financeiros e mostrar apenas a secção de compras
+      document.getElementById('month-nav-box').style.display = 'none';
+      document.getElementById('main-tabs-bar').style.display = 'none';
+      document.getElementById('finance-views').style.display = 'none';
+      document.getElementById('shopping-views').style.display = 'block';
+      document.getElementById('validate-bottom-bar').style.display = 'none';
+
+      state.activeTab = 'COMPRAS';
+      renderShopping();
     }
 
     function applyUserUI(userId) {
       state.currentUser = userId;
+      state.isShoppingGuest = false;
       localStorage.setItem(ACTIVE_USER_KEY, userId);
 
       document.body.classList.remove('user-carlos', 'user-marlene');
@@ -1716,7 +2490,14 @@
       document.getElementById('header-user-name').textContent = USERS[userId].name;
       document.getElementById('header-user-avatar').innerHTML = SQUIRREL_SVGS[userId](28);
       document.getElementById('form-title-text').textContent = `🌰 Nova Despesa (${USERS[userId].name})`;
+
+      document.getElementById('main-tabs-bar').style.display = 'grid';
+      updateTabUI();
     }
+
+    document.getElementById('enter-shopping-guest-btn').addEventListener('click', () => {
+      connectPublicShoppingMode();
+    });
 
     document.querySelectorAll('[data-select-user]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1738,8 +2519,12 @@
     function saveLocalFallback() {
       localStorage.setItem(LOCAL_EXPENSES_KEY, JSON.stringify(state.expenses));
       localStorage.setItem(LOCAL_BUDGETS_KEY, JSON.stringify(state.budgets));
+      localStorage.setItem(LOCAL_SHOPPING_KEY, JSON.stringify(state.shopping));
     }
 
+    // =========================================================================
+    // 3. LÓGICA FINANCEIRA (MANTIDA INTEGRALMENTE DA APP ORIGINAL)
+    // =========================================================================
     const monthPicker = document.getElementById('month-picker');
     const descInput = document.getElementById('desc');
     const amountInput = document.getElementById('amount');
@@ -1771,12 +2556,27 @@
     }
 
     function updateTabUI() {
-      document.body.classList.remove('mode-kz', 'mode-eur', 'mode-escola');
+      if (state.isShoppingGuest) return;
+
+      document.body.classList.remove('mode-kz', 'mode-eur', 'mode-escola', 'mode-compras');
       document.body.classList.add(`mode-${state.activeTab.toLowerCase()}`);
 
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
       });
+
+      const isCompras = state.activeTab === 'COMPRAS';
+      document.getElementById('finance-views').style.display = isCompras ? 'none' : 'block';
+      document.getElementById('shopping-views').style.display = isCompras ? 'block' : 'none';
+      document.getElementById('month-nav-box').style.display = isCompras ? 'none' : 'flex';
+
+      if (isCompras) {
+        document.getElementById('header-subtitle').textContent = 'Lista de Compras & Pendentes';
+        renderShopping();
+        return;
+      }
+
+      document.getElementById('validate-bottom-bar').style.display = 'none';
 
       const isSchool = state.activeTab === 'ESCOLA';
       document.getElementById('kids-summary-grid').style.display = isSchool ? 'grid' : 'none';
@@ -1816,6 +2616,8 @@
     }
 
     function render() {
+      if (state.activeTab === 'COMPRAS' || state.isShoppingGuest) return;
+
       const cats = CATEGORIES[state.activeTab];
       const tabCurrency = getTabCurrency(state.activeTab);
       const monthExpenses = state.expenses.filter(
@@ -2182,7 +2984,7 @@
     });
 
     document.getElementById('export-json-btn').addEventListener('click', () => {
-      const payload = JSON.stringify({ expenses: state.expenses, budgets: state.budgets }, null, 2);
+      const payload = JSON.stringify({ expenses: state.expenses, budgets: state.budgets, shopping: state.shopping }, null, 2);
       const blob = new Blob([payload], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2192,12 +2994,532 @@
       URL.revokeObjectURL(url);
     });
 
-    applyUserUI(state.currentUser);
-    initFirebaseApp();
-    updateTabUI();
+    // =========================================================================
+    // 4. LÓGICA DA LISTA DE COMPRAS (PENDENTES, CATÁLOGO & VALIDAÇÃO)
+    // =========================================================================
+    async function addOrMergeShoppingItem({ name, cat, qty, unit, note = '' }) {
+      const cleanName = name.trim();
+      if (!cleanName) return;
 
-    if (state.secretCode === NEST_CODE && state.currentUser && USERS[state.currentUser]) {
-      connectNestListeners(state.currentUser);
+      const existing = state.shopping.find(
+        i => (i.status === 'ativo' || i.status === 'pendente') &&
+             i.name.toLowerCase() === cleanName.toLowerCase() &&
+             i.unit === unit
+      );
+
+      if (existing) {
+        const nextQty = Number(existing.qty) + Number(qty);
+        const nextNote = note ? (existing.note ? `${existing.note} | ${note}` : note) : (existing.note || '');
+
+        if (useFirebase && db && existing.docId) {
+          await updateDoc(doc(db, getShoppingCollectionName(), existing.docId), {
+            qty: nextQty,
+            note: nextNote
+          });
+        } else {
+          existing.qty = nextQty;
+          existing.note = nextNote;
+          saveLocalFallback();
+          renderShopping();
+        }
+        return;
+      }
+
+      const addedByLabel = state.isShoppingGuest
+        ? 'Lista de Compras'
+        : (USERS[state.currentUser]?.name || 'Carlos');
+
+      const newItem = {
+        name: cleanName,
+        cat: cat || 'mercearia',
+        qty: Number(qty) || 1,
+        unit: unit || 'un',
+        note: note.trim(),
+        status: 'ativo',
+        inCart: false,
+        pendingCount: 0,
+        addedBy: addedByLabel,
+        createdAt: Date.now(),
+        boughtBy: null,
+        boughtAt: null
+      };
+
+      if (useFirebase && db) {
+        await addDoc(collection(db, getShoppingCollectionName()), newItem);
+      } else {
+        newItem.localId = 'shop_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+        state.shopping.push(newItem);
+        saveLocalFallback();
+        renderShopping();
+      }
+    }
+
+    document.getElementById('shop-quick-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const nameEl = document.getElementById('shop-item-name');
+      const catEl = document.getElementById('shop-item-cat');
+      const qtyEl = document.getElementById('shop-item-qty');
+      const unitEl = document.getElementById('shop-item-unit');
+
+      await addOrMergeShoppingItem({
+        name: nameEl.value,
+        cat: catEl.value,
+        qty: parseFloat(qtyEl.value) || 1,
+        unit: unitEl.value
+      });
+
+      nameEl.value = '';
+      qtyEl.value = '1';
+    });
+
+    document.getElementById('shop-qty-minus').addEventListener('click', () => {
+      const el = document.getElementById('shop-item-qty');
+      el.value = Math.max(0.5, (parseFloat(el.value) || 1) - 1);
+    });
+
+    document.getElementById('shop-qty-plus').addEventListener('click', () => {
+      const el = document.getElementById('shop-item-qty');
+      el.value = (parseFloat(el.value) || 1) + 1;
+    });
+
+    document.querySelectorAll('[data-shop-sub]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.shopSubTab = btn.dataset.shopSub;
+        document.querySelectorAll('[data-shop-sub]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        ['lista', 'catalogo', 'historico'].forEach(s => {
+          document.getElementById(`shop-subview-${s}`).style.display = s === state.shopSubTab ? 'block' : 'none';
+        });
+        renderShopping();
+      });
+    });
+
+    async function toggleShoppingInCart(key) {
+      if (state.isShoppingGuest) return;
+      const item = state.shopping.find(i => (i.docId || i.localId) === key);
+      if (!item) return;
+
+      const next = !item.inCart;
+      if (useFirebase && db && item.docId) {
+        await updateDoc(doc(db, getShoppingCollectionName(), item.docId), { inCart: next });
+      } else {
+        item.inCart = next;
+        saveLocalFallback();
+        renderShopping();
+      }
+    }
+
+    async function adjustShoppingItemQty(key, delta) {
+      const item = state.shopping.find(i => (i.docId || i.localId) === key);
+      if (!item) return;
+
+      const nextQty = Number(item.qty) + delta;
+      if (nextQty <= 0) {
+        await removeShoppingItem(key);
+        return;
+      }
+
+      if (useFirebase && db && item.docId) {
+        await updateDoc(doc(db, getShoppingCollectionName(), item.docId), { qty: nextQty });
+      } else {
+        item.qty = nextQty;
+        saveLocalFallback();
+        renderShopping();
+      }
+    }
+
+    async function removeShoppingItem(key) {
+      if (useFirebase && db) {
+        const item = state.shopping.find(i => (i.docId || i.localId) === key);
+        if (item && item.docId) {
+          await deleteDoc(doc(db, getShoppingCollectionName(), item.docId));
+          return;
+        }
+      }
+      state.shopping = state.shopping.filter(i => (i.docId || i.localId) !== key);
+      saveLocalFallback();
+      renderShopping();
+    }
+
+    function createShoppingCardHtml(item, isPending = false) {
+      const key = item.docId || item.localId;
+      const catInfo = SHOP_CATEGORIES[item.cat] || SHOP_CATEGORIES.outros;
+      const checked = !state.isShoppingGuest && Boolean(item.inCart);
+
+      return `
+        <div
+          class="shop-item ${state.isShoppingGuest ? '' : 'clickable'} ${checked ? 'in-cart' : isPending ? 'pending-card' : ''}"
+          data-shop-toggle="${key}"
+        >
+          <div class="expense-left">
+            ${
+              state.isShoppingGuest
+                ? `<div class="cat-icon">${catInfo.icon}</div>`
+                : `<div class="shop-check">${checked ? '✓' : ''}</div>`
+            }
+            <div class="expense-info">
+              <div class="expense-desc shop-item-name">
+                ${!state.isShoppingGuest ? `${catInfo.icon} ` : ''}${escapeHtml(item.name)}
+                ${item.status === 'pendente' ? `<span class="badge-pending">⏳ Pendente</span>` : ''}
+              </div>
+              <div class="expense-meta">
+                <span>${escapeHtml(item.addedBy || 'Lista de Compras')}</span>
+                ${item.note ? `<span>• "${escapeHtml(item.note)}"</span>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-qty-ctrl" data-stop-prop="1">
+            <button type="button" class="mini-qty-btn" data-shop-minus="${key}">−</button>
+            <span class="mini-qty-text">${item.qty} ${escapeHtml(item.unit)}</span>
+            <button type="button" class="mini-qty-btn" data-shop-plus="${key}">+</button>
+            <button type="button" class="btn-del" data-shop-del="${key}" title="Remover" style="margin-left:4px;">✕</button>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('shopping-views').addEventListener('click', async e => {
+      const minusBtn = e.target.closest('[data-shop-minus]');
+      if (minusBtn) {
+        e.stopPropagation();
+        await adjustShoppingItemQty(minusBtn.dataset.shopMinus, -1);
+        return;
+      }
+
+      const plusBtn = e.target.closest('[data-shop-plus]');
+      if (plusBtn) {
+        e.stopPropagation();
+        await adjustShoppingItemQty(plusBtn.dataset.shopPlus, 1);
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-shop-del]');
+      if (delBtn) {
+        e.stopPropagation();
+        await removeShoppingItem(delBtn.dataset.shopDel);
+        return;
+      }
+
+      if (e.target.closest('[data-stop-prop]')) return;
+
+      const card = e.target.closest('[data-shop-toggle]');
+      if (card) {
+        await toggleShoppingInCart(card.dataset.shopToggle);
+      }
+    });
+
+    function renderShopping() {
+      const openItems = state.shopping.filter(i => i.status === 'ativo' || i.status === 'pendente');
+
+      document.getElementById('shop-open-count').textContent = openItems.length;
+      const tabSub = document.getElementById('tab-compras-sub');
+      if (tabSub) {
+        tabSub.textContent = openItems.length > 0 ? `${openItems.length} item(ns)` : 'Lista & Pendentes';
+      }
+
+      const pendingItems = state.isShoppingGuest
+        ? openItems.filter(i => i.status === 'pendente')
+        : openItems.filter(i => i.status === 'pendente' && !i.inCart);
+
+      const activeItems = state.isShoppingGuest
+        ? openItems.filter(i => i.status === 'ativo')
+        : openItems.filter(i => i.status === 'ativo' && !i.inCart);
+
+      const cartItems = state.isShoppingGuest ? [] : openItems.filter(i => i.inCart);
+
+      // Pendentes
+      const pendingBlock = document.getElementById('shop-pending-block');
+      if (pendingItems.length > 0) {
+        pendingBlock.style.display = 'block';
+        document.getElementById('shop-pending-count').textContent = pendingItems.length;
+        document.getElementById('shop-pending-list').innerHTML = pendingItems.map(i => createShoppingCardHtml(i, true)).join('');
+      } else {
+        pendingBlock.style.display = 'none';
+      }
+
+      // Ativos
+      const activeBlock = document.getElementById('shop-active-block');
+      if (activeItems.length > 0) {
+        activeBlock.style.display = 'block';
+        document.getElementById('shop-active-count').textContent = activeItems.length;
+        document.getElementById('shop-active-list').innerHTML = activeItems.map(i => createShoppingCardHtml(i, false)).join('');
+      } else {
+        activeBlock.style.display = 'none';
+      }
+
+      // No Carrinho (Carlos & Marlene)
+      const cartBlock = document.getElementById('shop-cart-block');
+      if (!state.isShoppingGuest && cartItems.length > 0) {
+        cartBlock.style.display = 'block';
+        document.getElementById('shop-cart-count').textContent = cartItems.length;
+        document.getElementById('shop-cart-list').innerHTML = cartItems.map(i => createShoppingCardHtml(i, false)).join('');
+      } else {
+        cartBlock.style.display = 'none';
+      }
+
+      document.getElementById('shop-empty-state').style.display = openItems.length > 0 ? 'none' : 'block';
+
+      // Barra de Validação (apenas para Carlos e Marlene quando estão no separador Compras)
+      const valBar = document.getElementById('validate-bottom-bar');
+      if (!state.isShoppingGuest && state.activeTab === 'COMPRAS' && openItems.length > 0) {
+        valBar.style.display = 'block';
+        const remaining = openItems.length - cartItems.length;
+        document.getElementById('validate-bar-title').textContent = `${cartItems.length} no carrinho • ${remaining} por apanhar`;
+        document.getElementById('validate-bar-sub').textContent =
+          remaining > 0 ? `${remaining} item(ns) ficam pendentes ao validar` : 'Tudo selecionado no carrinho!';
+      } else {
+        valBar.style.display = 'none';
+      }
+
+      renderShopCatalog();
+      renderShopHistory();
+    }
+
+    // Catálogo Visual
+    document.getElementById('shop-catalog-search').addEventListener('input', renderShopCatalog);
+
+    function renderShopCatalog() {
+      const search = (document.getElementById('shop-catalog-search').value || '').toLowerCase();
+      const pillsEl = document.getElementById('shop-catalog-pills');
+
+      pillsEl.innerHTML =
+        `<button type="button" class="pill ${state.shopCatalogCat === 'ALL' ? 'active' : ''}" data-cat-filter="ALL">✨ Todas</button>` +
+        Object.entries(SHOP_CATEGORIES)
+          .map(([k, v]) => `<button type="button" class="pill ${state.shopCatalogCat === k ? 'active' : ''}" data-cat-filter="${k}">${v.icon} ${v.label}</button>`)
+          .join('');
+
+      const filtered = CATALOG_ITEMS.filter(item => {
+        const matchCat = state.shopCatalogCat === 'ALL' || item.cat === state.shopCatalogCat;
+        const matchSearch = item.name.toLowerCase().includes(search);
+        return matchCat && matchSearch;
+      });
+
+      const openItems = state.shopping.filter(i => i.status === 'ativo' || i.status === 'pendente');
+
+      document.getElementById('shop-catalog-grid').innerHTML = filtered
+        .map(item => {
+          const inList = openItems.find(i => i.name.toLowerCase() === item.name.toLowerCase());
+          return `
+            <button type="button" class="catalog-tile ${inList ? 'in-list' : ''}" data-catalog-name="${escapeHtml(item.name)}">
+              ${inList ? `<span class="catalog-badge">${inList.qty} ${escapeHtml(inList.unit)}</span>` : ''}
+              <span style="font-size:1.5rem;">${item.icon}</span>
+              <span style="font-weight:700;font-size:0.9rem;color:var(--wood-dark);">${escapeHtml(item.name)}</span>
+              <span style="font-size:0.72rem;color:var(--text-muted);">${item.unit}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    document.getElementById('shop-catalog-pills').addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat-filter]');
+      if (!btn) return;
+      state.shopCatalogCat = btn.dataset.catFilter;
+      renderShopCatalog();
+    });
+
+    document.getElementById('shop-catalog-grid').addEventListener('click', e => {
+      const tile = e.target.closest('[data-catalog-name]');
+      if (!tile) return;
+      const item = CATALOG_ITEMS.find(c => c.name === tile.dataset.catalogName);
+      if (!item) return;
+
+      state.selectedCatalogItem = item;
+      document.getElementById('cat-modal-emoji').textContent = item.icon;
+      document.getElementById('cat-modal-name').textContent = item.name;
+      document.getElementById('cat-modal-qty').value = 1;
+      document.getElementById('cat-modal-unit').value = item.unit || 'un';
+      document.getElementById('cat-modal-note').value = '';
+      document.getElementById('catalog-qty-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('cat-modal-minus').addEventListener('click', () => {
+      const el = document.getElementById('cat-modal-qty');
+      el.value = Math.max(0.5, (parseFloat(el.value) || 1) - 1);
+    });
+
+    document.getElementById('cat-modal-plus').addEventListener('click', () => {
+      const el = document.getElementById('cat-modal-qty');
+      el.value = (parseFloat(el.value) || 1) + 1;
+    });
+
+    document.getElementById('cat-modal-cancel').addEventListener('click', () => {
+      document.getElementById('catalog-qty-modal').classList.add('hidden');
+    });
+
+    document.getElementById('cat-modal-confirm').addEventListener('click', async () => {
+      if (!state.selectedCatalogItem) return;
+      await addOrMergeShoppingItem({
+        name: state.selectedCatalogItem.name,
+        cat: state.selectedCatalogItem.cat,
+        qty: parseFloat(document.getElementById('cat-modal-qty').value) || 1,
+        unit: document.getElementById('cat-modal-unit').value,
+        note: document.getElementById('cat-modal-note').value
+      });
+      document.getElementById('catalog-qty-modal').classList.add('hidden');
+    });
+
+    // Histórico de Comprados
+    function renderShopHistory() {
+      const bought = state.shopping
+        .filter(i => i.status === 'comprado')
+        .sort((a, b) => (b.boughtAt || 0) - (a.boughtAt || 0));
+
+      const histEl = document.getElementById('shop-history-list');
+      if (bought.length === 0) {
+        histEl.innerHTML = `<div class="empty-state">📜 Ainda não existem compras validadas no histórico.</div>`;
+        return;
+      }
+
+      histEl.innerHTML = bought
+        .map(item => {
+          const key = item.docId || item.localId;
+          const dateStr = item.boughtAt
+            ? new Date(item.boughtAt).toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit' })
+            : '';
+          return `
+            <div class="expense-item" style="margin-bottom: 9px;">
+              <div class="expense-info">
+                <div class="expense-desc">${escapeHtml(item.name)} (${item.qty} ${escapeHtml(item.unit)})</div>
+                <div class="expense-meta">
+                  <span>Comprado por ${escapeHtml(item.boughtBy || 'Família')}</span>
+                  ${dateStr ? `<span>• ${dateStr}</span>` : ''}
+                </div>
+              </div>
+              <button type="button" class="btn-secondary" data-readd-item="${key}">+ Pedir de novo</button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    document.getElementById('shop-history-list').addEventListener('click', async e => {
+      const btn = e.target.closest('[data-readd-item]');
+      if (!btn) return;
+      const item = state.shopping.find(i => (i.docId || i.localId) === btn.dataset.readdItem);
+      if (!item) return;
+      await addOrMergeShoppingItem({
+        name: item.name,
+        cat: item.cat,
+        qty: item.qty,
+        unit: item.unit,
+        note: item.note || ''
+      });
+    });
+
+    // Modal de Validação (Carlos & Marlene)
+    document.getElementById('open-validate-modal-btn').addEventListener('click', () => {
+      if (state.isShoppingGuest) return;
+      const openItems = state.shopping.filter(i => i.status === 'ativo' || i.status === 'pendente');
+      const bought = openItems.filter(i => i.inCart);
+      const pending = openItems.filter(i => !i.inCart);
+
+      document.getElementById('val-bought-count').textContent = bought.length;
+      document.getElementById('val-pending-count').textContent = pending.length;
+
+      document.getElementById('val-bought-list').innerHTML = bought.length
+        ? bought.map(i => `<li>${escapeHtml(i.name)} (${i.qty} ${escapeHtml(i.unit)})</li>`).join('')
+        : `<li>Nenhum item selecionado como comprado.</li>`;
+
+      document.getElementById('val-pending-list').innerHTML = pending.length
+        ? pending.map(i => `<li>${escapeHtml(i.name)} (${i.qty} ${escapeHtml(i.unit)})</li>`).join('')
+        : `<li>Tudo comprado! Nenhum item ficará pendente.</li>`;
+
+      document.getElementById('val-expense-kz').value = '';
+      document.getElementById('validate-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-validate-modal-btn').addEventListener('click', () => {
+      document.getElementById('validate-modal').classList.add('hidden');
+    });
+
+    document.getElementById('confirm-validate-btn').addEventListener('click', async () => {
+      const openItems = state.shopping.filter(i => i.status === 'ativo' || i.status === 'pendente');
+      const bought = openItems.filter(i => i.inCart);
+      const pending = openItems.filter(i => !i.inCart);
+      const now = Date.now();
+      const buyerName = USERS[state.currentUser]?.name || 'Carlos';
+      const totalKz = parseFloat(document.getElementById('val-expense-kz').value);
+
+      if (useFirebase && db) {
+        const batch = writeBatch(db);
+        bought.forEach(item => {
+          if (item.docId) {
+            batch.update(doc(db, getShoppingCollectionName(), item.docId), {
+              status: 'comprado',
+              inCart: false,
+              boughtBy: buyerName,
+              boughtAt: now
+            });
+          }
+        });
+        pending.forEach(item => {
+          if (item.docId) {
+            batch.update(doc(db, getShoppingCollectionName(), item.docId), {
+              status: 'pendente',
+              inCart: false,
+              pendingCount: (Number(item.pendingCount) || 0) + 1
+            });
+          }
+        });
+        await batch.commit();
+      } else {
+        bought.forEach(item => {
+          item.status = 'comprado';
+          item.inCart = false;
+          item.boughtBy = buyerName;
+          item.boughtAt = now;
+        });
+        pending.forEach(item => {
+          item.status = 'pendente';
+          item.inCart = false;
+          item.pendingCount = (Number(item.pendingCount) || 0) + 1;
+        });
+        saveLocalFallback();
+        renderShopping();
+      }
+
+      // Lançar total gasto nas despesas da Casa (Kwanzas -> Alimentação), se preenchido
+      if (totalKz && totalKz > 0) {
+        const today = new Date().toISOString().slice(0, 10);
+        const newExpense = {
+          section: 'KZ',
+          currency: 'KZ',
+          desc: `Compras Supermercado (${bought.length} itens)`,
+          amount: totalKz,
+          category: 'alimentacao',
+          date: today,
+          isFixed: false,
+          by: state.currentUser || 'carlos',
+          createdAt: now
+        };
+        if (useFirebase && db) {
+          await addDoc(collection(db, getExpensesCollectionName()), newExpense);
+        } else {
+          newExpense.localId = String(now);
+          state.expenses.push(newExpense);
+          saveLocalFallback();
+        }
+      }
+
+      document.getElementById('validate-modal').classList.add('hidden');
+    });
+
+    // =========================================================================
+    // 5. INICIALIZAÇÃO
+    // =========================================================================
+    initFirebaseApp();
+
+    if (state.isShoppingGuest) {
+      connectPublicShoppingMode();
+    } else {
+      applyUserUI(state.currentUser);
+      updateTabUI();
+      if (state.secretCode === NEST_CODE && state.currentUser && USERS[state.currentUser]) {
+        connectNestListeners(state.currentUser);
+      }
     }
   </script>
 </body>
