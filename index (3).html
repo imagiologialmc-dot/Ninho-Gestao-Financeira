@@ -1,0 +1,3782 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#7c2d12" id="meta-theme-color" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="O Nosso Ninho" />
+  <title>O Nosso Ninho | Gestão Financeira & Compras</title>
+  <link rel="icon" type="image/png" id="app-favicon" />
+  <link rel="apple-touch-icon" sizes="512x512" id="apple-touch-icon" />
+  <link rel="manifest" id="app-manifest" />
+  <script>
+    (function setupAppIconAndManifest() {
+      function renderNestIcon(size) {
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const s = size / 512;
+        ctx.scale(s, s);
+
+        // Fundo quente dourado/creme
+        const bgGrad = ctx.createRadialGradient(256, 210, 40, 256, 256, 360);
+        bgGrad.addColorStop(0, '#fffbeb');
+        bgGrad.addColorStop(0.55, '#fde68a');
+        bgGrad.addColorStop(1, '#f59e0b');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Brilhos suaves de fundo
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+        ctx.beginPath(); ctx.arc(125, 120, 26, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(395, 105, 18, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(415, 155, 10, 0, Math.PI * 2); ctx.fill();
+
+        // Ramo de árvore castanho por baixo do ninho
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 34;
+        ctx.beginPath();
+        ctx.moveTo(56, 372);
+        ctx.quadraticCurveTo(256, 396, 456, 354);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.moveTo(56, 372);
+        ctx.quadraticCurveTo(256, 396, 456, 354);
+        ctx.stroke();
+
+        // Pequeno galho lateral
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 20;
+        ctx.beginPath();
+        ctx.moveTo(372, 368);
+        ctx.lineTo(426, 412);
+        ctx.stroke();
+        ctx.strokeStyle = '#78350f';
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.moveTo(372, 368);
+        ctx.lineTo(426, 412);
+        ctx.stroke();
+
+        // Folhinhas verdes fofas nas pontas do ramo
+        function drawLeaf(x, y, angle, scale) {
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(angle);
+          ctx.scale(scale, scale);
+          ctx.fillStyle = '#2d6a4f';
+          ctx.strokeStyle = '#1b4332';
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(36, -34, 82, 0);
+          ctx.quadraticCurveTo(36, 34, 0, 0);
+          ctx.fill();
+          ctx.stroke();
+          ctx.strokeStyle = '#95d5b2';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(10, 0);
+          ctx.lineTo(62, 0);
+          ctx.stroke();
+          ctx.restore();
+        }
+        drawLeaf(88, 365, -2.55, 0.95);
+        drawLeaf(76, 378, 2.65, 0.8);
+        drawLeaf(432, 354, -0.55, 1.0);
+        drawLeaf(422, 408, 0.55, 0.85);
+
+        // Interior acolhedor do ninho
+        ctx.fillStyle = '#92400e';
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.ellipse(256, 268, 138, 46, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Palhinha dourada fofa no interior
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath();
+        ctx.ellipse(256, 272, 122, 34, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Três ovinhos pastel fofos no ninho
+        function drawEgg(cx, cy, rx, ry, rot, fill, dotColor) {
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(rot);
+          ctx.fillStyle = fill;
+          ctx.strokeStyle = '#451a03';
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(255,255,255,0.65)';
+          ctx.beginPath();
+          ctx.ellipse(-rx * 0.32, -ry * 0.28, rx * 0.22, ry * 0.32, -0.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = dotColor;
+          ctx.beginPath(); ctx.arc(rx * 0.25, ry * 0.1, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(rx * 0.05, ry * 0.35, 3.5, 0, Math.PI * 2); ctx.fill();
+          ctx.restore();
+        }
+        drawEgg(208, 250, 29, 38, -0.22, '#fecdd3', '#fb7185');
+        drawEgg(304, 250, 29, 38, 0.22, '#a5f3fc', '#06b6d4');
+        drawEgg(256, 240, 32, 42, 0, '#ddd6fe', '#8b5cf6');
+
+        // Taça exterior do ninho entrelaçada
+        ctx.fillStyle = '#b45309';
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(114, 266);
+        ctx.bezierCurveTo(114, 378, 398, 378, 398, 266);
+        ctx.quadraticCurveTo(256, 304, 114, 266);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Raminhos entrelaçados cartoon no ninho
+        const twigs = [
+          { x1: 112, y1: 274, cx: 256, cy: 314, x2: 400, y2: 274, c: '#d97706', w: 13 },
+          { x1: 124, y1: 298, cx: 256, cy: 338, x2: 388, y2: 296, c: '#92400e', w: 12 },
+          { x1: 142, y1: 320, cx: 256, cy: 358, x2: 370, y2: 318, c: '#f59e0b', w: 11 },
+          { x1: 168, y1: 340, cx: 256, cy: 372, x2: 344, y2: 338, c: '#78350f', w: 10 }
+        ];
+        twigs.forEach(t => {
+          ctx.strokeStyle = '#451a03';
+          ctx.lineWidth = t.w + 7;
+          ctx.beginPath();
+          ctx.moveTo(t.x1, t.y1);
+          ctx.quadraticCurveTo(t.cx, t.cy, t.x2, t.y2);
+          ctx.stroke();
+
+          ctx.strokeStyle = t.c;
+          ctx.lineWidth = t.w;
+          ctx.beginPath();
+          ctx.moveTo(t.x1, t.y1);
+          ctx.quadraticCurveTo(t.cx, t.cy, t.x2, t.y2);
+          ctx.stroke();
+        });
+
+        // Pequena bolota dourada encostada ao ninho
+        ctx.save();
+        ctx.translate(348, 336);
+        ctx.rotate(0.35);
+        ctx.fillStyle = '#fbbf24';
+        ctx.strokeStyle = '#451a03';
+        ctx.lineWidth = 7;
+        ctx.beginPath();
+        ctx.ellipse(0, 6, 20, 24, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = '#78350f';
+        ctx.beginPath();
+        ctx.ellipse(0, -10, 23, 11, 0, Math.PI, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        return canvas.toDataURL('image/png');
+      }
+
+      try {
+        const icon192 = renderNestIcon(192);
+        const icon512 = renderNestIcon(512);
+        window.NEST_ICON_DATA_URL = icon192;
+
+        const iconLink = document.getElementById('app-favicon');
+        if (iconLink) iconLink.href = icon192;
+
+        const appleLink = document.getElementById('apple-touch-icon');
+        if (appleLink) appleLink.href = icon512;
+
+        const manifest = {
+          name: 'O Nosso Ninho',
+          short_name: 'O Nosso Ninho',
+          description: 'Gestão Financeira e Lista de Compras do Ninho',
+          start_url: window.location.origin + window.location.pathname,
+          scope: window.location.origin + window.location.pathname,
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#fdf6ec',
+          theme_color: '#7c2d12',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+
+        const manifestUrl = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+        const manifestLink = document.getElementById('app-manifest');
+        if (manifestLink) manifestLink.href = manifestUrl;
+      } catch (e) {
+        console.warn('Erro ao gerar ícone do Ninho:', e);
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Tema Base (Carlos - Madeira, Âmbar & Floresta) */
+      --bg: #fdf6ec;
+      --bg-pattern: #f3e4ce;
+      --surface: #fffdf9;
+      --header-top-grad: #7c2d12;
+      --header-bot-grad: #5c2d16;
+      --header-border: #3d1e0d;
+      --header-accent: #fde68a;
+      --brand-box-bg: #fef3c7;
+      --brand-box-shadow: #d97706;
+      --wood-dark: #4a200c;
+      --wood-mid: #854d27;
+      --text: #3d1e0d;
+      --text-muted: #8c6249;
+      --border: #e6d2bc;
+      --user-accent: #ea580c;
+      --user-accent-shadow: #9a3412;
+      --user-soft: #ffedd5;
+
+      /* Cores das abas por moeda/secção */
+      --kz-primary: #2d6a4f;
+      --kz-shadow: #1b4332;
+      --kz-soft: #d8f3dc;
+
+      --eur-primary: #2563eb;
+      --eur-shadow: #1e40af;
+      --eur-soft: #dbeafe;
+
+      --esc-primary: #d97706;
+      --esc-shadow: #92400e;
+      --esc-soft: #fef3c7;
+
+      --comp-primary: #059669;
+      --comp-shadow: #064e3b;
+      --comp-soft: #d1fae5;
+
+      /* Badges dos membros */
+      --carlos-color: #ea580c;
+      --carlos-bg: #ffedd5;
+      --marlene-color: #c026d3;
+      --marlene-bg: #fae8ff;
+
+      --danger: #dc2626;
+      --warning: #d97706;
+      --radius: 22px;
+    }
+
+    /* Tema Exclusivo da Marlene (Ameixa, Rosa-Suave & Lavanda) */
+    body.user-marlene {
+      --bg: #fdf2f8;
+      --bg-pattern: #f8dce9;
+      --surface: #fffbfe;
+      --header-top-grad: #831843;
+      --header-bot-grad: #581c87;
+      --header-border: #3b0764;
+      --header-accent: #fbcfe8;
+      --brand-box-bg: #fce7f3;
+      --brand-box-shadow: #db2777;
+      --wood-dark: #500724;
+      --wood-mid: #86198f;
+      --text: #4a044e;
+      --text-muted: #865279;
+      --border: #f3d0e6;
+      --user-accent: #c026d3;
+      --user-accent-shadow: #86198f;
+      --user-soft: #fae8ff;
+
+      --kz-primary: #0d9488;
+      --kz-shadow: #115e59;
+      --kz-soft: #ccfbf1;
+
+      --eur-primary: #4f46e5;
+      --eur-shadow: #3730a3;
+      --eur-soft: #e0e7ff;
+
+      --esc-primary: #db2777;
+      --esc-shadow: #9d174d;
+      --esc-soft: #fce7f3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-pattern) 1.6px, transparent 1.6px);
+      background-size: 22px 22px;
+      color: var(--text);
+      padding-bottom: 84px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    body.mode-kz {
+      --active-primary: var(--kz-primary);
+      --active-shadow: var(--kz-shadow);
+      --active-soft: var(--kz-soft);
+    }
+
+    body.mode-eur {
+      --active-primary: var(--eur-primary);
+      --active-shadow: var(--eur-shadow);
+      --active-soft: var(--eur-soft);
+    }
+
+    body.mode-escola {
+      --active-primary: var(--esc-primary);
+      --active-shadow: var(--esc-shadow);
+      --active-soft: var(--esc-soft);
+    }
+
+    body.mode-compras {
+      --active-primary: var(--comp-primary);
+      --active-shadow: var(--comp-shadow);
+      --active-soft: var(--comp-soft);
+    }
+
+    /* Ecrã de Acesso / Cadeado do Ninho */
+    .user-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 18, 12, 0.82);
+      backdrop-filter: blur(6px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-y: auto;
+    }
+
+    .user-overlay.hidden {
+      display: none;
+    }
+
+    .nest-modal {
+      background: #fffdf9;
+      border: 4px solid #854d27;
+      border-radius: 30px;
+      box-shadow: 0 10px 0 #4a200c, 0 20px 35px rgba(0, 0, 0, 0.35);
+      max-width: 440px;
+      width: 100%;
+      padding: 22px 20px;
+      text-align: center;
+    }
+
+    .nest-badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #f59e0b;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .nest-modal h2 {
+      font-size: 1.5rem;
+      color: #4a200c;
+      margin-bottom: 4px;
+    }
+
+    .nest-modal p {
+      color: #8c6249;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    /* Cartão de Acesso Direto à Lista de Compras (Sem Código) */
+    .public-cart-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 3px solid #10b981;
+      border-radius: 22px;
+      padding: 13px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 5px 0 #059669;
+      transition: transform 0.15s ease;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+
+    .public-cart-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .public-cart-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #059669;
+    }
+
+    .public-cart-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .public-cart-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: #059669;
+      color: #fff;
+      font-size: 1.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 0 #064e3b;
+    }
+
+    .public-cart-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #064e3b;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .open-pill {
+      font-size: 0.68rem;
+      background: #a7f3d0;
+      color: #065f46;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .public-cart-sub {
+      font-size: 0.8rem;
+      color: #047857;
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .divider-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #8c6249;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .divider-label::before,
+    .divider-label::after {
+      content: "";
+      flex: 1;
+      height: 2px;
+      background: #e6d2bc;
+    }
+
+    .secret-box {
+      background: #fff8eb;
+      border: 2px dashed #f59e0b;
+      border-radius: 18px;
+      padding: 11px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .secret-box label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #92400e;
+      margin-bottom: 5px;
+    }
+
+    .secret-box input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 2px solid #fbbf24;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.08em;
+      background: #fff;
+      color: #4a200c;
+      outline: none;
+    }
+
+    .auth-error {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 2px solid #fca5a5;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .squirrel-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .squirrel-card {
+      background: #fff;
+      border: 3px solid #e6d2bc;
+      border-radius: 24px;
+      padding: 12px 10px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 5px 0 #e6d2bc;
+    }
+
+    .squirrel-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .squirrel-card:active {
+      transform: translateY(2px);
+    }
+
+    .squirrel-card.carlos:hover {
+      border-color: #ea580c;
+      background: #ffedd5;
+    }
+
+    .squirrel-card.marlene:hover {
+      border-color: #c026d3;
+      background: #fae8ff;
+    }
+
+    .squirrel-card span.name {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #4a200c;
+    }
+
+    .squirrel-card span.role {
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(180deg, var(--header-top-grad) 0%, var(--header-bot-grad) 100%);
+      color: #fffdf9;
+      padding: 16px 16px 28px;
+      border-bottom: 5px solid var(--header-border);
+      transition: background 0.25s ease;
+    }
+
+    .header-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--brand-box-bg);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 2px;
+      box-shadow: 0 3px 0 var(--brand-box-shadow);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.22rem;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-top: 3px;
+      color: var(--header-accent);
+    }
+
+    .active-user-btn {
+      background: #fffdf9;
+      color: var(--wood-dark);
+      border: 2px solid var(--user-accent);
+      border-radius: 999px;
+      padding: 4px 12px 4px 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 0 var(--user-accent-shadow);
+    }
+
+    .active-user-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--user-accent-shadow);
+    }
+
+    .mini-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--user-soft);
+      flex-shrink: 0;
+    }
+
+    .header-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .subtitle-pill {
+      font-size: 0.85rem;
+      color: var(--header-accent);
+      font-weight: 500;
+    }
+
+    .month-nav {
+      display: flex;
+      align-items: center;
+      background: rgba(0, 0, 0, 0.25);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 3px;
+    }
+
+    .month-nav button {
+      background: transparent;
+      border: none;
+      color: var(--header-accent);
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    .month-nav input[type="month"] {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 4px;
+      outline: none;
+      color-scheme: dark;
+    }
+
+    /* Container */
+    .container {
+      max-width: 720px;
+      margin: -16px auto 0;
+      padding: 0 14px;
+    }
+
+    /* 4 Separadores Principais (Kz, €, Escola, Compras) */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      padding: 7px;
+      border-radius: 24px;
+      border: 3px solid var(--border);
+      box-shadow: 0 5px 0 var(--border);
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      border: 2px solid transparent;
+      background: transparent;
+      padding: 9px 3px;
+      border-radius: 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn span.sub {
+      font-size: 0.64rem;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .tab-btn.active {
+      background: var(--active-primary);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--active-shadow);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 5px 0 var(--border);
+      margin-bottom: 16px;
+    }
+
+    .summary-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .total-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .total-amount {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      margin-top: 2px;
+    }
+
+    .budget-btn {
+      background: var(--user-soft);
+      border: 2px solid var(--user-accent);
+      padding: 7px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--user-accent-shadow);
+    }
+
+    .budget-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--user-accent-shadow);
+    }
+
+    /* Divisão Carlos vs Marlene */
+    .couple-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .split-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: #fff;
+    }
+
+    .split-pill.carlos {
+      background: var(--carlos-bg);
+      border-color: #fdba74;
+    }
+
+    .split-pill.marlene {
+      background: var(--marlene-bg);
+      border-color: #f0abfc;
+    }
+
+    .split-name {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .split-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    /* Resumo das 3 Crianças (visível no separador Escola) */
+    .kids-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kid-stat-card {
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 6px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .kid-stat-card.olivia {
+      background: #fff1f2;
+      border-color: #fda4af;
+    }
+
+    .kid-stat-card.carlinhos {
+      background: #ecfeff;
+      border-color: #67e8f9;
+    }
+
+    .kid-stat-card.kelia {
+      background: #f5f3ff;
+      border-color: #c4b5fd;
+    }
+
+    .kid-stat-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .kid-stat-val {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .progress-wrap {
+      margin-bottom: 14px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    .progress-bar {
+      height: 12px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--active-primary);
+      border-radius: 999px;
+      transition: width 0.3s ease, background-color 0.3s ease;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 8px;
+      border-top: 2px dashed var(--border);
+      padding-top: 14px;
+    }
+
+    .cat-stat {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      padding: 9px 11px;
+      border-radius: 14px;
+    }
+
+    .cat-stat-top {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .cat-stat-val {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    /* Formulário */
+    .form-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      font-size: 0.96rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--active-primary);
+    }
+
+    /* Seletor Visual das 3 Crianças no Formulário */
+    .kid-selector-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .kid-choice-btn {
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 16px;
+      padding: 9px 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .kid-choice-btn .k-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .kid-choice-btn.active.olivia {
+      background: #ffe4e6;
+      border-color: #f43f5e;
+      box-shadow: 0 3px 0 #be123c;
+    }
+
+    .kid-choice-btn.active.carlinhos {
+      background: #cffafe;
+      border-color: #06b6d4;
+      box-shadow: 0 3px 0 #0e7490;
+    }
+
+    .kid-choice-btn.active.kelia {
+      background: #ede9fe;
+      border-color: #8b5cf6;
+      box-shadow: 0 3px 0 #5b21b6;
+    }
+
+    .checkbox-row {
+      grid-column: 1 / -1;
+      padding-top: 4px;
+    }
+
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .checkbox-label input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--active-primary);
+    }
+
+    .btn-primary {
+      grid-column: 1 / -1;
+      background: var(--active-primary);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+      box-shadow: 0 4px 0 var(--active-shadow);
+    }
+
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--active-shadow);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      border: 2px solid var(--border);
+      color: var(--wood-dark);
+      padding: 6px 11px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 0 var(--border);
+    }
+
+    /* Pills Filtro */
+    .pills {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .pill {
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill.active {
+      background: var(--active-primary);
+      color: #fff;
+      border-color: var(--active-primary);
+      box-shadow: 0 3px 0 var(--active-shadow);
+    }
+
+    /* Lista Despesas */
+    .expense-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .expense-item {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 4px 0 var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .expense-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .cat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: var(--active-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+      border: 2px solid rgba(0,0,0,0.06);
+    }
+
+    .expense-info {
+      min-width: 0;
+    }
+
+    .expense-desc {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--wood-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .expense-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .who-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 8px 1px 3px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+
+    .who-tag.carlos { background: var(--carlos-bg); color: #c2410c; }
+    .who-tag.marlene { background: var(--marlene-bg); color: #a21caf; }
+    .who-tag.olivia { background: #ffe4e6; color: #be123c; }
+    .who-tag.carlinhos { background: #cffafe; color: #0e7490; }
+    .who-tag.kelia { background: #ede9fe; color: #5b21b6; }
+
+    .badge-fixed {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.7rem;
+    }
+
+    .expense-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .expense-val {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--wood-dark);
+      text-align: right;
+    }
+
+    .btn-del {
+      background: #fee2e2;
+      color: var(--danger);
+      border: 2px solid #fecaca;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      background: var(--surface);
+      border: 3px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .footer-tools {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    /* =========================================================================
+       ESTILOS DA SECÇÃO DE COMPRAS (MESMA ESTÉTICA CARTOON DO NINHO)
+       ========================================================================= */
+    .shop-subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 20px;
+      border: 3px solid var(--border);
+      box-shadow: 0 4px 0 var(--border);
+      margin-bottom: 14px;
+    }
+
+    .shop-subtab-btn {
+      border: none;
+      background: transparent;
+      padding: 9px 6px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .shop-subtab-btn.active {
+      background: var(--comp-primary);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--comp-shadow);
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 2px;
+    }
+
+    .qty-stepper button {
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: #fff;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--wood-dark);
+      cursor: pointer;
+    }
+
+    .qty-stepper input {
+      width: 48px;
+      border: none;
+      background: transparent;
+      text-align: center;
+      font-weight: 700;
+      padding: 2px;
+    }
+
+    .shop-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 14px 4px 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .shop-count-badge {
+      background: var(--comp-soft);
+      color: var(--comp-shadow);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+    }
+
+    .shop-count-badge.pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .shop-item {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 11px 13px;
+      box-shadow: 0 4px 0 var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      transition: all 0.15s ease;
+    }
+
+    .shop-item.clickable {
+      cursor: pointer;
+    }
+
+    .shop-item.pending-card {
+      background: #fffbeb;
+      border-color: #fbbf24;
+      box-shadow: 0 4px 0 #d97706;
+    }
+
+    .shop-item.in-cart {
+      background: #ecfdf5;
+      border-color: #34d399;
+      box-shadow: 0 4px 0 #059669;
+    }
+
+    .shop-check {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      border: 2.5px solid var(--border);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .shop-item.pending-card .shop-check {
+      border-color: #f59e0b;
+    }
+
+    .shop-item.in-cart .shop-check {
+      background: #059669;
+      border-color: #059669;
+    }
+
+    .shop-item.in-cart .shop-item-name {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .badge-pending {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1.5px solid #f59e0b;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .mini-qty-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      color: var(--wood-dark);
+      cursor: pointer;
+    }
+
+    .mini-qty-text {
+      min-width: 48px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--wood-dark);
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 9px;
+    }
+
+    .catalog-tile {
+      background: var(--surface);
+      border: 3px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 10px;
+      box-shadow: 0 4px 0 var(--border);
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .catalog-tile:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--border);
+    }
+
+    .catalog-tile.in-list {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+
+    .catalog-badge {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #059669;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    /* Barra Fixa Inferior de Validação */
+    .validate-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 4px solid var(--border);
+      padding: 12px 16px;
+      z-index: 50;
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .validate-bar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-validate {
+      background: #059669;
+      color: #fff;
+      border: none;
+      padding: 11px 18px;
+      border-radius: 16px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #064e3b;
+      white-space: nowrap;
+    }
+
+    .btn-validate:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #064e3b;
+    }
+
+    /* Modais Auxiliares (Validar Compras & Quantidade Catálogo) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(45, 18, 12, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 4px solid var(--border);
+      border-radius: 26px;
+      box-shadow: 0 8px 0 var(--wood-dark);
+      max-width: 420px;
+      width: 100%;
+      padding: 20px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .summary-box {
+      border-radius: 16px;
+      padding: 11px 13px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+    }
+
+    .summary-box.bought {
+      background: #ecfdf5;
+      border: 2px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .summary-box.pending {
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      color: #92400e;
+    }
+
+    .summary-box ul {
+      margin-top: 6px;
+      padding-left: 16px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+
+    @media (max-width: 480px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .total-amount {
+        font-size: 1.5rem;
+      }
+      .tab-btn {
+        font-size: 0.74rem;
+        padding: 8px 2px;
+      }
+      .tab-btn span.sub {
+        font-size: 0.58rem;
+      }
+    }
+  </style>
+</head>
+<body class="user-carlos mode-kz">
+
+  <!-- Ecrã de Acesso / Cadeado do Ninho -->
+  <div class="user-overlay" id="user-overlay">
+    <div class="nest-modal">
+      <div class="nest-badge">🪺 O Nosso Ninho</div>
+      <h2>Bem-vindo ao Ninho</h2>
+      <p>Acede à lista de compras ou entra com o código da família</p>
+
+      <!-- Acesso Direto Sem Código: Lista de Compras -->
+      <button type="button" class="public-cart-btn" id="enter-shopping-guest-btn">
+        <div class="public-cart-left">
+          <div class="public-cart-icon">🛒</div>
+          <div>
+            <div class="public-cart-title">
+              <span>Lista de Compras</span>
+              <span class="open-pill">Sem código</span>
+            </div>
+            <div class="public-cart-sub">Adicionar produtos e quantidades</div>
+          </div>
+        </div>
+        <span style="font-weight:700;color:#059669;font-size:1.1rem;">→</span>
+      </button>
+
+      <div class="divider-label">Acesso Família</div>
+
+      <div class="secret-box">
+        <label for="secret-code-input">🔑 Código do Ninho</label>
+        <input type="password" id="secret-code-input" placeholder="Digita o código..." autocomplete="off" />
+      </div>
+
+      <div class="auth-error" id="auth-error"></div>
+
+      <div class="squirrel-choices">
+        <button type="button" class="squirrel-card carlos" data-select-user="carlos">
+          <div id="avatar-card-carlos"></div>
+          <span class="name">Carlos</span>
+          <span class="role">🌰</span>
+        </button>
+        <button type="button" class="squirrel-card marlene" data-select-user="marlene">
+          <div id="avatar-card-marlene"></div>
+          <span class="name">Marlene</span>
+          <span class="role">🌸</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" id="header-nest-icon"></div>
+          <div>
+            <h1>O Nosso Ninho</h1>
+            <div class="sync-pill" id="sync-status">🟠 A aguardar acesso</div>
+          </div>
+        </div>
+        <button type="button" class="active-user-btn" id="switch-user-btn" title="Trocar de perfil ou bloquear">
+          <span class="mini-avatar" id="header-user-avatar"></span>
+          <span id="header-user-name">Carlos</span>
+          <span style="font-size:0.78rem;">🔒</span>
+        </button>
+      </div>
+
+      <div class="header-bottom">
+        <div class="subtitle-pill" id="header-subtitle">Casa & Dia a Dia (Kwanzas)</div>
+        <div class="month-nav" id="month-nav-box">
+          <button type="button" id="prev-month" title="Mês anterior"><</button>
+          <input type="month" id="month-picker" />
+          <button type="button" id="next-month" title="Mês seguinte">></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 4 Separadores: Kwanzas, Euros, Escola e Compras (apenas Família) -->
+    <div class="tabs" id="main-tabs-bar">
+      <button type="button" class="tab-btn active" data-tab="KZ">
+        <span>🇦🇴 Kwanzas</span>
+        <span class="sub">Casa, Luz, Carros</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="EUR">
+        <span>🇪🇺 Euros (€)</span>
+        <span class="sub">Férias & Extra</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="ESCOLA">
+        <span>🎒 Escola</span>
+        <span class="sub">Olívia, Carlinhos, Kelia</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="COMPRAS">
+        <span>🛒 Compras</span>
+        <span class="sub" id="tab-compras-sub">Lista & Pendentes</span>
+      </button>
+    </div>
+
+    <!-- ===================================================================
+         VISTA FINANCEIRA (KZ, EUR, ESCOLA) — MANTIDA 100% IGUAL À ORIGINAL
+         =================================================================== -->
+    <div id="finance-views">
+      <!-- Resumo Mensal -->
+      <section class="card">
+        <div class="summary-header">
+          <div>
+            <div class="total-label" id="total-label">Total da Casa em Kwanzas</div>
+            <div class="total-amount" id="total-amount">0 Kz</div>
+          </div>
+          <button type="button" class="budget-btn" id="set-budget-btn">🎯 Limite Mensal</button>
+        </div>
+
+        <!-- Divisão Carlos vs Marlene -->
+        <div class="couple-split">
+          <div class="split-pill carlos">
+            <div class="mini-avatar" id="split-avatar-carlos"></div>
+            <div>
+              <div class="split-name">Carlos</div>
+              <div class="split-val" id="split-val-carlos">0 Kz</div>
+            </div>
+          </div>
+          <div class="split-pill marlene">
+            <div class="mini-avatar" id="split-avatar-marlene"></div>
+            <div>
+              <div class="split-name">Marlene</div>
+              <div class="split-val" id="split-val-marlene">0 Kz</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resumo por Criança (visível apenas no separador Escola) -->
+        <div class="kids-summary-grid" id="kids-summary-grid" style="display: none;">
+          <div class="kid-stat-card olivia">
+            <div id="stat-avatar-olivia"></div>
+            <div class="kid-stat-name">Olívia</div>
+            <div class="kid-stat-val" id="stat-val-olivia">0 Kz</div>
+          </div>
+          <div class="kid-stat-card carlinhos">
+            <div id="stat-avatar-carlinhos"></div>
+            <div class="kid-stat-name">Carlinhos</div>
+            <div class="kid-stat-val" id="stat-val-carlinhos">0 Kz</div>
+          </div>
+          <div class="kid-stat-card kelia">
+            <div id="stat-avatar-kelia"></div>
+            <div class="kid-stat-name">Kelia</div>
+            <div class="kid-stat-val" id="stat-val-kelia">0 Kz</div>
+          </div>
+        </div>
+
+        <div class="progress-wrap" id="progress-wrap" style="display: none;">
+          <div class="progress-info">
+            <span id="budget-status-text">0% do limite</span>
+            <span id="budget-limit-text">Limite: 0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="breakdown-grid" id="breakdown-grid"></div>
+      </section>
+
+      <!-- Formulário Nova Despesa -->
+      <section class="card">
+        <div class="form-title">
+          <span id="form-title-text">🌰 Nova Despesa</span>
+          <button type="button" class="btn-secondary" id="copy-fixed-btn">
+            ↻ Repetir Fixas Mês Ant.
+          </button>
+        </div>
+        <form id="expense-form" class="form-grid">
+          <!-- Seletor das 3 Crianças (visível apenas no separador Escola) -->
+          <div class="form-group full" id="kid-selector-group" style="display: none;">
+            <label>Escolhe a Criança</label>
+            <div class="kid-selector-grid">
+              <button type="button" class="kid-choice-btn olivia active" data-kid="olivia">
+                <div id="choice-avatar-olivia"></div>
+                <span class="k-name">Olívia</span>
+              </button>
+              <button type="button" class="kid-choice-btn carlinhos" data-kid="carlinhos">
+                <div id="choice-avatar-carlinhos"></div>
+                <span class="k-name">Carlinhos</span>
+              </button>
+              <button type="button" class="kid-choice-btn kelia" data-kid="kelia">
+                <div id="choice-avatar-kelia"></div>
+                <span class="k-name">Kelia</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="desc">Descrição</label>
+            <input type="text" id="desc" placeholder="Ex: Supermercado, ENDE, Gasóleo..." required />
+          </div>
+          <div class="form-group">
+            <label for="amount" id="amount-label">Valor (Kz)</label>
+            <input type="number" id="amount" step="0.01" min="0.01" placeholder="0,00" required />
+          </div>
+          <div class="form-group">
+            <label for="category">Categoria</label>
+            <select id="category" required></select>
+          </div>
+          <div class="form-group">
+            <label for="date">Data</label>
+            <input type="date" id="date" required />
+          </div>
+          <div class="checkbox-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="is-fixed" />
+              <span>Despesa fixa / recorrente mensal</span>
+            </label>
+          </div>
+          <button type="submit" class="btn-primary" id="submit-btn">+ Guardar no Ninho</button>
+        </form>
+      </section>
+
+      <!-- Filtros (Crianças + Categorias) e Lista -->
+      <div class="pills" id="kid-filter-pills" style="display: none;"></div>
+      <div class="pills" id="category-pills"></div>
+      <section class="expense-list" id="expense-list"></section>
+
+      <div class="footer-tools">
+        <button type="button" class="btn-secondary" id="export-csv-btn">📊 Exportar Excel (CSV)</button>
+        <button type="button" class="btn-secondary" id="export-json-btn">💾 Guardar Backup</button>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         VISTA DE COMPRAS (LISTA ATIVA, PENDENTES, CATÁLOGO & VALIDAÇÃO)
+         =================================================================== -->
+    <div id="shopping-views" style="display: none;">
+      <!-- Sub-separadores Compras -->
+      <div class="shop-subtabs">
+        <button type="button" class="shop-subtab-btn active" data-shop-sub="lista">
+          🛒 Lista (<span id="shop-open-count">0</span>)
+        </button>
+        <button type="button" class="shop-subtab-btn" data-shop-sub="catalogo">
+          ➕ Catálogo
+        </button>
+        <button type="button" class="shop-subtab-btn" data-shop-sub="historico">
+          📜 Comprados
+        </button>
+      </div>
+
+      <!-- SUB-VISTA 1: LISTA ATIVA & PENDENTES -->
+      <div id="shop-subview-lista">
+        <section class="card" style="padding: 14px;">
+          <form id="shop-quick-form" class="form-grid">
+            <div class="form-group">
+              <label for="shop-item-name">Produto a comprar</label>
+              <input type="text" id="shop-item-name" placeholder="Ex: Leite, Manga, Fuba, Ração..." required />
+            </div>
+            <div class="form-group">
+              <label for="shop-item-cat">Secção</label>
+              <select id="shop-item-cat">
+                <option value="horticolas">🥬 Hortícolas & Fruta</option>
+                <option value="angola">🇦🇴 Comida Angolana</option>
+                <option value="talho">🥩 Talho & Peixe</option>
+                <option value="laticinios">🥛 Laticínios & Pão</option>
+                <option value="mercearia" selected>🍚 Mercearia & Bebidas</option>
+                <option value="criancas">🧸 Crianças & Bebé</option>
+                <option value="animais">🐾 Cão & Gato</option>
+                <option value="farmacia">💊 Farmácia & Vet</option>
+                <option value="jardim">🌿 Jardim & Exterior</option>
+                <option value="limpeza">🧴 Limpeza & Casa</option>
+                <option value="higiene">🧼 Higiene Pessoal</option>
+                <option value="outros">📦 Outros</option>
+              </select>
+            </div>
+            <div class="form-group full" style="flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+              <div class="qty-stepper">
+                <button type="button" id="shop-qty-minus">−</button>
+                <input type="number" id="shop-item-qty" step="0.5" min="0.5" value="1" />
+                <button type="button" id="shop-qty-plus">+</button>
+              </div>
+              <select id="shop-item-unit" style="width: auto; min-width: 85px;">
+                <option value="un">un</option>
+                <option value="kg">kg</option>
+                <option value="g">g</option>
+                <option value="L">L</option>
+                <option value="emb">emb</option>
+                <option value="cx">cx</option>
+                <option value="molho">molho</option>
+              </select>
+              <button type="submit" class="btn-primary" style="margin-top: 0; flex: 1; min-width: 130px; padding: 11px;">
+                + Adicionar
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Secção Itens Pendentes -->
+        <div id="shop-pending-block" style="display: none;">
+          <div class="shop-section-header">
+            <span>⏳ Pendentes da Compra Anterior</span>
+            <span class="shop-count-badge pending" id="shop-pending-count">0</span>
+          </div>
+          <div id="shop-pending-list"></div>
+        </div>
+
+        <!-- Secção Itens Novos por Comprar -->
+        <div id="shop-active-block" style="display: none;">
+          <div class="shop-section-header">
+            <span>🛒 Por Comprar</span>
+            <span class="shop-count-badge" id="shop-active-count">0</span>
+          </div>
+          <div id="shop-active-list"></div>
+        </div>
+
+        <!-- Secção No Carrinho (Apenas Carlos & Marlene) -->
+        <div id="shop-cart-block" style="display: none;">
+          <div class="shop-section-header">
+            <span>✅ Selecionados no Carrinho</span>
+            <span class="shop-count-badge" id="shop-cart-count">0</span>
+          </div>
+          <div id="shop-cart-list"></div>
+        </div>
+
+        <!-- Estado Vazio -->
+        <div class="empty-state" id="shop-empty-state">
+          🛒 A lista de compras está vazia! Adiciona produtos acima ou escolhe no <strong>Catálogo</strong>.
+        </div>
+      </div>
+
+      <!-- SUB-VISTA 2: CATÁLOGO RÁPIDO POR CATEGORIAS -->
+      <div id="shop-subview-catalogo" style="display: none;">
+        <section class="card" style="padding: 14px;">
+          <input type="text" id="shop-catalog-search" placeholder="🔍 Procurar produto (ex: manga, fuba, ração, pipetas, carvão...)" />
+        </section>
+        <div class="pills" id="shop-catalog-pills"></div>
+        <div class="catalog-grid" id="shop-catalog-grid"></div>
+      </div>
+
+      <!-- SUB-VISTA 3: HISTÓRICO DE COMPRADOS -->
+      <div id="shop-subview-historico" style="display: none;">
+        <div id="shop-history-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Barra Inferior Fixa para Validar Compras (Carlos & Marlene) -->
+  <div class="validate-bottom-bar" id="validate-bottom-bar" style="display: none;">
+    <div class="validate-bar-inner">
+      <div>
+        <div style="font-weight: 700; font-size: 0.92rem; color: var(--wood-dark);" id="validate-bar-title">0 no carrinho</div>
+        <div style="font-size: 0.76rem; color: #b45309; font-weight: 600;" id="validate-bar-sub">Os restantes ficam pendentes</div>
+      </div>
+      <button type="button" class="btn-validate" id="open-validate-modal-btn">✅ Validar Compras</button>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmar Validação das Compras -->
+  <div class="modal-backdrop hidden" id="validate-modal">
+    <div class="modal-box">
+      <h3 style="font-size: 1.25rem; color: var(--wood-dark); margin-bottom: 4px;">Confirmar Compras</h3>
+      <p style="font-size: 0.84rem; color: var(--text-muted); margin-bottom: 12px;">
+        Verifica o que foi comprado e o que fica pendente para a próxima ida às compras:
+      </p>
+
+      <div class="summary-box bought">
+        <strong>✅ Vão ser marcados como COMPRADOS (<span id="val-bought-count">0</span>):</strong>
+        <ul id="val-bought-list"></ul>
+      </div>
+
+      <div class="summary-box pending">
+        <strong>⏳ Vão ficar PENDENTES (<span id="val-pending-count">0</span>):</strong>
+        <ul id="val-pending-list"></ul>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 14px;">
+        <label for="val-expense-kz">🧾 Registar total gasto em Kwanzas (Alimentação)? (Opcional)</label>
+        <input type="number" id="val-expense-kz" step="0.01" min="0" placeholder="Ex: 45000 (vazio para não lançar)" />
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button type="button" class="btn-secondary" id="close-validate-modal-btn" style="padding: 11px;">Cancelar</button>
+        <button type="button" class="btn-primary" id="confirm-validate-btn" style="margin-top: 0; padding: 11px; background: #059669; box-shadow: 0 4px 0 #064e3b;">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Escolher Quantidade no Catálogo -->
+  <div class="modal-backdrop hidden" id="catalog-qty-modal">
+    <div class="modal-box" style="text-align: center;">
+      <div id="cat-modal-emoji" style="font-size: 2.6rem; margin-bottom: 4px;">🥕</div>
+      <h3 id="cat-modal-name" style="font-size: 1.2rem; color: var(--wood-dark); margin-bottom: 12px;">Cenoura</h3>
+
+      <div style="display: flex; justify-content: center; margin-bottom: 12px;">
+        <div class="qty-stepper">
+          <button type="button" id="cat-modal-minus">−</button>
+          <input type="number" id="cat-modal-qty" step="0.5" min="0.5" value="1" />
+          <button type="button" id="cat-modal-plus">+</button>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 10px;">
+        <select id="cat-modal-unit" style="text-align: center;">
+          <option value="un">Unidades (un)</option>
+          <option value="kg">Quilos (kg)</option>
+          <option value="g">Gramas (g)</option>
+          <option value="L">Litros (L)</option>
+          <option value="emb">Embalagens (emb)</option>
+          <option value="cx">Caixas (cx)</option>
+          <option value="molho">Molhos (molho)</option>
+        </select>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 14px;">
+        <input type="text" id="cat-modal-note" placeholder="Nota opcional (ex: marca, maduras...)" />
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+        <button type="button" class="btn-secondary" id="cat-modal-cancel" style="padding: 10px;">Cancelar</button>
+        <button type="button" class="btn-primary" id="cat-modal-confirm" style="margin-top: 0; padding: 10px;">Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, setDoc, updateDoc, writeBatch
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CÓDIGO DO NINHO (ninho26) + FIREBASE + NOTIFICAÇÕES NTFY
+    // =========================================================================
+    const NEST_CODE = "ninho26";
+    const NTFY_URL = "https://ntfy.sh/Compras-do-Ninho";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyADT_i030fyIzEt3aNPwnfGTxADOhMM_SU",
+      authDomain: "ninho-gestao-financeira.firebaseapp.com",
+      projectId: "ninho-gestao-financeira",
+      storageBucket: "ninho-gestao-financeira.firebasestorage.app",
+      messagingSenderId: "628177844892",
+      appId: "1:628177844892:web:2d85e52096cc34ca804b59",
+      measurementId: "G-NVMY2LN0V2"
+    };
+
+    function sendNtfyNotification(title, message, tags = "shopping_cart") {
+      try {
+        const url = `${NTFY_URL}?title=${encodeURIComponent(title)}&tags=${encodeURIComponent(tags)}`;
+        fetch(url, {
+          method: "POST",
+          body: message
+        }).catch(err => console.warn("Aviso ntfy:", err));
+      } catch (e) {
+        console.warn("Erro ntfy:", e);
+      }
+    }
+
+    // =========================================================================
+    // 2. AVATARES CARTOON DOS 5 ESQUILOS (Carlos, Marlene, Olívia, Carlinhos, Kelia)
+    // =========================================================================
+    const SQUIRREL_SVGS = {
+      carlos: (size = 86) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 96 C6 96, 2 50, 26 36 C44 26, 54 44, 42 56 C32 65, 44 76, 52 72" fill="#ea580c" stroke="#7c2d12" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M26 84 C14 78, 13 52, 27 44" fill="none" stroke="#fb923c" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="66" cy="86" rx="22" ry="24" fill="#f97316" stroke="#7c2d12" stroke-width="3.5"/>
+          <ellipse cx="72" cy="88" rx="13" ry="17" fill="#ffedd5"/>
+          <ellipse cx="52" cy="30" rx="7" ry="11" transform="rotate(-15 52 30)" fill="#f97316" stroke="#7c2d12" stroke-width="3.5"/>
+          <ellipse cx="80" cy="30" rx="7" ry="11" transform="rotate(15 80 30)" fill="#f97316" stroke="#7c2d12" stroke-width="3.5"/>
+          <circle cx="66" cy="52" r="26" fill="#f97316" stroke="#7c2d12" stroke-width="3.5"/>
+          <path d="M58 27 L64 14 L69 25 L75 16 L75 28" fill="#f97316" stroke="#7c2d12" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="68" cy="61" rx="19" ry="13" fill="#ffedd5"/>
+          <ellipse cx="58" cy="48" rx="8.5" ry="10" fill="#ffffff" stroke="#7c2d12" stroke-width="2.5"/>
+          <ellipse cx="76" cy="48" rx="8.5" ry="10" fill="#ffffff" stroke="#7c2d12" stroke-width="2.5"/>
+          <circle cx="60" cy="49" r="4.5" fill="#291509"/>
+          <circle cx="78" cy="49" r="4.5" fill="#291509"/>
+          <circle cx="61.5" cy="47" r="1.8" fill="#ffffff"/>
+          <circle cx="79.5" cy="47" r="1.8" fill="#ffffff"/>
+          <ellipse cx="68" cy="58" rx="4" ry="2.8" fill="#7c2d12"/>
+          <rect x="64" y="64" width="4" height="5" rx="1" fill="#ffffff" stroke="#7c2d12" stroke-width="1.5"/>
+          <rect x="68" y="64" width="4" height="5" rx="1" fill="#ffffff" stroke="#7c2d12" stroke-width="1.5"/>
+          <path d="M59 62 Q68 68 77 62" fill="none" stroke="#7c2d12" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="84" cy="84" r="7" fill="#f97316" stroke="#7c2d12" stroke-width="3"/>
+        </svg>
+      `,
+      marlene: (size = 86) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M84 96 C114 96, 118 50, 94 36 C76 26, 66 44, 78 56 C88 65, 76 76, 68 72" fill="#b89f8d" stroke="#5c4033" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M94 84 C106 78, 107 52, 93 44" fill="none" stroke="#e6d7cb" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="54" cy="86" rx="21" ry="24" fill="#cbb5a3" stroke="#5c4033" stroke-width="3.5"/>
+          <ellipse cx="49" cy="88" rx="12" ry="17" fill="#f7efe8"/>
+          <ellipse cx="40" cy="31" rx="6.5" ry="10.5" transform="rotate(-15 40 31)" fill="#cbb5a3" stroke="#5c4033" stroke-width="3.5"/>
+          <ellipse cx="68" cy="31" rx="6.5" ry="10.5" transform="rotate(15 68 31)" fill="#cbb5a3" stroke="#5c4033" stroke-width="3.5"/>
+          <circle cx="54" cy="52" r="25" fill="#cbb5a3" stroke="#5c4033" stroke-width="3.5"/>
+          <path d="M54 25 L41 17 L43 29 Z" fill="#e879f9" stroke="#701a75" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M54 25 L67 17 L65 29 Z" fill="#e879f9" stroke="#701a75" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="54" cy="24" r="4.5" fill="#d946ef" stroke="#701a75" stroke-width="2.5"/>
+          <ellipse cx="52" cy="61" rx="18" ry="12.5" fill="#f7efe8"/>
+          <ellipse cx="38" cy="58" rx="4" ry="2.5" fill="#f9a8d4" opacity="0.75"/>
+          <ellipse cx="66" cy="58" rx="4" ry="2.5" fill="#f9a8d4" opacity="0.75"/>
+          <path d="M35 43 L31 40" stroke="#5c4033" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M69 43 L73 40" stroke="#5c4033" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="44" cy="48" rx="8" ry="9.5" fill="#ffffff" stroke="#5c4033" stroke-width="2.5"/>
+          <ellipse cx="62" cy="48" rx="8" ry="9.5" fill="#ffffff" stroke="#5c4033" stroke-width="2.5"/>
+          <circle cx="43" cy="49" r="4.3" fill="#291509"/>
+          <circle cx="61" cy="49" r="4.3" fill="#291509"/>
+          <circle cx="44.5" cy="47" r="1.7" fill="#ffffff"/>
+          <circle cx="62.5" cy="47" r="1.7" fill="#ffffff"/>
+          <ellipse cx="52" cy="58" rx="3.8" ry="2.6" fill="#701a75"/>
+          <path d="M44 62 Q52 68 60 62" fill="none" stroke="#5c4033" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="37" cy="84" r="6.5" fill="#cbb5a3" stroke="#5c4033" stroke-width="3"/>
+        </svg>
+      `,
+      olivia: (size = 44) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M84 98 C108 98, 110 62, 90 52 C76 46, 70 60, 80 68" fill="#f4a261" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="56" cy="90" rx="19" ry="18" fill="#f6bd60" stroke="#7c2d12" stroke-width="4"/>
+          <circle cx="40" cy="38" r="9" fill="#f6bd60" stroke="#7c2d12" stroke-width="4"/>
+          <circle cx="72" cy="38" r="9" fill="#f6bd60" stroke="#7c2d12" stroke-width="4"/>
+          <circle cx="56" cy="58" r="27" fill="#f6bd60" stroke="#7c2d12" stroke-width="4"/>
+          <circle cx="74" cy="34" r="7" fill="#fb7185" stroke="#881337" stroke-width="2.5"/>
+          <circle cx="74" cy="34" r="2.5" fill="#fef08a"/>
+          <ellipse cx="56" cy="67" rx="20" ry="13" fill="#fff3e0"/>
+          <ellipse cx="41" cy="64" rx="4.5" ry="3" fill="#fda4af" opacity="0.85"/>
+          <ellipse cx="71" cy="64" rx="4.5" ry="3" fill="#fda4af" opacity="0.85"/>
+          <circle cx="46" cy="54" r="8.5" fill="#ffffff" stroke="#7c2d12" stroke-width="2.5"/>
+          <circle cx="66" cy="54" r="8.5" fill="#ffffff" stroke="#7c2d12" stroke-width="2.5"/>
+          <circle cx="47" cy="55" r="4.8" fill="#291509"/>
+          <circle cx="67" cy="55" r="4.8" fill="#291509"/>
+          <circle cx="48.8" cy="53" r="2" fill="#ffffff"/>
+          <circle cx="68.8" cy="53" r="2" fill="#ffffff"/>
+          <ellipse cx="56" cy="64" rx="3.5" ry="2.5" fill="#be123c"/>
+          <path d="M50 69 Q56 75 62 69" fill="none" stroke="#7c2d12" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      `,
+      carlinhos: (size = 44) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 98 C12 98, 10 62, 30 52 C44 46, 50 60, 40 68" fill="#ea580c" stroke="#7c2d12" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="64" cy="90" rx="19" ry="18" fill="#fb923c" stroke="#7c2d12" stroke-width="4"/>
+          <circle cx="48" cy="38" r="9" fill="#fb923c" stroke="#7c2d12" stroke-width="4"/>
+          <circle cx="80" cy="38" r="9" fill="#fb923c" stroke="#7c2d12" stroke-width="4"/>
+          <circle cx="64" cy="58" r="27" fill="#fb923c" stroke="#7c2d12" stroke-width="4"/>
+          <path d="M47 36 Q64 21 81 36 Z" fill="#06b6d4" stroke="#164e63" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M64 35 L86 38" stroke="#0891b2" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="64" cy="67" rx="20" ry="13" fill="#ffedd5"/>
+          <circle cx="54" cy="54" r="8.5" fill="#ffffff" stroke="#7c2d12" stroke-width="2.5"/>
+          <circle cx="74" cy="54" r="8.5" fill="#ffffff" stroke="#7c2d12" stroke-width="2.5"/>
+          <circle cx="55" cy="55" r="4.8" fill="#291509"/>
+          <circle cx="75" cy="55" r="4.8" fill="#291509"/>
+          <circle cx="56.8" cy="53" r="2" fill="#ffffff"/>
+          <circle cx="76.8" cy="53" r="2" fill="#ffffff"/>
+          <ellipse cx="64" cy="64" rx="3.5" ry="2.5" fill="#7c2d12"/>
+          <rect x="62" y="69" width="4" height="4.5" rx="1" fill="#ffffff" stroke="#7c2d12" stroke-width="1.5"/>
+          <path d="M57 68 Q64 74 71 68" fill="none" stroke="#7c2d12" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+      `,
+      kelia: (size = 44) => `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <path d="M84 96 C112 96, 115 54, 92 40 C75 31, 67 47, 78 58" fill="#d97706" stroke="#5c2d16" stroke-width="3.8" stroke-linecap="round"/>
+          <ellipse cx="55" cy="88" rx="20" ry="22" fill="#e09f5a" stroke="#5c2d16" stroke-width="3.8"/>
+          <ellipse cx="41" cy="32" rx="6.5" ry="10.5" transform="rotate(-15 41 32)" fill="#e09f5a" stroke="#5c2d16" stroke-width="3.5"/>
+          <ellipse cx="69" cy="32" rx="6.5" ry="10.5" transform="rotate(15 69 32)" fill="#e09f5a" stroke="#5c2d16" stroke-width="3.5"/>
+          <circle cx="55" cy="54" r="25.5" fill="#e09f5a" stroke="#5c2d16" stroke-width="3.8"/>
+          <path d="M32 45 Q55 24 78 45" fill="none" stroke="#8b5cf6" stroke-width="5" stroke-linecap="round"/>
+          <polygon points="73,30 75,35 80,35 76,38 77,43 73,40 69,43 70,38 66,35 71,35" fill="#fde047" stroke="#713f12" stroke-width="1.5"/>
+          <ellipse cx="54" cy="63" rx="18" ry="12.5" fill="#fef3c7"/>
+          <ellipse cx="40" cy="60" rx="4" ry="2.5" fill="#f9a8d4" opacity="0.7"/>
+          <ellipse cx="68" cy="60" rx="4" ry="2.5" fill="#f9a8d4" opacity="0.7"/>
+          <path d="M37 46 L33 43" stroke="#5c2d16" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M71 46 L75 43" stroke="#5c2d16" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="45" cy="50" rx="7.5" ry="9" fill="#ffffff" stroke="#5c2d16" stroke-width="2.5"/>
+          <ellipse cx="63" cy="50" rx="7.5" ry="9" fill="#ffffff" stroke="#5c2d16" stroke-width="2.5"/>
+          <circle cx="45" cy="51" r="4.2" fill="#291509"/>
+          <circle cx="63" cy="51" r="4.2" fill="#291509"/>
+          <circle cx="46.5" cy="49" r="1.7" fill="#ffffff"/>
+          <circle cx="64.5" cy="49" r="1.7" fill="#ffffff"/>
+          <ellipse cx="54" cy="60" rx="3.6" ry="2.5" fill="#6d28d9"/>
+          <path d="M46 64 Q54 71 62 64" fill="none" stroke="#5c2d16" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      `
+    };
+
+    const USERS = {
+      carlos: { id: 'carlos', name: 'Carlos', themeColor: '#7c2d12' },
+      marlene: { id: 'marlene', name: 'Marlene', themeColor: '#831843' }
+    };
+
+    const KIDS = {
+      olivia: { id: 'olivia', name: 'Olívia' },
+      carlinhos: { id: 'carlinhos', name: 'Carlinhos' },
+      kelia: { id: 'kelia', name: 'Kelia' }
+    };
+
+    const CATEGORIES = {
+      KZ: [
+        { id: 'casa', name: 'Despesas da Casa', icon: '🏠' },
+        { id: 'fixas', name: 'Despesas Fixas', icon: '📌' },
+        { id: 'alimentacao', name: 'Alimentação', icon: '🛒' },
+        { id: 'luz', name: 'Luz / Energia', icon: '⚡' },
+        { id: 'carros', name: 'Carros', icon: '🚙' },
+        { id: 'outros_kz', name: 'Outros (Kz)', icon: '🧾' }
+      ],
+      EUR: [
+        { id: 'ferias', name: 'Férias & Viagens', icon: '✈️' },
+        { id: 'alojamento', name: 'Hotéis & Voos', icon: '🏨' },
+        { id: 'lazer', name: 'Lazer & Restaurantes', icon: '🍽️' },
+        { id: 'compras', name: 'Compras Extra-Casa', icon: '🛍️' },
+        { id: 'subscricoes', name: 'Subscrições (€)', icon: '💳' },
+        { id: 'outros_eur', name: 'Outros (€)', icon: '🧾' }
+      ],
+      ESCOLA: [
+        { id: 'propina', name: 'Mensalidade / Propina', icon: '🏫' },
+        { id: 'material', name: 'Material & Livros', icon: '📚' },
+        { id: 'uniforme', name: 'Uniforme & Calçado', icon: '👕' },
+        { id: 'transporte', name: 'Transporte Escolar', icon: '🚌' },
+        { id: 'atividades', name: 'Atividades & Passeios', icon: '🎨' },
+        { id: 'outros_escola', name: 'Outros Escola', icon: '🎒' }
+      ]
+    };
+
+    // Catálogo de Compras por Secção (Alargado - Angola, Crianças, Animais, Farmácia & Vet, Jardim)
+    const SHOP_CATEGORIES = {
+      horticolas: { label: 'Hortícolas & Fruta', icon: '🥬' },
+      angola:     { label: 'Comida Angolana', icon: '🇦🇴' },
+      talho:      { label: 'Talho & Peixe', icon: '🥩' },
+      laticinios: { label: 'Laticínios & Pão', icon: '🥛' },
+      mercearia:  { label: 'Mercearia & Bebidas', icon: '🍚' },
+      criancas:   { label: 'Crianças & Bebé', icon: '🧸' },
+      animais:    { label: 'Cão & Gato', icon: '🐾' },
+      farmacia:   { label: 'Farmácia & Vet', icon: '💊' },
+      jardim:     { label: 'Jardim & Exterior', icon: '🌿' },
+      limpeza:    { label: 'Limpeza & Casa', icon: '🧴' },
+      higiene:    { label: 'Higiene Pessoal', icon: '🧼' },
+      outros:     { label: 'Outros', icon: '📦' }
+    };
+
+    const CATALOG_ITEMS = [
+      // ==================== HORTÍCOLAS & FRUTAS TROPICAIS (ANGOLA) ====================
+      { name: 'Batata Rena', icon: '🥔', cat: 'horticolas', unit: 'kg' },
+      { name: 'Batata-Doce', icon: '🍠', cat: 'horticolas', unit: 'kg' },
+      { name: 'Cebola', icon: '🧅', cat: 'horticolas', unit: 'kg' },
+      { name: 'Alho', icon: '🧄', cat: 'horticolas', unit: 'un' },
+      { name: 'Tomate', icon: '🍅', cat: 'horticolas', unit: 'kg' },
+      { name: 'Cenoura', icon: '🥕', cat: 'horticolas', unit: 'kg' },
+      { name: 'Alface', icon: '🥬', cat: 'horticolas', unit: 'un' },
+      { name: 'Repolho', icon: '🥬', cat: 'horticolas', unit: 'un' },
+      { name: 'Couve', icon: '🥬', cat: 'horticolas', unit: 'molho' },
+      { name: 'Espinafres', icon: '🌿', cat: 'horticolas', unit: 'molho' },
+      { name: 'Pimento Verde/Vermelho', icon: '🫑', cat: 'horticolas', unit: 'kg' },
+      { name: 'Pepino', icon: '🥒', cat: 'horticolas', unit: 'kg' },
+      { name: 'Courgette', icon: '🥒', cat: 'horticolas', unit: 'kg' },
+      { name: 'Beringela', icon: '🍆', cat: 'horticolas', unit: 'kg' },
+      { name: 'Abóbora', icon: '🎃', cat: 'horticolas', unit: 'kg' },
+      { name: 'Gengibre', icon: '🫚', cat: 'horticolas', unit: 'g' },
+      { name: 'Coentros', icon: '🌿', cat: 'horticolas', unit: 'molho' },
+      { name: 'Salsa', icon: '🌿', cat: 'horticolas', unit: 'molho' },
+      { name: 'Hortelã', icon: '🌿', cat: 'horticolas', unit: 'molho' },
+      { name: 'Manga', icon: '🥭', cat: 'horticolas', unit: 'kg' },
+      { name: 'Papaia / Mamão', icon: '🍈', cat: 'horticolas', unit: 'un' },
+      { name: 'Ananás / Abacaxi', icon: '🍍', cat: 'horticolas', unit: 'un' },
+      { name: 'Maracujá', icon: '🟡', cat: 'horticolas', unit: 'kg' },
+      { name: 'Goiaba', icon: '🍐', cat: 'horticolas', unit: 'kg' },
+      { name: 'Banana Prata', icon: '🍌', cat: 'horticolas', unit: 'kg' },
+      { name: 'Banana Pão', icon: '🍌', cat: 'horticolas', unit: 'kg' },
+      { name: 'Abacate', icon: '🥑', cat: 'horticolas', unit: 'un' },
+      { name: 'Coco Fresco', icon: '🥥', cat: 'horticolas', unit: 'un' },
+      { name: 'Melancia', icon: '🍉', cat: 'horticolas', unit: 'un' },
+      { name: 'Melão', icon: '🍈', cat: 'horticolas', unit: 'un' },
+      { name: 'Tangerina', icon: '🍊', cat: 'horticolas', unit: 'kg' },
+      { name: 'Laranja', icon: '🍊', cat: 'horticolas', unit: 'kg' },
+      { name: 'Limão', icon: '🍋', cat: 'horticolas', unit: 'un' },
+      { name: 'Maçã', icon: '🍎', cat: 'horticolas', unit: 'kg' },
+      { name: 'Pera', icon: '🍐', cat: 'horticolas', unit: 'kg' },
+      { name: 'Uvas', icon: '🍇', cat: 'horticolas', unit: 'kg' },
+      { name: 'Caju', icon: '🍑', cat: 'horticolas', unit: 'kg' },
+      { name: 'Tamarindo', icon: '🟤', cat: 'horticolas', unit: 'emb' },
+
+      // ==================== COMIDA TRADICIONAL ANGOLANA ====================
+      { name: 'Fuba de Bombó (Mandioca)', icon: '🥣', cat: 'angola', unit: 'kg' },
+      { name: 'Fuba de Milho', icon: '🌽', cat: 'angola', unit: 'kg' },
+      { name: 'Farinha Musseque', icon: '🌾', cat: 'angola', unit: 'kg' },
+      { name: 'Mandioca Fresca', icon: '🥔', cat: 'angola', unit: 'kg' },
+      { name: 'Kizaca (Folhas Mandioca)', icon: '🥬', cat: 'angola', unit: 'molho' },
+      { name: 'Gimboa', icon: '🥬', cat: 'angola', unit: 'molho' },
+      { name: 'Quiabo', icon: '🫑', cat: 'angola', unit: 'kg' },
+      { name: 'Beringela Africana (Jiló)', icon: '🍆', cat: 'angola', unit: 'kg' },
+      { name: 'Óleo de Palma (Dendém)', icon: '🟠', cat: 'angola', unit: 'L' },
+      { name: 'Ginguba (Amendoim)', icon: '🥜', cat: 'angola', unit: 'kg' },
+      { name: 'Ginguba Torrada', icon: '🥜', cat: 'angola', unit: 'emb' },
+      { name: 'Feijão de Óleo de Palma', icon: '🫘', cat: 'angola', unit: 'kg' },
+      { name: 'Feijão Macunde', icon: '🫘', cat: 'angola', unit: 'kg' },
+      { name: 'Feijão Manteiga', icon: '🫘', cat: 'angola', unit: 'kg' },
+      { name: 'Peixe Seco', icon: '🐟', cat: 'angola', unit: 'kg' },
+      { name: 'Bacalhau', icon: '🐟', cat: 'angola', unit: 'kg' },
+      { name: 'Carapau', icon: '🐟', cat: 'angola', unit: 'kg' },
+      { name: 'Cacusso', icon: '🐟', cat: 'angola', unit: 'kg' },
+      { name: 'Chouriço / Linguiça', icon: '🌭', cat: 'angola', unit: 'un' },
+      { name: 'Mucua', icon: '🥥', cat: 'angola', unit: 'un' },
+      { name: 'Kissângua', icon: '🥤', cat: 'angola', unit: 'L' },
+      { name: 'Piripiri / Jindungo', icon: '🌶️', cat: 'angola', unit: 'un' },
+      { name: 'Folha de Louro', icon: '🍃', cat: 'angola', unit: 'emb' },
+      { name: 'Caldo de Galinha / Carne', icon: '🍲', cat: 'angola', unit: 'cx' },
+      { name: 'Doce de Ginguba', icon: '🍬', cat: 'angola', unit: 'emb' },
+      { name: 'Cocada', icon: '🥥', cat: 'angola', unit: 'emb' },
+
+      // ==================== TALHO, PEIXARIA & OVOS ====================
+      { name: 'Peito de Frango', icon: '🍗', cat: 'talho', unit: 'kg' },
+      { name: 'Coxas / Pernas de Frango', icon: '🍗', cat: 'talho', unit: 'kg' },
+      { name: 'Frango Inteiro', icon: '🍗', cat: 'talho', unit: 'un' },
+      { name: 'Peito de Peru', icon: '🍗', cat: 'talho', unit: 'kg' },
+      { name: 'Carne Picada', icon: '🥩', cat: 'talho', unit: 'kg' },
+      { name: 'Bifes de Vaca', icon: '🥩', cat: 'talho', unit: 'kg' },
+      { name: 'Carne para Guisar / Cozer', icon: '🥩', cat: 'talho', unit: 'kg' },
+      { name: 'Costeletas de Porco', icon: '🥓', cat: 'talho', unit: 'kg' },
+      { name: 'Entrecosto', icon: '🍖', cat: 'talho', unit: 'kg' },
+      { name: 'Lombo de Porco', icon: '🥩', cat: 'talho', unit: 'kg' },
+      { name: 'Salsichas', icon: '🌭', cat: 'talho', unit: 'emb' },
+      { name: 'Fiambre', icon: '🥓', cat: 'talho', unit: 'emb' },
+      { name: 'Bacon', icon: '🥓', cat: 'talho', unit: 'emb' },
+      { name: 'Pescada', icon: '🐟', cat: 'talho', unit: 'kg' },
+      { name: 'Garoupa / Corvina', icon: '🐟', cat: 'talho', unit: 'kg' },
+      { name: 'Salmão', icon: '🍣', cat: 'talho', unit: 'kg' },
+      { name: 'Camarão', icon: '🦐', cat: 'talho', unit: 'kg' },
+      { name: 'Lulas / Chocos', icon: '🦑', cat: 'talho', unit: 'kg' },
+      { name: 'Ovos', icon: '🥚', cat: 'talho', unit: 'cx' },
+      { name: 'Claras de Ovo', icon: '🥚', cat: 'talho', unit: 'un' },
+
+      // ==================== LATICÍNIOS, PADARIA & CAFÉ ====================
+      { name: 'Leite Meio-Gordo', icon: '🥛', cat: 'laticinios', unit: 'L' },
+      { name: 'Leite Sem Lactose', icon: '🥛', cat: 'laticinios', unit: 'L' },
+      { name: 'Iogurte Natural', icon: '🥣', cat: 'laticinios', unit: 'emb' },
+      { name: 'Iogurte Grego', icon: '🥣', cat: 'laticinios', unit: 'emb' },
+      { name: 'Iogurte Líquido', icon: '🥤', cat: 'laticinios', unit: 'emb' },
+      { name: 'Queijo Fatiado', icon: '🧀', cat: 'laticinios', unit: 'emb' },
+      { name: 'Queijo Flamengo / Bola', icon: '🧀', cat: 'laticinios', unit: 'un' },
+      { name: 'Queijo Ralado', icon: '🧀', cat: 'laticinios', unit: 'emb' },
+      { name: 'Requeijão / Queijo Creme', icon: '🧀', cat: 'laticinios', unit: 'un' },
+      { name: 'Manteiga', icon: '🧈', cat: 'laticinios', unit: 'un' },
+      { name: 'Margarina', icon: '🧈', cat: 'laticinios', unit: 'un' },
+      { name: 'Natas', icon: '🥛', cat: 'laticinios', unit: 'un' },
+      { name: 'Pão de Forma', icon: '🍞', cat: 'laticinios', unit: 'un' },
+      { name: 'Pão Francês / Cacete', icon: '🥖', cat: 'laticinios', unit: 'un' },
+      { name: 'Tostas', icon: '🍘', cat: 'laticinios', unit: 'emb' },
+      { name: 'Aveia', icon: '🌾', cat: 'laticinios', unit: 'emb' },
+      { name: 'Cereais Pequeno-Almoço', icon: '🥣', cat: 'laticinios', unit: 'cx' },
+      { name: 'Compota / Doce Fruta', icon: '🍓', cat: 'laticinios', unit: 'un' },
+      { name: 'Mel', icon: '🍯', cat: 'laticinios', unit: 'un' },
+      { name: 'Cápsulas Delta Q', icon: '☕', cat: 'laticinios', unit: 'cx' },
+      { name: 'Café Moído / Solúvel', icon: '☕', cat: 'laticinios', unit: 'un' },
+      { name: 'Chá / Infusões', icon: '🫖', cat: 'laticinios', unit: 'cx' },
+
+      // ==================== MERCEARIA & BEBIDAS ====================
+      { name: 'Arroz Agulha', icon: '🍚', cat: 'mercearia', unit: 'kg' },
+      { name: 'Arroz Basmati', icon: '🍚', cat: 'mercearia', unit: 'kg' },
+      { name: 'Massa Esparguete', icon: '🍝', cat: 'mercearia', unit: 'emb' },
+      { name: 'Massa Espirais / Macarrão', icon: '🍝', cat: 'mercearia', unit: 'emb' },
+      { name: 'Grão-de-Bico', icon: '🫘', cat: 'mercearia', unit: 'emb' },
+      { name: 'Lentilhas', icon: '🫘', cat: 'mercearia', unit: 'emb' },
+      { name: 'Azeite', icon: '🫒', cat: 'mercearia', unit: 'L' },
+      { name: 'Óleo Alimentar', icon: '🌻', cat: 'mercearia', unit: 'L' },
+      { name: 'Vinagre', icon: '🍾', cat: 'mercearia', unit: 'un' },
+      { name: 'Açúcar Branco', icon: '🧂', cat: 'mercearia', unit: 'kg' },
+      { name: 'Açúcar Amarelo', icon: '🧂', cat: 'mercearia', unit: 'kg' },
+      { name: 'Sal Fino', icon: '🧂', cat: 'mercearia', unit: 'kg' },
+      { name: 'Sal Grosso', icon: '🧂', cat: 'mercearia', unit: 'kg' },
+      { name: 'Farinha de Trigo', icon: '🌾', cat: 'mercearia', unit: 'kg' },
+      { name: 'Fermento em Pó', icon: '🧁', cat: 'mercearia', unit: 'un' },
+      { name: 'Polpa de Tomate', icon: '🍅', cat: 'mercearia', unit: 'un' },
+      { name: 'Tomate Pelado', icon: '🥫', cat: 'mercearia', unit: 'un' },
+      { name: 'Atum em Lata', icon: '🥫', cat: 'mercearia', unit: 'un' },
+      { name: 'Sardinhas em Lata', icon: '🥫', cat: 'mercearia', unit: 'un' },
+      { name: 'Milho Doce', icon: '🌽', cat: 'mercearia', unit: 'un' },
+      { name: 'Ervilhas', icon: '🟢', cat: 'mercearia', unit: 'un' },
+      { name: 'Maionese', icon: '🥚', cat: 'mercearia', unit: 'un' },
+      { name: 'Ketchup', icon: '🍅', cat: 'mercearia', unit: 'un' },
+      { name: 'Mostarda', icon: '🟡', cat: 'mercearia', unit: 'un' },
+      { name: 'Bolachas', icon: '🍪', cat: 'mercearia', unit: 'emb' },
+      { name: 'Água Engarrafada', icon: '💧', cat: 'mercearia', unit: 'emb' },
+      { name: 'Água com Gás', icon: '🫧', cat: 'mercearia', unit: 'emb' },
+      { name: 'Sumo de Fruta', icon: '🧃', cat: 'mercearia', unit: 'L' },
+      { name: 'Refrigerantes', icon: '🥤', cat: 'mercearia', unit: 'emb' },
+      { name: 'Cerveja', icon: '🍺', cat: 'mercearia', unit: 'cx' },
+      { name: 'Vinho', icon: '🍷', cat: 'mercearia', unit: 'un' },
+
+      // ==================== CRIANÇAS & BEBÉ ====================
+      { name: 'Fraldas', icon: '👶', cat: 'criancas', unit: 'emb' },
+      { name: 'Toalhitas de Bebé', icon: '🧻', cat: 'criancas', unit: 'emb' },
+      { name: 'Creme Muda-Fraldas', icon: '🧴', cat: 'criancas', unit: 'un' },
+      { name: 'Leite Infantil / Crescimento', icon: '🍼', cat: 'criancas', unit: 'un' },
+      { name: 'Papa Láctea / Cereais Bebé', icon: '🥣', cat: 'criancas', unit: 'cx' },
+      { name: 'Boiões de Fruta / Sopas', icon: '🍎', cat: 'criancas', unit: 'un' },
+      { name: 'Sumos de Pacote (Lanche)', icon: '🧃', cat: 'criancas', unit: 'emb' },
+      { name: 'Bolachas Infantis / Maria', icon: '🍪', cat: 'criancas', unit: 'emb' },
+      { name: 'Iogurtes de Bolsa', icon: '🍓', cat: 'criancas', unit: 'emb' },
+      { name: 'Gel de Banho Criança', icon: '🛁', cat: 'criancas', unit: 'un' },
+      { name: 'Champô Suave Criança', icon: '🧴', cat: 'criancas', unit: 'un' },
+      { name: 'Pasta de Dentes Criança', icon: '🪥', cat: 'criancas', unit: 'un' },
+      { name: 'Escova de Dentes Criança', icon: '🪥', cat: 'criancas', unit: 'un' },
+      { name: 'Sacos para Lanche Escolar', icon: '🥪', cat: 'criancas', unit: 'cx' },
+
+      // ==================== CÃO & GATO ====================
+      { name: 'Ração Seca Cão', icon: '🐕', cat: 'animais', unit: 'kg' },
+      { name: 'Ração Húmida / Latas Cão', icon: '🥫', cat: 'animais', unit: 'un' },
+      { name: 'Snacks / Biscoitos Cão', icon: '🦴', cat: 'animais', unit: 'emb' },
+      { name: 'Ossos para Roer', icon: '🦴', cat: 'animais', unit: 'emb' },
+      { name: 'Tapetes Higiénicos Cão', icon: '🟦', cat: 'animais', unit: 'emb' },
+      { name: 'Sacos de Dejetos Cão', icon: '🛍️', cat: 'animais', unit: 'emb' },
+      { name: 'Champô Cão', icon: '🐕', cat: 'animais', unit: 'un' },
+      { name: 'Ração Seca Gato', icon: '🐈', cat: 'animais', unit: 'kg' },
+      { name: 'Ração Húmida / Saquetas Gato', icon: '🐟', cat: 'animais', unit: 'cx' },
+      { name: 'Areia para Gato', icon: '🪣', cat: 'animais', unit: 'emb' },
+      { name: 'Snacks / Patê Gato', icon: '🐈', cat: 'animais', unit: 'emb' },
+      { name: 'Erva Gateira / Malte', icon: '🌱', cat: 'animais', unit: 'un' },
+      { name: 'Brinquedo Cão / Gato', icon: '🎾', cat: 'animais', unit: 'un' },
+
+      // ==================== MEDICAÇÃO HUMANA & VETERINÁRIA ====================
+      { name: 'Paracetamol', icon: '💊', cat: 'farmacia', unit: 'cx' },
+      { name: 'Ibuprofeno', icon: '💊', cat: 'farmacia', unit: 'cx' },
+      { name: 'Anti-Histamínico (Alergias)', icon: '🤧', cat: 'farmacia', unit: 'cx' },
+      { name: 'Repelente de Mosquitos', icon: '🦟', cat: 'farmacia', unit: 'un' },
+      { name: 'Gel Pós-Picada', icon: '🧴', cat: 'farmacia', unit: 'un' },
+      { name: 'Soro Fisiológico', icon: '💧', cat: 'farmacia', unit: 'cx' },
+      { name: 'Pensos Rápidos', icon: '🩹', cat: 'farmacia', unit: 'cx' },
+      { name: 'Gaze Esterilizada', icon: '🩹', cat: 'farmacia', unit: 'emb' },
+      { name: 'Ligadura / Adesivo', icon: '🩹', cat: 'farmacia', unit: 'un' },
+      { name: 'Antissético / Betadine', icon: '🧪', cat: 'farmacia', unit: 'un' },
+      { name: 'Álcool Etílico', icon: '🧴', cat: 'farmacia', unit: 'un' },
+      { name: 'Antiácido / Estômago', icon: '💊', cat: 'farmacia', unit: 'cx' },
+      { name: 'Xarope para Tosse', icon: '🍯', cat: 'farmacia', unit: 'un' },
+      { name: 'Pastilhas Garganta', icon: '🍬', cat: 'farmacia', unit: 'cx' },
+      { name: 'Protetor Solar', icon: '☀️', cat: 'farmacia', unit: 'un' },
+      { name: 'Vitaminas / Suplementos', icon: '🍊', cat: 'farmacia', unit: 'cx' },
+      { name: 'Desparasitante Interno Cão (Vet)', icon: '🐶', cat: 'farmacia', unit: 'cx' },
+      { name: 'Desparasitante Interno Gato (Vet)', icon: '🐱', cat: 'farmacia', unit: 'cx' },
+      { name: 'Pipetas Pulgas/Carraças Cão (Vet)', icon: '🐕', cat: 'farmacia', unit: 'cx' },
+      { name: 'Pipetas Pulgas/Carraças Gato (Vet)', icon: '🐈', cat: 'farmacia', unit: 'cx' },
+      { name: 'Coleira Antiparasitária (Vet)', icon: '📿', cat: 'farmacia', unit: 'un' },
+      { name: 'Gotas Auriculares / Oculares (Vet)', icon: '💧', cat: 'farmacia', unit: 'un' },
+      { name: 'Spray Antissético Cicatrizante (Vet)', icon: '🩺', cat: 'farmacia', unit: 'un' },
+      { name: 'Probiótico Veterinário (Vet)', icon: '🧪', cat: 'farmacia', unit: 'cx' },
+
+      // ==================== JARDIM, CHURRASCO & EXTERIOR ====================
+      { name: 'Carvão Vegetal', icon: '🔥', cat: 'jardim', unit: 'emb' },
+      { name: 'Acendalhas', icon: '🔥', cat: 'jardim', unit: 'cx' },
+      { name: 'Terra Vegetal / Substrato', icon: '🪴', cat: 'jardim', unit: 'emb' },
+      { name: 'Adubo / Fertilizante', icon: '🌱', cat: 'jardim', unit: 'un' },
+      { name: 'Sementes (Relva / Flores)', icon: '🌻', cat: 'jardim', unit: 'emb' },
+      { name: 'Inseticida Plantas / Jardim', icon: '🪲', cat: 'jardim', unit: 'un' },
+      { name: 'Espirais / Velas Citronela', icon: '🕯️', cat: 'jardim', unit: 'cx' },
+      { name: 'Sacos Lixo Jardim (100L)', icon: '🗑️', cat: 'jardim', unit: 'emb' },
+      { name: 'Luvas de Jardinagem', icon: '🧤', cat: 'jardim', unit: 'un' },
+      { name: 'Regador / Pulverizador', icon: '🚿', cat: 'jardim', unit: 'un' },
+      { name: 'Conectores / Mangueira', icon: '💧', cat: 'jardim', unit: 'un' },
+      { name: 'Vassoura de Exterior', icon: '🧹', cat: 'jardim', unit: 'un' },
+      { name: 'Cloro / Manutenção Piscina', icon: '🏊', cat: 'jardim', unit: 'kg' },
+
+      // ==================== LIMPEZA & CASA ====================
+      { name: 'Detergente Loiça Manual', icon: '🫧', cat: 'limpeza', unit: 'un' },
+      { name: 'Pastilhas Máquina Loiça', icon: '🧼', cat: 'limpeza', unit: 'cx' },
+      { name: 'Abrilhantador / Sal Máquina', icon: '✨', cat: 'limpeza', unit: 'un' },
+      { name: 'Detergente Roupa', icon: '🧺', cat: 'limpeza', unit: 'un' },
+      { name: 'Amaciador Roupa', icon: '🌸', cat: 'limpeza', unit: 'un' },
+      { name: 'Tira-Nódoas', icon: '👕', cat: 'limpeza', unit: 'un' },
+      { name: 'Lixívia', icon: '🧴', cat: 'limpeza', unit: 'L' },
+      { name: 'Detergente Chão', icon: '🧹', cat: 'limpeza', unit: 'L' },
+      { name: 'Limpa-Vidros', icon: '🪟', cat: 'limpeza', unit: 'un' },
+      { name: 'Multiusos Cozinha / WC', icon: '✨', cat: 'limpeza', unit: 'un' },
+      { name: 'Desinfetante', icon: '🛡️', cat: 'limpeza', unit: 'L' },
+      { name: 'Papel Higiénico', icon: '🧻', cat: 'limpeza', unit: 'emb' },
+      { name: 'Rolos de Cozinha', icon: '🧻', cat: 'limpeza', unit: 'emb' },
+      { name: 'Sacos do Lixo', icon: '🗑️', cat: 'limpeza', unit: 'emb' },
+      { name: 'Esponjas Loiça', icon: '🧽', cat: 'limpeza', unit: 'emb' },
+      { name: 'Panos Microfibra', icon: '🧽', cat: 'limpeza', unit: 'emb' },
+      { name: 'Recarga Esfregona', icon: '🧹', cat: 'limpeza', unit: 'un' },
+      { name: 'Ambientador Casa', icon: '🌺', cat: 'limpeza', unit: 'un' },
+      { name: 'Inseticida Spray Casa', icon: '🦟', cat: 'limpeza', unit: 'un' },
+      { name: 'Pilhas AA / AAA', icon: '🔋', cat: 'limpeza', unit: 'emb' },
+      { name: 'Lâmpadas LED', icon: '💡', cat: 'limpeza', unit: 'un' },
+      { name: 'Película Aderente / Alumínio', icon: '🌯', cat: 'limpeza', unit: 'un' },
+
+      // ==================== HIGIENE PESSOAL ====================
+      { name: 'Gel de Banho', icon: '🚿', cat: 'higiene', unit: 'un' },
+      { name: 'Sabonete Líquido Mãos', icon: '🧼', cat: 'higiene', unit: 'un' },
+      { name: 'Champô', icon: '🧴', cat: 'higiene', unit: 'un' },
+      { name: 'Amaciador Cabelo', icon: '🧴', cat: 'higiene', unit: 'un' },
+      { name: 'Pasta de Dentes', icon: '🪥', cat: 'higiene', unit: 'un' },
+      { name: 'Escova de Dentes', icon: '🪥', cat: 'higiene', unit: 'un' },
+      { name: 'Elixir Bucal', icon: '💧', cat: 'higiene', unit: 'un' },
+      { name: 'Fio Dental', icon: '🧵', cat: 'higiene', unit: 'un' },
+      { name: 'Desodorizante', icon: '✨', cat: 'higiene', unit: 'un' },
+      { name: 'Lâminas de Barbear', icon: '🪒', cat: 'higiene', unit: 'emb' },
+      { name: 'Espuma / Gel de Barbear', icon: '🫧', cat: 'higiene', unit: 'un' },
+      { name: 'Pensos Higiénicos / Tampões', icon: '🌸', cat: 'higiene', unit: 'emb' },
+      { name: 'Cotonetes', icon: '👂', cat: 'higiene', unit: 'cx' },
+      { name: 'Discos de Algodão', icon: '☁️', cat: 'higiene', unit: 'emb' },
+      { name: 'Creme Hidratante Corpo', icon: '🧴', cat: 'higiene', unit: 'un' },
+      { name: 'Lenços de Papel', icon: '🤧', cat: 'higiene', unit: 'emb' }
+    ];
+
+    const LOCAL_EXPENSES_KEY = 'ninho_expenses_local_v1';
+    const LOCAL_BUDGETS_KEY = 'ninho_budgets_local_v1';
+    const LOCAL_SHOPPING_KEY = 'ninho_shopping_local_v1';
+    const ACTIVE_USER_KEY = 'ninho_active_user_v1';
+    const SECRET_CODE_KEY = 'ninho_secret_code_v1';
+
+    let db = null;
+    let useFirebase = false;
+    let unsubExpenses = null;
+    let unsubBudgets = null;
+    let unsubShopping = null;
+
+    let state = {
+      currentUser: localStorage.getItem(ACTIVE_USER_KEY) || 'carlos',
+      isShoppingGuest: localStorage.getItem(ACTIVE_USER_KEY) === 'shopping_guest',
+      secretCode: localStorage.getItem(SECRET_CODE_KEY) || '',
+      activeTab: 'KZ',
+      shopSubTab: 'lista',
+      shopCatalogCat: 'ALL',
+      selectedCatalogItem: null,
+      selectedKid: 'olivia',
+      filterKid: 'ALL',
+      filterCategory: 'ALL',
+      month: new Date().toISOString().slice(0, 7),
+      expenses: JSON.parse(localStorage.getItem(LOCAL_EXPENSES_KEY) || '[]'),
+      budgets: JSON.parse(localStorage.getItem(LOCAL_BUDGETS_KEY) || '{"KZ":0,"EUR":0,"ESCOLA":0}'),
+      shopping: JSON.parse(localStorage.getItem(LOCAL_SHOPPING_KEY) || '[]')
+    };
+
+    // Ícone do Ninho no cabeçalho
+    const headerNestIcon = document.getElementById('header-nest-icon');
+    if (window.NEST_ICON_DATA_URL) {
+      headerNestIcon.innerHTML = `<img src="${window.NEST_ICON_DATA_URL}" alt="O Nosso Ninho" style="width:100%;height:100%;object-fit:cover;border-radius:11px;display:block;" />`;
+    }
+
+    document.getElementById('avatar-card-carlos').innerHTML = SQUIRREL_SVGS.carlos(84);
+    document.getElementById('avatar-card-marlene').innerHTML = SQUIRREL_SVGS.marlene(84);
+    document.getElementById('split-avatar-carlos').innerHTML = SQUIRREL_SVGS.carlos(28);
+    document.getElementById('split-avatar-marlene').innerHTML = SQUIRREL_SVGS.marlene(28);
+
+    Object.keys(KIDS).forEach(kidId => {
+      document.getElementById(`stat-avatar-${kidId}`).innerHTML = SQUIRREL_SVGS[kidId](44);
+      document.getElementById(`choice-avatar-${kidId}`).innerHTML = SQUIRREL_SVGS[kidId](46);
+    });
+
+    const userOverlay = document.getElementById('user-overlay');
+    const secretInput = document.getElementById('secret-code-input');
+    const authError = document.getElementById('auth-error');
+    const statusEl = document.getElementById('sync-status');
+
+    if (state.secretCode === NEST_CODE) {
+      secretInput.value = NEST_CODE;
+    }
+
+    function showAuthError(msg) {
+      authError.textContent = msg;
+      authError.style.display = 'block';
+    }
+
+    function clearAuthError() {
+      authError.style.display = 'none';
+    }
+
+    function getExpensesCollectionName() {
+      return `ninho_${NEST_CODE}_expenses`;
+    }
+
+    function getConfigCollectionName() {
+      return `ninho_${NEST_CODE}_config`;
+    }
+
+    function getShoppingCollectionName() {
+      return `ninho_${NEST_CODE}_shopping`;
+    }
+
+    function initFirebaseApp() {
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        useFirebase = true;
+      } catch (e) {
+        console.error(e);
+        statusEl.textContent = '🔴 Config Firebase Inválida';
+      }
+    }
+
+    function stopAllListeners() {
+      if (unsubExpenses) { unsubExpenses(); unsubExpenses = null; }
+      if (unsubBudgets) { unsubBudgets(); unsubBudgets = null; }
+      if (unsubShopping) { unsubShopping(); unsubShopping = null; }
+    }
+
+    // Entrada aberta sem código: apenas Lista de Compras
+    function connectPublicShoppingMode() {
+      stopAllListeners();
+      state.isShoppingGuest = true;
+      state.currentUser = 'shopping_guest';
+      localStorage.setItem(ACTIVE_USER_KEY, 'shopping_guest');
+
+      applyPublicShoppingUI();
+      userOverlay.classList.add('hidden');
+
+      if (!useFirebase || !db) {
+        statusEl.textContent = '🟠 Lista Local';
+        renderShopping();
+        return;
+      }
+
+      statusEl.textContent = '⏳ A sincronizar lista...';
+      unsubShopping = onSnapshot(
+        collection(db, getShoppingCollectionName()),
+        snapshot => {
+          statusEl.textContent = '🟢 Lista Sincronizada';
+          state.shopping = snapshot.docs.map(d => ({
+            docId: d.id,
+            ...d.data()
+          }));
+          renderShopping();
+        },
+        err => {
+          console.error('Erro ao ler compras:', err);
+          statusEl.textContent = '🔴 Erro nas Regras Firebase';
+        }
+      );
+    }
+
+    // Entrada Família (Carlos ou Marlene com ninho26): Todas as 4 abas
+    function connectNestListeners(userId) {
+      stopAllListeners();
+      state.isShoppingGuest = false;
+      localStorage.setItem(SECRET_CODE_KEY, NEST_CODE);
+      state.secretCode = NEST_CODE;
+
+      if (!useFirebase || !db) {
+        applyUserUI(userId);
+        userOverlay.classList.add('hidden');
+        statusEl.textContent = '🟠 Modo Local';
+        return;
+      }
+
+      statusEl.textContent = '⏳ A ligar ao Ninho...';
+
+      unsubExpenses = onSnapshot(
+        collection(db, getExpensesCollectionName()),
+        snapshot => {
+          clearAuthError();
+          applyUserUI(userId);
+          userOverlay.classList.add('hidden');
+          statusEl.textContent = '🟢 Ninho Protegido';
+
+          state.expenses = snapshot.docs.map(d => ({
+            docId: d.id,
+            ...d.data()
+          }));
+          render();
+        },
+        err => {
+          console.error('Erro de acesso:', err);
+          statusEl.textContent = '🔴 Erro nas Regras Firebase';
+          userOverlay.classList.remove('hidden');
+          showAuthError('⚠️ Verifica as regras do Firestore para ninho_ninho26_expenses.');
+        }
+      );
+
+      unsubBudgets = onSnapshot(doc(db, getConfigCollectionName(), 'budgets'), docSnap => {
+        if (docSnap.exists()) {
+          state.budgets = { KZ: 0, EUR: 0, ESCOLA: 0, ...docSnap.data() };
+          render();
+        }
+      });
+
+      unsubShopping = onSnapshot(
+        collection(db, getShoppingCollectionName()),
+        snapshot => {
+          state.shopping = snapshot.docs.map(d => ({
+            docId: d.id,
+            ...d.data()
+          }));
+          renderShopping();
+        },
+        err => console.error('Erro compras:', err)
+      );
+    }
+
+    function applyPublicShoppingUI() {
+      document.body.classList.remove('user-marlene', 'mode-kz', 'mode-eur', 'mode-escola');
+      document.body.classList.add('user-carlos', 'mode-compras');
+      document.getElementById('meta-theme-color').setAttribute('content', '#059669');
+
+      document.getElementById('header-user-name').textContent = 'Lista de Compras';
+      document.getElementById('header-user-avatar').innerHTML = `<span style="font-size:1rem;">🛒</span>`;
+      document.getElementById('header-subtitle').textContent = 'Lista de Compras da Casa';
+
+      // Ocultar controlos financeiros e mostrar apenas a secção de compras
+      document.getElementById('month-nav-box').style.display = 'none';
+      document.getElementById('main-tabs-bar').style.display = 'none';
+      document.getElementById('finance-views').style.display = 'none';
+      document.getElementById('shopping-views').style.display = 'block';
+      document.getElementById('validate-bottom-bar').style.display = 'none';
+
+      state.activeTab = 'COMPRAS';
+      renderShopping();
+    }
+
+    function applyUserUI(userId) {
+      state.currentUser = userId;
+      state.isShoppingGuest = false;
+      state.activeTab = 'KZ';
+      localStorage.setItem(ACTIVE_USER_KEY, userId);
+
+      document.body.classList.remove('user-carlos', 'user-marlene');
+      document.body.classList.add(`user-${userId}`);
+      document.getElementById('meta-theme-color').setAttribute('content', USERS[userId].themeColor);
+
+      document.getElementById('header-user-name').textContent = USERS[userId].name;
+      document.getElementById('header-user-avatar').innerHTML = SQUIRREL_SVGS[userId](28);
+      document.getElementById('form-title-text').textContent = `🌰 Nova Despesa (${USERS[userId].name})`;
+
+      document.getElementById('main-tabs-bar').style.display = 'grid';
+      updateTabUI();
+    }
+
+    document.getElementById('enter-shopping-guest-btn').addEventListener('click', () => {
+      connectPublicShoppingMode();
+    });
+
+    document.querySelectorAll('[data-select-user]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const userId = btn.dataset.selectUser;
+        const typed = secretInput.value.trim().toLowerCase();
+        if (typed !== NEST_CODE.toLowerCase()) {
+          showAuthError('🔒 Código incorreto! Escreve ninho26 para entrar.');
+          return;
+        }
+        connectNestListeners(userId);
+      });
+    });
+
+    document.getElementById('switch-user-btn').addEventListener('click', () => {
+      clearAuthError();
+      userOverlay.classList.remove('hidden');
+    });
+
+    function saveLocalFallback() {
+      localStorage.setItem(LOCAL_EXPENSES_KEY, JSON.stringify(state.expenses));
+      localStorage.setItem(LOCAL_BUDGETS_KEY, JSON.stringify(state.budgets));
+      localStorage.setItem(LOCAL_SHOPPING_KEY, JSON.stringify(state.shopping));
+    }
+
+    // =========================================================================
+    // 3. LÓGICA FINANCEIRA (MANTIDA INTEGRALMENTE DA APP ORIGINAL)
+    // =========================================================================
+    const monthPicker = document.getElementById('month-picker');
+    const descInput = document.getElementById('desc');
+    const amountInput = document.getElementById('amount');
+    const categorySelect = document.getElementById('category');
+    const dateInput = document.getElementById('date');
+    const isFixedInput = document.getElementById('is-fixed');
+
+    function getTabCurrency(tab) {
+      return tab === 'EUR' ? 'EUR' : 'KZ';
+    }
+
+    function formatMoney(value, currency) {
+      const num = Number(value) || 0;
+      if (currency === 'KZ') {
+        return new Intl.NumberFormat('pt-PT', {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 2
+        }).format(num) + ' Kz';
+      }
+      return new Intl.NumberFormat('pt-PT', {
+        style: 'currency',
+        currency: 'EUR'
+      }).format(num);
+    }
+
+    function syncDefaultDateWithMonth() {
+      const today = new Date().toISOString().slice(0, 10);
+      dateInput.value = today.startsWith(state.month) ? today : `${state.month}-01`;
+    }
+
+    function updateTabUI() {
+      if (state.isShoppingGuest) return;
+
+      document.body.classList.remove('mode-kz', 'mode-eur', 'mode-escola', 'mode-compras');
+      document.body.classList.add(`mode-${state.activeTab.toLowerCase()}`);
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+      });
+
+      const isCompras = state.activeTab === 'COMPRAS';
+      document.getElementById('finance-views').style.display = isCompras ? 'none' : 'block';
+      document.getElementById('shopping-views').style.display = isCompras ? 'block' : 'none';
+      document.getElementById('month-nav-box').style.display = isCompras ? 'none' : 'flex';
+
+      if (isCompras) {
+        document.getElementById('header-subtitle').textContent = 'Lista de Compras & Pendentes';
+        renderShopping();
+        return;
+      }
+
+      document.getElementById('validate-bottom-bar').style.display = 'none';
+
+      const isSchool = state.activeTab === 'ESCOLA';
+      document.getElementById('kids-summary-grid').style.display = isSchool ? 'grid' : 'none';
+      document.getElementById('kid-selector-group').style.display = isSchool ? 'flex' : 'none';
+      document.getElementById('kid-filter-pills').style.display = isSchool ? 'flex' : 'none';
+
+      if (state.activeTab === 'KZ') {
+        document.getElementById('header-subtitle').textContent = 'Casa & Dia a Dia (Kwanzas)';
+        document.getElementById('total-label').textContent = 'Total da Casa em Kwanzas';
+        document.getElementById('amount-label').textContent = 'Valor (Kz)';
+        descInput.placeholder = 'Ex: Supermercado, ENDE, Gasóleo, Renda...';
+      } else if (state.activeTab === 'EUR') {
+        document.getElementById('header-subtitle').textContent = 'Férias & Coisas Fora de Casa (Euros)';
+        document.getElementById('total-label').textContent = 'Total Extra-Casa em Euros';
+        document.getElementById('amount-label').textContent = 'Valor (€)';
+        descInput.placeholder = 'Ex: Voos TAP, Hotel, Jantar Férias, Compras...';
+      } else {
+        document.getElementById('header-subtitle').textContent = 'Escola • Olívia, Carlinhos & Kelia (Kz)';
+        document.getElementById('total-label').textContent = 'Total de Escola (Kwanzas)';
+        document.getElementById('amount-label').textContent = 'Valor (Kz)';
+        descInput.placeholder = 'Ex: Propina Colégio, Cadernos, Transporte...';
+      }
+
+      const cats = CATEGORIES[state.activeTab];
+      categorySelect.innerHTML = cats
+        .map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`)
+        .join('');
+
+      state.filterCategory = 'ALL';
+      state.filterKid = 'ALL';
+      render();
+    }
+
+    function matchesActiveTab(expense) {
+      const expSection = expense.section || expense.currency || 'KZ';
+      return expSection === state.activeTab;
+    }
+
+    function render() {
+      if (state.activeTab === 'COMPRAS' || state.isShoppingGuest) return;
+
+      const cats = CATEGORIES[state.activeTab];
+      const tabCurrency = getTabCurrency(state.activeTab);
+      const monthExpenses = state.expenses.filter(
+        e => matchesActiveTab(e) && e.date && e.date.startsWith(state.month)
+      );
+
+      const total = monthExpenses.reduce((acc, e) => acc + Number(e.amount), 0);
+      const totalCarlos = monthExpenses
+        .filter(e => e.by === 'carlos')
+        .reduce((acc, e) => acc + Number(e.amount), 0);
+      const totalMarlene = monthExpenses
+        .filter(e => e.by === 'marlene')
+        .reduce((acc, e) => acc + Number(e.amount), 0);
+
+      document.getElementById('total-amount').textContent = formatMoney(total, tabCurrency);
+      document.getElementById('split-val-carlos').textContent = formatMoney(totalCarlos, tabCurrency);
+      document.getElementById('split-val-marlene').textContent = formatMoney(totalMarlene, tabCurrency);
+
+      if (state.activeTab === 'ESCOLA') {
+        Object.keys(KIDS).forEach(kidId => {
+          const kidSum = monthExpenses
+            .filter(e => e.kid === kidId)
+            .reduce((acc, e) => acc + Number(e.amount), 0);
+          document.getElementById(`stat-val-${kidId}`).textContent = formatMoney(kidSum, 'KZ');
+        });
+
+        const kidPillsEl = document.getElementById('kid-filter-pills');
+        kidPillsEl.innerHTML =
+          `<button type="button" class="pill ${state.filterKid === 'ALL' ? 'active' : ''}" data-kid-filter="ALL">🐿️ Todas as Crianças (${monthExpenses.length})</button>` +
+          Object.values(KIDS)
+            .map(k => {
+              const count = monthExpenses.filter(e => e.kid === k.id).length;
+              return `<button type="button" class="pill ${state.filterKid === k.id ? 'active' : ''}" data-kid-filter="${k.id}">${SQUIRREL_SVGS[k.id](18)} ${k.name} (${count})</button>`;
+            })
+            .join('');
+      }
+
+      const limit = Number(state.budgets[state.activeTab]) || 0;
+      const progressWrap = document.getElementById('progress-wrap');
+      if (limit > 0) {
+        progressWrap.style.display = 'block';
+        const pct = Math.min((total / limit) * 100, 100);
+        const realPct = Math.round((total / limit) * 100);
+        const fill = document.getElementById('progress-fill');
+        fill.style.width = `${pct}%`;
+        fill.style.backgroundColor =
+          realPct > 100 ? 'var(--danger)' : realPct >= 80 ? 'var(--warning)' : 'var(--active-primary)';
+
+        document.getElementById('budget-status-text').textContent = `${realPct}% do limite`;
+        document.getElementById('budget-limit-text').textContent = `Limite: ${formatMoney(limit, tabCurrency)}`;
+      } else {
+        progressWrap.style.display = 'none';
+      }
+
+      document.getElementById('breakdown-grid').innerHTML = cats
+        .map(cat => {
+          const sum = monthExpenses
+            .filter(e => e.category === cat.id)
+            .reduce((acc, e) => acc + Number(e.amount), 0);
+          return `
+            <div class="cat-stat">
+              <div class="cat-stat-top">${cat.icon} ${cat.name}</div>
+              <div class="cat-stat-val">${formatMoney(sum, tabCurrency)}</div>
+            </div>
+          `;
+        })
+        .join('');
+
+      const pillsEl = document.getElementById('category-pills');
+      pillsEl.innerHTML =
+        `<button type="button" class="pill ${state.filterCategory === 'ALL' ? 'active' : ''}" data-cat="ALL">Todas (${monthExpenses.length})</button>` +
+        cats
+          .map(c => {
+            const count = monthExpenses.filter(e => e.category === c.id).length;
+            return `<button type="button" class="pill ${state.filterCategory === c.id ? 'active' : ''}" data-cat="${c.id}">${c.icon} ${c.name} (${count})</button>`;
+          })
+          .join('');
+
+      const filtered = monthExpenses
+        .filter(e => state.filterCategory === 'ALL' || e.category === state.filterCategory)
+        .filter(e => state.activeTab !== 'ESCOLA' || state.filterKid === 'ALL' || e.kid === state.filterKid)
+        .sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || 0) - (a.createdAt || 0));
+
+      const listEl = document.getElementById('expense-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">🌰 Nenhuma despesa registada neste separador para ${state.month}.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(item => {
+          const catObj = cats.find(c => c.id === item.category) || { icon: '🧾', name: 'Outro' };
+          const formattedDate = item.date.split('-').reverse().join('/');
+          const who = item.by === 'marlene' ? 'marlene' : 'carlos';
+          const whoName = USERS[who].name;
+          const deleteKey = item.docId || item.localId;
+          const itemCurrency = item.currency || tabCurrency;
+
+          let kidBadgeHtml = '';
+          if (state.activeTab === 'ESCOLA' && item.kid && KIDS[item.kid]) {
+            const k = KIDS[item.kid];
+            kidBadgeHtml = `
+              <span class="who-tag ${k.id}">
+                ${SQUIRREL_SVGS[k.id](18)} ${k.name}
+              </span>
+            `;
+          }
+
+          return `
+            <div class="expense-item">
+              <div class="expense-left">
+                <div class="cat-icon">${catObj.icon}</div>
+                <div class="expense-info">
+                  <div class="expense-desc">${escapeHtml(item.desc)}</div>
+                  <div class="expense-meta">
+                    ${kidBadgeHtml}
+                    <span class="who-tag ${who}">
+                      ${SQUIRREL_SVGS[who](18)} ${whoName}
+                    </span>
+                    <span>${catObj.name}</span>
+                    <span>•</span>
+                    <span>${formattedDate}</span>
+                    ${item.isFixed ? '<span class="badge-fixed">FIXA</span>' : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="expense-right">
+                <div class="expense-val">${formatMoney(item.amount, itemCurrency)}</div>
+                <button type="button" class="btn-del" data-del="${deleteKey}" title="Eliminar">✕</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    monthPicker.value = state.month;
+    syncDefaultDateWithMonth();
+
+    monthPicker.addEventListener('change', e => {
+      if (e.target.value) {
+        state.month = e.target.value;
+        syncDefaultDateWithMonth();
+        render();
+      }
+    });
+
+    document.getElementById('prev-month').addEventListener('click', () => {
+      const [y, m] = state.month.split('-').map(Number);
+      const d = new Date(y, m - 2, 1);
+      state.month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      monthPicker.value = state.month;
+      syncDefaultDateWithMonth();
+      render();
+    });
+
+    document.getElementById('next-month').addEventListener('click', () => {
+      const [y, m] = state.month.split('-').map(Number);
+      const d = new Date(y, m, 1);
+      state.month = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      monthPicker.value = state.month;
+      syncDefaultDateWithMonth();
+      render();
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        updateTabUI();
+      });
+    });
+
+    document.querySelectorAll('.kid-choice-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedKid = btn.dataset.kid;
+        document.querySelectorAll('.kid-choice-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    categorySelect.addEventListener('change', () => {
+      if (categorySelect.value === 'fixas' || categorySelect.value === 'propina') {
+        isFixedInput.checked = true;
+      }
+    });
+
+    document.getElementById('expense-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const desc = descInput.value.trim();
+      const amount = parseFloat(amountInput.value);
+      const category = categorySelect.value;
+      const date = dateInput.value;
+      const isFixed = isFixedInput.checked;
+
+      if (!desc || isNaN(amount) || amount <= 0 || !date) return;
+
+      const newExpense = {
+        section: state.activeTab,
+        currency: getTabCurrency(state.activeTab),
+        desc,
+        amount,
+        category,
+        date,
+        isFixed,
+        by: state.currentUser || 'carlos',
+        createdAt: Date.now()
+      };
+
+      if (state.activeTab === 'ESCOLA') {
+        newExpense.kid = state.selectedKid;
+      }
+
+      state.month = date.slice(0, 7);
+      monthPicker.value = state.month;
+      descInput.value = '';
+      amountInput.value = '';
+      isFixedInput.checked = category === 'fixas' || category === 'propina';
+
+      if (useFirebase && db) {
+        await addDoc(collection(db, getExpensesCollectionName()), newExpense);
+      } else {
+        newExpense.localId = String(Date.now());
+        state.expenses.push(newExpense);
+        saveLocalFallback();
+        render();
+      }
+    });
+
+    document.getElementById('kid-filter-pills').addEventListener('click', e => {
+      const pill = e.target.closest('[data-kid-filter]');
+      if (!pill) return;
+      state.filterKid = pill.dataset.kidFilter;
+      render();
+    });
+
+    document.getElementById('category-pills').addEventListener('click', e => {
+      const pill = e.target.closest('.pill');
+      if (!pill) return;
+      state.filterCategory = pill.dataset.cat;
+      render();
+    });
+
+    document.getElementById('expense-list').addEventListener('click', async e => {
+      const delBtn = e.target.closest('.btn-del');
+      if (!delBtn) return;
+      const key = delBtn.dataset.del;
+      if (!confirm('Eliminar esta despesa do ninho?')) return;
+
+      if (useFirebase && db) {
+        await deleteDoc(doc(db, getExpensesCollectionName(), key));
+      } else {
+        state.expenses = state.expenses.filter(item => item.localId !== key);
+        saveLocalFallback();
+        render();
+      }
+    });
+
+    document.getElementById('set-budget-btn').addEventListener('click', async () => {
+      const currLabel = getTabCurrency(state.activeTab) === 'KZ' ? 'Kwanzas (Kz)' : 'Euros (€)';
+      const current = state.budgets[state.activeTab] || '';
+      const val = prompt(`Define o limite mensal para este separador em ${currLabel} (0 para remover):`, current);
+      if (val === null) return;
+
+      const num = parseFloat(val.replace(',', '.'));
+      state.budgets[state.activeTab] = isNaN(num) || num < 0 ? 0 : num;
+
+      if (useFirebase && db) {
+        await setDoc(doc(db, getConfigCollectionName(), 'budgets'), state.budgets, { merge: true });
+      } else {
+        saveLocalFallback();
+        render();
+      }
+    });
+
+    document.getElementById('copy-fixed-btn').addEventListener('click', async () => {
+      const [y, m] = state.month.split('-').map(Number);
+      const prevDate = new Date(y, m - 2, 1);
+      const prevMonth = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+
+      const fixedFromPrev = state.expenses.filter(
+        e => matchesActiveTab(e) && e.date && e.date.startsWith(prevMonth) && e.isFixed
+      );
+
+      if (fixedFromPrev.length === 0) {
+        alert(`Não existem despesas marcadas como "Fixa" em ${prevMonth} neste separador.`);
+        return;
+      }
+
+      if (!confirm(`Copiar ${fixedFromPrev.length} despesa(s) fixa(s) de ${prevMonth} para ${state.month}?`)) {
+        return;
+      }
+
+      if (useFirebase && db) {
+        const batch = writeBatch(db);
+        fixedFromPrev.forEach((item, idx) => {
+          const day = item.date.slice(8, 10) || '01';
+          const ref = doc(collection(db, getExpensesCollectionName()));
+          const payload = {
+            section: state.activeTab,
+            currency: item.currency || getTabCurrency(state.activeTab),
+            desc: item.desc,
+            amount: item.amount,
+            category: item.category,
+            date: `${state.month}-${day}`,
+            isFixed: true,
+            by: state.currentUser || item.by || 'carlos',
+            createdAt: Date.now() + idx
+          };
+          if (item.kid) payload.kid = item.kid;
+          batch.set(ref, payload);
+        });
+        await batch.commit();
+      } else {
+        fixedFromPrev.forEach((item, idx) => {
+          const day = item.date.slice(8, 10) || '01';
+          state.expenses.push({
+            ...item,
+            section: state.activeTab,
+            localId: String(Date.now() + idx),
+            date: `${state.month}-${day}`,
+            by: state.currentUser || item.by || 'carlos'
+          });
+        });
+        saveLocalFallback();
+        render();
+      }
+    });
+
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      const rows = [['Data', 'Separador', 'Crianca', 'Quem', 'Moeda', 'Categoria', 'Descricao', 'Valor', 'Fixa']];
+      const allCats = [...CATEGORIES.KZ, ...CATEGORIES.EUR, ...CATEGORIES.ESCOLA];
+
+      state.expenses.forEach(e => {
+        const catName = (allCats.find(c => c.id === e.category) || {}).name || e.category;
+        const whoName = (USERS[e.by] || USERS.carlos).name;
+        const kidName = e.kid && KIDS[e.kid] ? KIDS[e.kid].name : '-';
+        rows.push([
+          e.date,
+          e.section || e.currency || 'KZ',
+          kidName,
+          whoName,
+          e.currency || 'KZ',
+          catName,
+          `"${e.desc.replace(/"/g, '""')}"`,
+          String(e.amount).replace('.', ','),
+          e.isFixed ? 'Sim' : 'Nao'
+        ]);
+      });
+
+      const csvContent = '\uFEFF' + rows.map(r => r.join(';')).join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ninho_despesas_${state.month}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const payload = JSON.stringify({ expenses: state.expenses, budgets: state.budgets, shopping: state.shopping }, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup_ninho_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // =========================================================================
+    // 4. LÓGICA DA LISTA DE COMPRAS (PENDENTES, CATÁLOGO, VALIDAÇÃO & NTFY)
+    // =========================================================================
+    async function addOrMergeShoppingItem({ name, cat, qty, unit, note = '' }) {
+      const cleanName = name.trim();
+      if (!cleanName) return;
+
+      const addedByLabel = state.isShoppingGuest
+        ? 'Lista de Compras'
+        : (USERS[state.currentUser]?.name || 'Carlos');
+
+      const existing = state.shopping.find(
+        i => (i.status === 'ativo' || i.status === 'pendente') &&
+             i.name.toLowerCase() === cleanName.toLowerCase() &&
+             i.unit === unit
+      );
+
+      if (existing) {
+        const nextQty = Number(existing.qty) + Number(qty);
+        const nextNote = note ? (existing.note ? `${existing.note} | ${note}` : note) : (existing.note || '');
+
+        if (useFirebase && db && existing.docId) {
+          await updateDoc(doc(db, getShoppingCollectionName(), existing.docId), {
+            qty: nextQty,
+            note: nextNote
+          });
+        } else {
+          existing.qty = nextQty;
+          existing.note = nextNote;
+          saveLocalFallback();
+          renderShopping();
+        }
+
+        sendNtfyNotification(
+          "O Nosso Ninho - Lista Atualizada",
+          `${addedByLabel} atualizou ${cleanName}: ${nextQty} ${unit}${note ? ` (${note})` : ""}`
+        );
+        return;
+      }
+
+      const newItem = {
+        name: cleanName,
+        cat: cat || 'mercearia',
+        qty: Number(qty) || 1,
+        unit: unit || 'un',
+        note: note.trim(),
+        status: 'ativo',
+        inCart: false,
+        pendingCount: 0,
+        addedBy: addedByLabel,
+        createdAt: Date.now(),
+        boughtBy: null,
+        boughtAt: null
+      };
+
+      if (useFirebase && db) {
+        await addDoc(collection(db, getShoppingCollectionName()), newItem);
+      } else {
+        newItem.localId = 'shop_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5);
+        state.shopping.push(newItem);
+        saveLocalFallback();
+        renderShopping();
+      }
+
+      sendNtfyNotification(
+        "O Nosso Ninho - Novo Pedido",
+        `${addedByLabel} pediu: ${cleanName} (${newItem.qty} ${newItem.unit})${newItem.note ? ` — ${newItem.note}` : ""}`
+      );
+    }
+
+    document.getElementById('shop-quick-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const nameEl = document.getElementById('shop-item-name');
+      const catEl = document.getElementById('shop-item-cat');
+      const qtyEl = document.getElementById('shop-item-qty');
+      const unitEl = document.getElementById('shop-item-unit');
+
+      await addOrMergeShoppingItem({
+        name: nameEl.value,
+        cat: catEl.value,
+        qty: parseFloat(qtyEl.value) || 1,
+        unit: unitEl.value
+      });
+
+      nameEl.value = '';
+      qtyEl.value = '1';
+    });
+
+    document.getElementById('shop-qty-minus').addEventListener('click', () => {
+      const el = document.getElementById('shop-item-qty');
+      el.value = Math.max(0.5, (parseFloat(el.value) || 1) - 1);
+    });
+
+    document.getElementById('shop-qty-plus').addEventListener('click', () => {
+      const el = document.getElementById('shop-item-qty');
+      el.value = (parseFloat(el.value) || 1) + 1;
+    });
+
+    document.querySelectorAll('[data-shop-sub]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.shopSubTab = btn.dataset.shopSub;
+        document.querySelectorAll('[data-shop-sub]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        ['lista', 'catalogo', 'historico'].forEach(s => {
+          document.getElementById(`shop-subview-${s}`).style.display = s === state.shopSubTab ? 'block' : 'none';
+        });
+        renderShopping();
+      });
+    });
+
+    async function toggleShoppingInCart(key) {
+      if (state.isShoppingGuest) return;
+      const item = state.shopping.find(i => (i.docId || i.localId) === key);
+      if (!item) return;
+
+      const next = !item.inCart;
+      if (useFirebase && db && item.docId) {
+        await updateDoc(doc(db, getShoppingCollectionName(), item.docId), { inCart: next });
+      } else {
+        item.inCart = next;
+        saveLocalFallback();
+        renderShopping();
+      }
+    }
+
+    async function adjustShoppingItemQty(key, delta) {
+      const item = state.shopping.find(i => (i.docId || i.localId) === key);
+      if (!item) return;
+
+      const nextQty = Number(item.qty) + delta;
+      if (nextQty <= 0) {
+        await removeShoppingItem(key);
+        return;
+      }
+
+      if (useFirebase && db && item.docId) {
+        await updateDoc(doc(db, getShoppingCollectionName(), item.docId), { qty: nextQty });
+      } else {
+        item.qty = nextQty;
+        saveLocalFallback();
+        renderShopping();
+      }
+    }
+
+    async function removeShoppingItem(key) {
+      if (useFirebase && db) {
+        const item = state.shopping.find(i => (i.docId || i.localId) === key);
+        if (item && item.docId) {
+          await deleteDoc(doc(db, getShoppingCollectionName(), item.docId));
+          return;
+        }
+      }
+      state.shopping = state.shopping.filter(i => (i.docId || i.localId) !== key);
+      saveLocalFallback();
+      renderShopping();
+    }
+
+    function createShoppingCardHtml(item, isPending = false) {
+      const key = item.docId || item.localId;
+      const catInfo = SHOP_CATEGORIES[item.cat] || SHOP_CATEGORIES.outros;
+      const checked = !state.isShoppingGuest && Boolean(item.inCart);
+
+      return `
+        <div
+          class="shop-item ${state.isShoppingGuest ? '' : 'clickable'} ${checked ? 'in-cart' : isPending ? 'pending-card' : ''}"
+          data-shop-toggle="${key}"
+        >
+          <div class="expense-left">
+            ${
+              state.isShoppingGuest
+                ? `<div class="cat-icon">${catInfo.icon}</div>`
+                : `<div class="shop-check">${checked ? '✓' : ''}</div>`
+            }
+            <div class="expense-info">
+              <div class="expense-desc shop-item-name">
+                ${!state.isShoppingGuest ? `${catInfo.icon} ` : ''}${escapeHtml(item.name)}
+                ${item.status === 'pendente' ? `<span class="badge-pending">⏳ Pendente</span>` : ''}
+              </div>
+              <div class="expense-meta">
+                <span>${escapeHtml(item.addedBy || 'Lista de Compras')}</span>
+                ${item.note ? `<span>• "${escapeHtml(item.note)}"</span>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-qty-ctrl" data-stop-prop="1">
+            <button type="button" class="mini-qty-btn" data-shop-minus="${key}">−</button>
+            <span class="mini-qty-text">${item.qty} ${escapeHtml(item.unit)}</span>
+            <button type="button" class="mini-qty-btn" data-shop-plus="${key}">+</button>
+            <button type="button" class="btn-del" data-shop-del="${key}" title="Remover" style="margin-left:4px;">✕</button>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById('shopping-views').addEventListener('click', async e => {
+      const minusBtn = e.target.closest('[data-shop-minus]');
+      if (minusBtn) {
+        e.stopPropagation();
+        await adjustShoppingItemQty(minusBtn.dataset.shopMinus, -1);
+        return;
+      }
+
+      const plusBtn = e.target.closest('[data-shop-plus]');
+      if (plusBtn) {
+        e.stopPropagation();
+        await adjustShoppingItemQty(plusBtn.dataset.shopPlus, 1);
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-shop-del]');
+      if (delBtn) {
+        e.stopPropagation();
+        await removeShoppingItem(delBtn.dataset.shopDel);
+        return;
+      }
+
+      if (e.target.closest('[data-stop-prop]')) return;
+
+      const card = e.target.closest('[data-shop-toggle]');
+      if (card) {
+        await toggleShoppingInCart(card.dataset.shopToggle);
+      }
+    });
+
+    function renderShopping() {
+      const openItems = state.shopping.filter(i => i.status === 'ativo' || i.status === 'pendente');
+
+      document.getElementById('shop-open-count').textContent = openItems.length;
+      const tabSub = document.getElementById('tab-compras-sub');
+      if (tabSub) {
+        tabSub.textContent = openItems.length > 0 ? `${openItems.length} item(ns)` : 'Lista & Pendentes';
+      }
+
+      const pendingItems = state.isShoppingGuest
+        ? openItems.filter(i => i.status === 'pendente')
+        : openItems.filter(i => i.status === 'pendente' && !i.inCart);
+
+      const activeItems = state.isShoppingGuest
+        ? openItems.filter(i => i.status === 'ativo')
+        : openItems.filter(i => i.status === 'ativo' && !i.inCart);
+
+      const cartItems = state.isShoppingGuest ? [] : openItems.filter(i => i.inCart);
+
+      // Pendentes
+      const pendingBlock = document.getElementById('shop-pending-block');
+      if (pendingItems.length > 0) {
+        pendingBlock.style.display = 'block';
+        document.getElementById('shop-pending-count').textContent = pendingItems.length;
+        document.getElementById('shop-pending-list').innerHTML = pendingItems.map(i => createShoppingCardHtml(i, true)).join('');
+      } else {
+        pendingBlock.style.display = 'none';
+      }
+
+      // Ativos
+      const activeBlock = document.getElementById('shop-active-block');
+      if (activeItems.length > 0) {
+        activeBlock.style.display = 'block';
+        document.getElementById('shop-active-count').textContent = activeItems.length;
+        document.getElementById('shop-active-list').innerHTML = activeItems.map(i => createShoppingCardHtml(i, false)).join('');
+      } else {
+        activeBlock.style.display = 'none';
+      }
+
+      // No Carrinho (Carlos & Marlene)
+      const cartBlock = document.getElementById('shop-cart-block');
+      if (!state.isShoppingGuest && cartItems.length > 0) {
+        cartBlock.style.display = 'block';
+        document.getElementById('shop-cart-count').textContent = cartItems.length;
+        document.getElementById('shop-cart-list').innerHTML = cartItems.map(i => createShoppingCardHtml(i, false)).join('');
+      } else {
+        cartBlock.style.display = 'none';
+      }
+
+      document.getElementById('shop-empty-state').style.display = openItems.length > 0 ? 'none' : 'block';
+
+      // Barra de Validação (apenas para Carlos e Marlene quando estão no separador Compras)
+      const valBar = document.getElementById('validate-bottom-bar');
+      if (!state.isShoppingGuest && state.activeTab === 'COMPRAS' && openItems.length > 0) {
+        valBar.style.display = 'block';
+        const remaining = openItems.length - cartItems.length;
+        document.getElementById('validate-bar-title').textContent = `${cartItems.length} no carrinho • ${remaining} por apanhar`;
+        document.getElementById('validate-bar-sub').textContent =
+          remaining > 0 ? `${remaining} item(ns) ficam pendentes ao validar` : 'Tudo selecionado no carrinho!';
+      } else {
+        valBar.style.display = 'none';
+      }
+
+      renderShopCatalog();
+      renderShopHistory();
+    }
+
+    // Catálogo Visual
+    document.getElementById('shop-catalog-search').addEventListener('input', renderShopCatalog);
+
+    function renderShopCatalog() {
+      const search = (document.getElementById('shop-catalog-search').value || '').toLowerCase();
+      const pillsEl = document.getElementById('shop-catalog-pills');
+
+      pillsEl.innerHTML =
+        `<button type="button" class="pill ${state.shopCatalogCat === 'ALL' ? 'active' : ''}" data-cat-filter="ALL">✨ Todas (${CATALOG_ITEMS.length})</button>` +
+        Object.entries(SHOP_CATEGORIES)
+          .map(([k, v]) => `<button type="button" class="pill ${state.shopCatalogCat === k ? 'active' : ''}" data-cat-filter="${k}">${v.icon} ${v.label}</button>`)
+          .join('');
+
+      const filtered = CATALOG_ITEMS.filter(item => {
+        const matchCat = state.shopCatalogCat === 'ALL' || item.cat === state.shopCatalogCat;
+        const matchSearch = item.name.toLowerCase().includes(search);
+        return matchCat && matchSearch;
+      });
+
+      const openItems = state.shopping.filter(i => i.status === 'ativo' || i.status === 'pendente');
+
+      document.getElementById('shop-catalog-grid').innerHTML = filtered
+        .map(item => {
+          const inList = openItems.find(i => i.name.toLowerCase() === item.name.toLowerCase());
+          return `
+            <button type="button" class="catalog-tile ${inList ? 'in-list' : ''}" data-catalog-name="${escapeHtml(item.name)}">
+              ${inList ? `<span class="catalog-badge">${inList.qty} ${escapeHtml(inList.unit)}</span>` : ''}
+              <span style="font-size:1.5rem;">${item.icon}</span>
+              <span style="font-weight:700;font-size:0.88rem;color:var(--wood-dark);line-height:1.15;">${escapeHtml(item.name)}</span>
+              <span style="font-size:0.72rem;color:var(--text-muted);">${item.unit}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    document.getElementById('shop-catalog-pills').addEventListener('click', e => {
+      const btn = e.target.closest('[data-cat-filter]');
+      if (!btn) return;
+      state.shopCatalogCat = btn.dataset.catFilter;
+      renderShopCatalog();
+    });
+
+    document.getElementById('shop-catalog-grid').addEventListener('click', e => {
+      const tile = e.target.closest('[data-catalog-name]');
+      if (!tile) return;
+      const item = CATALOG_ITEMS.find(c => c.name === tile.dataset.catalogName);
+      if (!item) return;
+
+      state.selectedCatalogItem = item;
+      document.getElementById('cat-modal-emoji').textContent = item.icon;
+      document.getElementById('cat-modal-name').textContent = item.name;
+      document.getElementById('cat-modal-qty').value = 1;
+      document.getElementById('cat-modal-unit').value = item.unit || 'un';
+      document.getElementById('cat-modal-note').value = '';
+      document.getElementById('catalog-qty-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('cat-modal-minus').addEventListener('click', () => {
+      const el = document.getElementById('cat-modal-qty');
+      el.value = Math.max(0.5, (parseFloat(el.value) || 1) - 1);
+    });
+
+    document.getElementById('cat-modal-plus').addEventListener('click', () => {
+      const el = document.getElementById('cat-modal-qty');
+      el.value = (parseFloat(el.value) || 1) + 1;
+    });
+
+    document.getElementById('cat-modal-cancel').addEventListener('click', () => {
+      document.getElementById('catalog-qty-modal').classList.add('hidden');
+    });
+
+    document.getElementById('cat-modal-confirm').addEventListener('click', async () => {
+      if (!state.selectedCatalogItem) return;
+      await addOrMergeShoppingItem({
+        name: state.selectedCatalogItem.name,
+        cat: state.selectedCatalogItem.cat,
+        qty: parseFloat(document.getElementById('cat-modal-qty').value) || 1,
+        unit: document.getElementById('cat-modal-unit').value,
+        note: document.getElementById('cat-modal-note').value
+      });
+      document.getElementById('catalog-qty-modal').classList.add('hidden');
+    });
+
+    // Histórico de Comprados
+    function renderShopHistory() {
+      const bought = state.shopping
+        .filter(i => i.status === 'comprado')
+        .sort((a, b) => (b.boughtAt || 0) - (a.boughtAt || 0));
+
+      const histEl = document.getElementById('shop-history-list');
+      if (bought.length === 0) {
+        histEl.innerHTML = `<div class="empty-state">📜 Ainda não existem compras validadas no histórico.</div>`;
+        return;
+      }
+
+      histEl.innerHTML = bought
+        .map(item => {
+          const key = item.docId || item.localId;
+          const dateStr = item.boughtAt
+            ? new Date(item.boughtAt).toLocaleDateString('pt-PT', { day: '2-digit', month: '2-digit' })
+            : '';
+          return `
+            <div class="expense-item" style="margin-bottom: 9px;">
+              <div class="expense-info">
+                <div class="expense-desc">${escapeHtml(item.name)} (${item.qty} ${escapeHtml(item.unit)})</div>
+                <div class="expense-meta">
+                  <span>Comprado por ${escapeHtml(item.boughtBy || 'Família')}</span>
+                  ${dateStr ? `<span>• ${dateStr}</span>` : ''}
+                </div>
+              </div>
+              <button type="button" class="btn-secondary" data-readd-item="${key}">+ Pedir de novo</button>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    document.getElementById('shop-history-list').addEventListener('click', async e => {
+      const btn = e.target.closest('[data-readd-item]');
+      if (!btn) return;
+      const item = state.shopping.find(i => (i.docId || i.localId) === btn.dataset.readdItem);
+      if (!item) return;
+      await addOrMergeShoppingItem({
+        name: item.name,
+        cat: item.cat,
+        qty: item.qty,
+        unit: item.unit,
+        note: item.note || ''
+      });
+    });
+
+    // Modal de Validação (Carlos & Marlene)
+    document.getElementById('open-validate-modal-btn').addEventListener('click', () => {
+      if (state.isShoppingGuest) return;
+      const openItems = state.shopping.filter(i => i.status === 'ativo' || i.status === 'pendente');
+      const bought = openItems.filter(i => i.inCart);
+      const pending = openItems.filter(i => !i.inCart);
+
+      document.getElementById('val-bought-count').textContent = bought.length;
+      document.getElementById('val-pending-count').textContent = pending.length;
+
+      document.getElementById('val-bought-list').innerHTML = bought.length
+        ? bought.map(i => `<li>${escapeHtml(i.name)} (${i.qty} ${escapeHtml(i.unit)})</li>`).join('')
+        : `<li>Nenhum item selecionado como comprado.</li>`;
+
+      document.getElementById('val-pending-list').innerHTML = pending.length
+        ? pending.map(i => `<li>${escapeHtml(i.name)} (${i.qty} ${escapeHtml(i.unit)})</li>`).join('')
+        : `<li>Tudo comprado! Nenhum item ficará pendente.</li>`;
+
+      document.getElementById('val-expense-kz').value = '';
+      document.getElementById('validate-modal').classList.remove('hidden');
+    });
+
+    document.getElementById('close-validate-modal-btn').addEventListener('click', () => {
+      document.getElementById('validate-modal').classList.add('hidden');
+    });
+
+    document.getElementById('confirm-validate-btn').addEventListener('click', async () => {
+      const openItems = state.shopping.filter(i => i.status === 'ativo' || i.status === 'pendente');
+      const bought = openItems.filter(i => i.inCart);
+      const pending = openItems.filter(i => !i.inCart);
+      const now = Date.now();
+      const buyerName = USERS[state.currentUser]?.name || 'Carlos';
+      const totalKz = parseFloat(document.getElementById('val-expense-kz').value);
+
+      if (useFirebase && db) {
+        const batch = writeBatch(db);
+        bought.forEach(item => {
+          if (item.docId) {
+            batch.update(doc(db, getShoppingCollectionName(), item.docId), {
+              status: 'comprado',
+              inCart: false,
+              boughtBy: buyerName,
+              boughtAt: now
+            });
+          }
+        });
+        pending.forEach(item => {
+          if (item.docId) {
+            batch.update(doc(db, getShoppingCollectionName(), item.docId), {
+              status: 'pendente',
+              inCart: false,
+              pendingCount: (Number(item.pendingCount) || 0) + 1
+            });
+          }
+        });
+        await batch.commit();
+      } else {
+        bought.forEach(item => {
+          item.status = 'comprado';
+          item.inCart = false;
+          item.boughtBy = buyerName;
+          item.boughtAt = now;
+        });
+        pending.forEach(item => {
+          item.status = 'pendente';
+          item.inCart = false;
+          item.pendingCount = (Number(item.pendingCount) || 0) + 1;
+        });
+        saveLocalFallback();
+        renderShopping();
+      }
+
+      // Lançar total gasto nas despesas da Casa (Kwanzas -> Alimentação), se preenchido
+      if (totalKz && totalKz > 0) {
+        const today = new Date().toISOString().slice(0, 10);
+        const newExpense = {
+          section: 'KZ',
+          currency: 'KZ',
+          desc: `Compras Supermercado (${bought.length} itens)`,
+          amount: totalKz,
+          category: 'alimentacao',
+          date: today,
+          isFixed: false,
+          by: state.currentUser || 'carlos',
+          createdAt: now
+        };
+        if (useFirebase && db) {
+          await addDoc(collection(db, getExpensesCollectionName()), newExpense);
+        } else {
+          newExpense.localId = String(now);
+          state.expenses.push(newExpense);
+          saveLocalFallback();
+        }
+      }
+
+      sendNtfyNotification(
+        "O Nosso Ninho - Compras Validadas",
+        `${buyerName} validou as compras: ${bought.length} comprado(s), ${pending.length} pendente(s).`,
+        "white_check_mark"
+      );
+
+      document.getElementById('validate-modal').classList.add('hidden');
+    });
+
+    // =========================================================================
+    // 5. INICIALIZAÇÃO
+    // =========================================================================
+    initFirebaseApp();
+
+    if (state.isShoppingGuest) {
+      connectPublicShoppingMode();
+    } else {
+      applyUserUI(state.currentUser);
+      updateTabUI();
+      if (state.secretCode === NEST_CODE && state.currentUser && USERS[state.currentUser]) {
+        connectNestListeners(state.currentUser);
+      }
+    }
+  </script>
+</body>
+</html>
