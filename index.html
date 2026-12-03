@@ -2039,9 +2039,10 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
-    // 1. CÓDIGO DO NINHO (ninho26) + CONFIGURAÇÃO DO FIREBASE
+    // 1. CÓDIGO DO NINHO (ninho26) + FIREBASE + NOTIFICAÇÕES NTFY
     // =========================================================================
     const NEST_CODE = "ninho26";
+    const NTFY_URL = "https://ntfy.sh/Compras-do-Ninho";
 
     const firebaseConfig = {
       apiKey: "AIzaSyADT_i030fyIzEt3aNPwnfGTxADOhMM_SU",
@@ -2052,6 +2053,18 @@
       appId: "1:628177844892:web:2d85e52096cc34ca804b59",
       measurementId: "G-NVMY2LN0V2"
     };
+
+    function sendNtfyNotification(title, message, tags = "shopping_cart") {
+      try {
+        const url = `${NTFY_URL}?title=${encodeURIComponent(title)}&tags=${encodeURIComponent(tags)}`;
+        fetch(url, {
+          method: "POST",
+          body: message
+        }).catch(err => console.warn("Aviso ntfy:", err));
+      } catch (e) {
+        console.warn("Erro ntfy:", e);
+      }
+    }
 
     // =========================================================================
     // 2. AVATARES CARTOON DOS 5 ESQUILOS (Carlos, Marlene, Olívia, Carlinhos, Kelia)
@@ -2995,11 +3008,15 @@
     });
 
     // =========================================================================
-    // 4. LÓGICA DA LISTA DE COMPRAS (PENDENTES, CATÁLOGO & VALIDAÇÃO)
+    // 4. LÓGICA DA LISTA DE COMPRAS (PENDENTES, CATÁLOGO, VALIDAÇÃO & NTFY)
     // =========================================================================
     async function addOrMergeShoppingItem({ name, cat, qty, unit, note = '' }) {
       const cleanName = name.trim();
       if (!cleanName) return;
+
+      const addedByLabel = state.isShoppingGuest
+        ? 'Lista de Compras'
+        : (USERS[state.currentUser]?.name || 'Carlos');
 
       const existing = state.shopping.find(
         i => (i.status === 'ativo' || i.status === 'pendente') &&
@@ -3022,12 +3039,13 @@
           saveLocalFallback();
           renderShopping();
         }
+
+        sendNtfyNotification(
+          "O Nosso Ninho • Lista Atualizada",
+          `${addedByLabel} atualizou ${cleanName}: ${nextQty} ${unit}${note ? ` (${note})` : ""}`
+        );
         return;
       }
-
-      const addedByLabel = state.isShoppingGuest
-        ? 'Lista de Compras'
-        : (USERS[state.currentUser]?.name || 'Carlos');
 
       const newItem = {
         name: cleanName,
@@ -3052,6 +3070,11 @@
         saveLocalFallback();
         renderShopping();
       }
+
+      sendNtfyNotification(
+        "O Nosso Ninho • Novo Pedido",
+        `${addedByLabel} pediu: ${cleanName} (${newItem.qty} ${newItem.unit})${newItem.note ? ` — ${newItem.note}` : ""}`
+      );
     }
 
     document.getElementById('shop-quick-form').addEventListener('submit', async e => {
@@ -3503,6 +3526,12 @@
           saveLocalFallback();
         }
       }
+
+      sendNtfyNotification(
+        "O Nosso Ninho • Compras Validadas",
+        `${buyerName} validou as compras: ${bought.length} comprado(s), ${pending.length} pendente(s).`,
+        "white_check_mark"
+      );
 
       document.getElementById('validate-modal').classList.add('hidden');
     });
